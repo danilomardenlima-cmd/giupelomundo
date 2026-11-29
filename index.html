@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giu pelo mundo</title>
+<meta name="description" content="Giulia Matos, Giu pelo mundo: roteiros, guias de viagem e cupons para viajar melhor gastando menos na Europa e na Bahia.">
+<link rel="preload" as="image" href="hero-barcelona.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allison&family=Outfit:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE leve, ensolarado, de amiga que já foi e conta como foi
+   IDEA um cartão-postal de viagem: fotos dela como postais, a rota em volta, cupons como tíquetes destacáveis
+   COLOUR areia #F1DEC1 como chão, turquesa #1FB5C1 em faixas inteiras, coral #FD91CC nos botões de compra
+   TYPE Outfit arredondada para tudo; Caveat manuscrita nas legendas; Allison na assinatura do logo
+   PRIORIDADE vender guias e fazer copiar cupons: tudo leva pra um desses dois */
+:root{color-scheme:light;--bg:#1FB5C1;--sand:#F1DEC1;--ink:#072a2e;--soft:#0e3d42;--tq:#1FB5C1;--tqd:#08474d;--coral:#FD91CC;--card:#FBF4E8;--line:rgba(7,42,46,.2);--navy:#072a2e;--dark:#072a2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.06;text-wrap:balance;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.6vw,64px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:62ch}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sand{background:var(--sand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Outfit,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--coral);border-color:var(--coral);color:#072a2e}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.eyebrow{display:inline-block;font:700 12.5px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--coral);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.head h2{padding-bottom:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 12'%3E%3Cpath d='M2 7c8-6 14-6 22 0s14 6 22 0 14-6 22 0 14 6 22 0' fill='none' stroke='%23FD91CC' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/86px 11px no-repeat}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--dark) 94%,transparent);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.logo svg{width:80px;height:80px;overflow:visible;margin:-8px 0}
+.wm{font:400 54px/1 Allison,"Brush Script MT",cursive;color:var(--sand);white-space:nowrap;padding:6px 6px 0 0}
+.wm span{color:var(--coral)}
+.wm{position:relative;display:inline-block}
+.logo svg.trail{position:absolute;left:-2%;bottom:-14px;width:106%;height:30px;margin:0;overflow:visible;pointer-events:none}
+.trail .tp{fill:none;stroke:var(--coral);stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}
+.trail .tm{fill:none;stroke:#fff;stroke-width:10;stroke-dasharray:1;stroke-dashoffset:1;animation:tdraw 6s ease-in-out infinite}
+.trail .ar{fill:var(--coral);opacity:0;transform-box:fill-box;transform-origin:center;animation:tarrow 6s ease-in-out infinite}
+.trail .st0{fill:var(--sand);animation:tfade 6s ease-in-out infinite}
+.trail g.all{animation:tfade 6s ease-in-out infinite}
+@keyframes tdraw{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+@keyframes tarrow{0%,42%{opacity:0;transform:scale(.3)}50%,88%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes tfade{0%,88%{opacity:1}97%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.trail .tm{animation:none;stroke-dashoffset:0}.trail .ar{animation:none;opacity:1}.trail g.all,.trail .st0{animation:none}}
+.orbit{transform-origin:28px 28px;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:10px 10px;border-radius:10px;font-size:15px;color:#cfe3e1}
+nav a.hot{color:var(--coral);font-weight:700}
+@media(max-width:1320px){nav a.opt2{display:none}}
+nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.bar .btn{min-height:42px;font-size:15px;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{display:inline-block;justify-self:start;font-size:15px;color:var(--ink);font-weight:700;margin-bottom:18px;background:var(--sand);padding:6px 16px;border-radius:999px}
+.lead{font-size:19px;margin:22px 0 28px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.stats>div{background:var(--card);border-radius:16px;padding:10px 16px 12px;border-bottom:4px solid var(--coral)}
+.stats b{display:block;font-size:26px;font-weight:800;color:var(--ink);line-height:1.1}
+.stats span{font-size:13.5px;color:var(--soft)}
+.hl{background:linear-gradient(transparent 60%,var(--coral) 60%,var(--coral) 92%,transparent 92%);padding:0 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn.sandb{background:var(--sand);border-color:var(--sand);color:var(--ink)}
+.fig{position:relative;aspect-ratio:780/760;width:100%}
+.fig::before{content:"";position:absolute;left:9%;top:7.9%;width:82.1%;height:84.2%;border-radius:50%;background:var(--sand)}
+.pin.home{fill:var(--card);stroke:var(--coral);stroke-width:4}
+.pc{position:absolute;background:#fff;padding:10px 10px 0;border-radius:6px;box-shadow:0 18px 40px -14px rgba(2,12,40,.45);transition:transform .4s}
+.pc img{width:100%;height:100%;object-fit:cover;border-radius:3px;background:var(--sand)}
+.pc i{display:block;font:700 22px/1 Caveat,cursive;color:#163638;font-style:normal;padding:8px 2px 10px}
+.clg{position:absolute;inset:0;clip-path:ellipse(41.03% 42.1% at 50% 50%);z-index:1}
+.pc.big img{height:calc(100% - 38px)}
+.pc.sm:hover{z-index:45!important;transform:scale(1.08)!important}
+.pc.sm{padding:7px 7px 0}
+.pc.sm img{height:calc(100% - 30px)}
+.pc.sm i{font-size:17px;padding:5px 2px 7px}
+@media(max-width:560px){.pc{padding:6px 6px 0}.pc i{font-size:16px;padding:5px 2px 7px}.pc.big img{height:calc(100% - 28px)}.pc.sm{padding:4px 4px 0}.pc.sm img{height:calc(100% - 18px)}.pc.sm i{font-size:12px;padding:3px 1px 4px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:20;pointer-events:none}
+.route{fill:none;stroke:var(--tqd);stroke-width:2.5;stroke-dasharray:2 10;stroke-linecap:round;opacity:.8}
+.pin{fill:var(--coral);stroke:var(--ink);stroke-width:2.5}
+.city{font:600 26px Outfit,sans-serif;fill:var(--ink)}
+.city.in{paint-order:stroke;stroke:var(--card);stroke-width:9px;stroke-linejoin:round}
+.stamp{position:absolute;left:24%;top:72%;width:11%;z-index:21;aspect-ratio:1;border-radius:50%;border:3px dashed var(--coral);background:var(--card);display:grid;place-items:center;text-align:center;color:var(--ink);font:700 clamp(10px,2.4vw,14px)/1.15 Outfit,sans-serif;transform:rotate(-12deg);padding:6px;z-index:2}
+.ticker{background:var(--coral);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:700;font-size:clamp(20px,2.4vw,28px)}
+.ticker div{display:inline-flex;gap:28px;animation:slide 40s linear infinite;padding-left:28px}
+.ticker span{display:inline-flex;align-items:center;gap:28px}
+.ticker span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--card)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:34px}
+.head p{color:var(--soft);margin:0;max-width:50ch}
+
+/* CUPONS */
+.cupband{background:var(--sand);color:var(--ink)}
+.cupband h2{color:var(--ink)}
+.cupband .head p{color:#0e3d42}
+.cupband .eyebrow{color:var(--ink)}
+.cps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none}
+.cp{flex:0 0 clamp(262px,27vw,300px);scroll-snap-align:start;position:relative;background:var(--card);box-shadow:0 14px 30px -18px rgba(7,42,46,.5);color:var(--ink);border-radius:18px;padding:18px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.cp::before,.cp::after{content:"";position:absolute;top:58%;width:22px;height:22px;border-radius:50%;background:var(--sand);transform:translateY(-50%)}
+.cp::before{left:-11px}.cp::after{right:-11px}
+.cp .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.cp .top small{display:block;color:var(--soft);font-size:13.5px}
+.cp .top b{font-size:18px;line-height:1.2}
+.cp .off{flex:none;font:800 22px/1 Outfit,sans-serif;color:var(--ink);background:var(--coral);border-radius:12px;padding:8px 10px;text-align:center}
+.cp .off small{display:block;font:700 11px Outfit,sans-serif;color:var(--ink);margin-top:2px}
+.cp .code{margin-top:6px;border-top:2px dashed var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cp code{font:800 19px Outfit,sans-serif;letter-spacing:.05em;color:var(--tqd);word-break:break-all}
+.cp .row{display:flex;gap:8px}
+.cp .row .btn{flex:1;min-height:44px;font-size:15px;padding:0 12px}
+.cphint{display:flex;flex-wrap:wrap;gap:6px 18px;color:#0e3d42;font-size:14.5px;margin-top:4px}
+
+/* GUIAS */
+.guides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.g{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.cover{position:relative;aspect-ratio:16/9;background:var(--sand)}
+.cover img,.cover svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:12px;top:12px;background:var(--coral);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:600}
+.g .in{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.g ul{margin:12px 0 18px;padding:0;list-style:none;font-size:15px;color:var(--soft);flex:1}
+.g li{padding-left:18px;position:relative;margin-bottom:6px}
+.g li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--tq)}
+.price{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.price b{font-size:28px;font-weight:800;white-space:nowrap}
+.price span{font-size:14px;color:var(--soft);white-space:nowrap}
+.g .btn{width:100%}
+.combo{margin-top:22px;background:var(--card);border:2px dashed var(--coral);border-radius:18px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.combo b{font-size:19px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;color:var(--soft);font-size:14.5px}
+.trust span::before{content:"✓ ";color:var(--tqd);font-weight:800}
+
+/* QUIZ */
+.quiz{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 50px -30px rgba(2,12,40,.45);min-height:420px;display:flex;flex-direction:column}
+.qprog{display:flex;gap:6px;margin-bottom:18px}
+.qprog i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.qprog i.on{background:var(--coral)}
+.qcard h3{font-size:24px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;min-height:60px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);font:600 16.5px Outfit,sans-serif;cursor:pointer;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--ink);transform:translateX(3px)}
+.opt span{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tq);color:var(--tqd);font-weight:800}
+.opt small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.qback{margin-top:auto;padding-top:16px;background:none;border:0;color:var(--soft);font:500 15px Outfit,sans-serif;cursor:pointer;align-self:flex-start;min-height:44px}
+.res .im{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--sand);margin-bottom:16px;position:relative}
+.res .im img,.res .im svg{width:100%;height:100%;object-fit:cover;display:block}
+.res .im b{position:absolute;left:12px;top:12px;background:var(--coral);color:#072a2e;border-radius:999px;padding:4px 12px;font-size:13.5px}
+.res p{color:var(--soft);font-size:15.5px}
+.res .buy{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:6px 0 16px}
+.res .buy b{font-size:26px;font-weight:800}
+.mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:2px dashed var(--tqd);border-radius:14px;padding:12px 14px;font-size:15px}
+.mini code{font:800 17px Outfit,sans-serif;color:var(--tqd);letter-spacing:.04em}
+.mini .btn{min-height:40px;font-size:14px;padding:0 14px;margin-left:auto}
+
+/* QUANTO GASTEI */
+.gastos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.gtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:18px}
+.gtop small{color:var(--soft)}
+.bars .b{display:grid;grid-template-columns:110px minmax(0,1fr) 96px;gap:12px;align-items:center;margin-bottom:14px;font-size:15.5px}
+.bars .b b{text-align:right;font-weight:700;white-space:nowrap}
+.track{height:14px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.b:nth-child(even) .fill{background:var(--coral)!important}
+.fill{height:100%;border-radius:99px;background:var(--tq);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.b.pend .track{background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.b.pend b{color:var(--soft);font-weight:500;font-size:14px}
+.gsum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.gsum div{border-radius:16px;padding:14px 16px;background:var(--sand)}
+.gsum div.save{background:color-mix(in srgb,var(--coral) 18%,var(--card));border:2px dashed var(--coral)}
+.gsum small{display:block;color:var(--soft);font-size:13.5px}
+.gsum b{font-size:24px;font-weight:800}
+.gphoto{background:#fff;padding:12px 12px 0;border-radius:6px;box-shadow:0 18px 40px -16px rgba(2,12,40,.45);transform:rotate(3deg);max-width:380px;justify-self:center;width:100%}
+.gphoto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.gphoto i{display:block;font:700 26px/1 Caveat,cursive;color:#163638;font-style:normal;padding:12px 4px 14px}
+
+/* DEPOIMENTOS */
+.deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dep{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;transform:rotate(var(--r));display:flex;flex-direction:column;gap:12px}
+.dep img{border-radius:14px;width:100%;aspect-ratio:9/12;object-fit:cover}
+.dep q{font-size:16.5px;quotes:none}
+.dep small{color:var(--soft)}
+.dep.ph0{border:2.5px dashed var(--tqd);background:transparent;min-height:300px;justify-content:center;align-items:center;text-align:center;color:var(--soft)}
+.bub{width:72%;height:14px;border-radius:99px;background:var(--line)}
+.bub.r{align-self:flex-end;background:color-mix(in srgb,var(--tq) 35%,var(--line))}
+
+.pass{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:start}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px}
+.st{position:relative;background:var(--card);border:2.5px dashed var(--tqd);border-radius:14px;padding:12px 8px 10px;text-align:center;cursor:pointer;color:var(--ink);font:700 15px/1.15 Outfit,sans-serif;transform:rotate(var(--r));transition:transform .2s,box-shadow .2s}
+.st:hover,.st[aria-pressed=true]{transform:rotate(0) scale(1.06);box-shadow:0 12px 26px -12px rgba(2,12,40,.5)}
+.st[aria-pressed=true]{border-style:solid;border-color:var(--coral)}
+.st svg{width:54px;height:36px;display:block;margin:0 auto 8px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.st small{display:block;font:500 12.5px Outfit,sans-serif;color:var(--soft);margin-top:3px}
+.st.next{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--card))}
+.st.next::after{content:"";position:absolute;inset:-7px;border-radius:18px;border:2px solid var(--coral);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.08)}}
+.det{position:sticky;top:110px;background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.det .im{aspect-ratio:16/10;background:var(--sand)}
+.det .im img{width:100%;height:100%;object-fit:cover}
+.det .bd{padding:20px 22px 24px}
+.det h3{font-size:26px;margin-bottom:6px}
+.det p{color:var(--soft);font-size:15.5px}
+.det .row{display:flex;flex-wrap:wrap;gap:8px}
+.det .row .btn{min-height:44px;font-size:15px}
+.counter{display:flex;flex-wrap:wrap;gap:8px 26px;margin:-14px 0 24px;color:var(--soft)}
+.counter b{color:var(--tqd);font-size:22px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.coupon{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--tq);color:#072a2e;border-radius:18px;padding:16px 20px;margin-bottom:22px}
+.coupon code{font:800 22px Outfit,sans-serif;letter-spacing:.04em;background:#fff;color:#072a2e;padding:6px 14px;border-radius:10px}
+.coupon .btn{border-color:#072a2e;color:#072a2e;min-height:44px}
+.tours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.t{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;min-height:76px;transition:border-color .2s}
+.t:hover{border-color:var(--ink)}
+.t .dot{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center;color:var(--tqd)}
+.t .dot svg{width:22px;height:22px}
+.t .dot img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.t.guia .dot{background:var(--coral);color:#072a2e}
+.t small{display:block;color:var(--soft);font-size:13.5px}
+.t b{font-weight:600;font-size:15.5px;line-height:1.3;display:block}
+.posts{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 6px 34px;scrollbar-width:none}
+.post{flex:0 0 clamp(210px,23vw,270px);scroll-snap-align:start;background:#fff;padding:10px 10px 0;border-radius:6px;box-shadow:0 16px 34px -16px rgba(2,12,40,.45);transform:rotate(var(--r));transition:transform .3s}
+.post:hover{transform:rotate(0) translateY(-6px)}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.post i{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:700 25px/1 Caveat,cursive;color:#163638;font-style:normal;padding:10px 4px 12px}
+.post i small{font:500 13px Outfit,sans-serif;color:#4f6466}
+.nav2{display:flex;gap:10px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 20px Outfit,sans-serif;cursor:pointer}
+.partners{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.p{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.p h3{font-size:19px}
+.p p{color:var(--soft);font-size:15px;margin:0 0 10px;flex:1}
+.p .row{display:flex;flex-wrap:wrap;gap:8px}
+.p .btn{min-height:44px;font-size:15px;padding:0 16px}
+.copy.ok{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--card)!important}
+
+/* CHECKLIST */
+.check{margin-top:26px;background:var(--coral);color:#072a2e;border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 26px;align-items:center}
+.check svg{width:74px;height:74px}
+.check h3{font-size:24px;color:#072a2e}
+.check p{margin:6px 0 0;color:#0e3d42}
+.check .btn{border-color:#072a2e;color:#072a2e;background:#fff}
+@media(max-width:760px){.check{grid-template-columns:minmax(0,1fr)}.check svg{width:56px;height:56px}}
+
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ph{position:relative;border-radius:200px 200px 22px 22px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 0 0 10px var(--sand),0 0 0 13px var(--tq)}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.vbadge{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:color-mix(in srgb,#072a2e 78%,transparent);color:#fff;border-radius:999px;padding:8px 16px 8px 8px;font-weight:600;font-size:14.5px;white-space:nowrap;backdrop-filter:blur(6px)}
+.vbadge i{width:34px;height:34px;border-radius:50%;background:var(--coral);display:grid;place-items:center}
+.hand{font:700 30px/1.1 Caveat,cursive;color:var(--tqd);margin:18px 0 0}
+.bahia{background:var(--sand);color:#072a2e;border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center;overflow:hidden;position:relative}
+.bahia h2{color:#072a2e}
+.bahia p{color:#0e3d42}
+.bahia svg{width:100%;height:auto;max-width:360px;justify-self:center}
+.br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.br div{border:2px dashed var(--line);border-radius:18px;padding:18px 20px;color:var(--soft)}
+.br b{display:block;color:var(--ink);font-size:18px}
+.brands{background:var(--dark);color:#fff}
+.brands h2{color:#fff}
+.brands .head p{color:#cfe3e1}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.n{border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:22px}
+.n b{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:800;color:var(--tq);line-height:1.05}
+.n span{font-size:15px;color:#cfe3e1}
+.brands .btn{border-color:#fff;color:#fff}
+.brands .btn.solid{color:var(--navy);border-color:var(--coral)}
+.mail{font-size:17px;margin-top:14px;color:#cfe3e1}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+
+/* BARRA FIXA DE COMPRA (celular) */
+.sbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:25;display:none;gap:8px;background:var(--navy);border-radius:999px;padding:6px;box-shadow:0 14px 34px -10px rgba(0,0,0,.6),0 0 0 1px var(--line);transform:translateY(120%);transition:transform .3s}
+.sbar.on{transform:none}
+.sbar a{flex:1;min-height:48px;font-size:14.5px;padding:0 10px;white-space:nowrap}
+.sbar a.solid{flex:1.5}
+.sbar a.out{border-color:var(--sand);color:var(--sand)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);visibility:hidden;background:var(--dark);color:var(--card);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:30;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media(prefers-reduced-motion:reduce){.st.next::after{animation:none}.fill{transition:none}}
+@media(max-width:1020px){.guides{grid-template-columns:repeat(2,minmax(0,1fr))}.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.det{position:static}.br{grid-template-columns:minmax(0,1fr)}.sbar{display:flex}.toast{bottom:82px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
+@media(max-width:700px){.hero,.split,.bahia{grid-template-columns:minmax(0,1fr)}.hero .fig{order:2}.hero .txt{display:contents}.hero .acts{order:3}.hero .stats{order:4}.split .ph{max-width:320px}.bahia svg{max-width:200px}}
+@media(max-width:560px){.guides,.tours,.shop,.deps{grid-template-columns:minmax(0,1fr)}.city{font-size:28px}.bar{gap:10px}.logo{gap:8px}.logo svg{width:56px;height:56px;margin:-4px 0}.wm{font-size:40px}.bar .btn{padding:0 14px;font-size:14px;min-height:40px}.cover{aspect-ratio:5/2}.bars .b{grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;font-size:14.5px}.dep{transform:none}}
+@media(prefers-reduced-motion:reduce){.orbit,.ticker div{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#inicio" aria-label="Giu pelo mundo, início">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><defs><clipPath id="gc"><circle cx="28" cy="28" r="16"/></clipPath></defs><circle cx="28" cy="28" r="16" fill="#1FB5C1"/><g clip-path="url(#gc)" fill="#7bc47f"><path d="M14 17c4-3 9-3 11 0s-1 6 2 8-1 6-4 5-3 4-6 3-4-5-6-7 0-6 3-9Z"/><path d="M29 13c3-1 7 0 9 2s-2 4 1 6 4 1 4 5-3 5-6 4-2-4-5-5-4-3-3-6 0-5 0-6Z"/><path d="M27 36c2-2 6-1 7 2s-1 6-3 7-4-1-5-3 0-4 1-6Z"/><path d="M37 33c2 0 4 1 4 3s-2 3-4 2-2-5 0-5Z"/></g><circle cx="28" cy="28" r="16" fill="none" stroke="#072a2e" stroke-width="1.5" opacity=".35"/><ellipse cx="24" cy="21" rx="5" ry="3" fill="#fff" opacity=".35"/><g class="orbit"><circle cx="28" cy="28" r="23" fill="none" stroke="#1FB5C1" stroke-width="1.2" stroke-dasharray="1 4" opacity=".6"/><path transform="translate(28 5) scale(1.3)" d="M-9 0 L7 -1.5 L10 0 L7 1.5Z M-1 -1 L-4 -8 L0 -8 L4 -1Z M-1 1 L-4 8 L0 8 L4 1Z M-8 -1 L-10 -4.5 L-8 -4.5 L-6 -1Z M-8 1 L-10 4.5 L-8 4.5 L-6 1Z" fill="#FD91CC"/></g></svg>
+    <span class="wm">Giu <span>pelo mundo</span><svg class="trail" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="tmask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="330" height="60"><path class="tm" pathLength="1" d="M6 20 C40 32 70 12 110 22 S180 32 222 21 S268 19 283 20"/></mask></defs><g class="all"><circle class="st0" cx="6" cy="20" r="3.5"/><path class="tp" mask="url(#tmask)" d="M6 20 C40 32 70 12 110 22 S180 32 222 21 S268 19 283 20"/><path class="ar" d="M281 13 L296 20 L281 27 L285 20Z"/></g></svg></span>
+  </a>
+  <nav aria-label="Seções">
+    <a class="hot" href="#cupons">Cupons</a><a href="#guias">Guias</a><a href="#quiz">Pra onde ir?</a><a href="#gastos">Quanto gastei</a><a href="#destinos">Passeios</a><a class="opt2" href="#passaporte">Passaporte</a><a class="opt2" href="#sobre">Sobre</a><a href="#marcas">Para marcas</a>
+  </nav>
+  <a class="btn solid" href="#guias">Ver os guias</a>
+</div></header>
+
+<main>
+<section class="band" id="inicio"><div class="wrap hero">
+  <div class="txt">
+    <div class="kicker">Giulia Matos, de Salvador pro mundo</div>
+    <h1>Viajar melhor <span class="hl">gastando menos</span></h1>
+    <p class="lead">Já paguei caro e já caí em muita furada viajando. Hoje eu sei achar o precinho e conto tudo aqui: roteiro, passeio e cupom, pra sua viagem ser linda e o cartão voltar inteiro.</p>
+    <div class="acts">
+      <a class="btn solid" href="#guias">Quero meu roteiro</a>
+      <a class="btn sandb" href="#cupons">Pegar meus cupons</a>
+    </div>
+    <div class="stats">
+      <div><b>6,9 mil</b><span>viajantes pelo mundo</span></div>
+      <div><b>4 guias</b><span>prontos pra baixar</span></div>
+      <div><b>12 países</b><span>e a Finlândia vem aí</span></div>
+    </div>
+  </div>
+  <div class="fig" aria-label="Colagem de fotos da Giulia em Barcelona, Ronda, Amsterdam, Sardenha, Setenil, Gruyères, Suíça, Toscana, Bahia, Mineirão e Mallorca, cercadas por uma rota circular que passa por Salvador, Lisboa, Madrid, Barcelona, Londres, Edimburgo, Amsterdam, Milão, Florença e Roma">
+    <svg viewBox="0 0 780 760" aria-hidden="true">
+      <path id="rota" class="route" d="M390 60 A320 320 0 1 1 390 700 A320 320 0 1 1 390 60"/>
+      <g class="pins">
+        <circle class="pin home" cx="202" cy="639" r="9"/><circle class="pin" cx="86" cy="479" r="7"/><circle class="pin" cx="86" cy="281" r="7"/><circle class="pin" cx="202" cy="121" r="7"/><circle class="pin" cx="390" cy="60" r="8"/><circle class="pin" cx="578" cy="121" r="7"/><circle class="pin" cx="694" cy="281" r="7"/><circle class="pin" cx="694" cy="479" r="7"/><circle class="pin" cx="578" cy="639" r="7"/><circle class="pin" cx="390" cy="700" r="8"/>
+      </g>
+      <text class="city" x="188" y="676" text-anchor="end">Salvador</text>
+      <text class="city in" x="104" y="489">Lisboa</text>
+      <text class="city in" x="104" y="291">Madrid</text>
+      <text class="city" x="188" y="104" text-anchor="end">Barcelona</text>
+      <text class="city" x="390" y="36" text-anchor="middle">Londres</text>
+      <text class="city" x="592" y="104">Edimburgo</text>
+      <text class="city in" x="676" y="291" text-anchor="end">Amsterdam</text>
+      <text class="city in" x="676" y="489" text-anchor="end">Milão</text>
+      <text class="city" x="592" y="676">Florença</text>
+      <text class="city" x="390" y="742" text-anchor="middle">Roma</text>
+      <g id="movers">
+        <circle r="6" fill="#FD91CC"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#rota"/></animateMotion></circle>
+        <circle r="5" fill="#1FB5C1"><animateMotion dur="7s" begin="-2.3s" repeatCount="indefinite"><mpath href="#rota"/></animateMotion></circle>
+        <circle r="4" fill="#FD91CC"><animateMotion dur="7s" begin="-4.6s" repeatCount="indefinite"><mpath href="#rota"/></animateMotion></circle>
+        <path d="M-12 0 L10 -2 L14 0 L10 2Z M-2 -1 L-6 -11 L-1 -11 L5 -1Z M-2 1 L-6 11 L-1 11 L5 1Z M-11 -1 L-14 -6 L-11 -6 L-8 -1Z M-11 1 L-14 6 L-11 6 L-8 1Z" fill="var(--tqd)"><animateMotion dur="12s" repeatCount="indefinite" rotate="auto"><mpath href="#rota"/></animateMotion></path>
+      </g>
+    </svg>
+    <div class="clg">
+      <div class="pc big" style="left:37.82%;top:32.57%;width:24.36%;height:34.87%;transform:rotate(-3deg);z-index:40"><img src="hero-barcelona.jpg" alt="Giulia em frente à Sagrada Família, em Barcelona" style="object-position:60% 35%" decoding="async" fetchpriority="high"><i>Barcelona</i></div>
+      <div class="pc sm" style="left:38.65%;top:70.34%;width:27.31%;height:17.75%;transform:rotate(-0.7deg);z-index:39"><img src="hero-setenil.jpg" alt="Giulia e Danilo num mirante em Setenil de las Bodegas" style="object-position:62% 50%" decoding="async"><i>Setenil</i></div>
+      <div class="pc sm" style="left:18.59%;top:27.03%;width:18.21%;height:25.41%;transform:rotate(-0.0deg);z-index:38"><img src="hero-ronda.jpg" alt="Giulia com uma taça de vinho num terraço em Ronda" style="object-position:70% 50%" decoding="async"><i>Ronda</i></div>
+      <div class="pc sm" style="left:66.28%;top:39.66%;width:18.21%;height:25.41%;transform:rotate(0.4deg);z-index:37"><img src="hero-amsterdam.jpg" alt="Giulia ao lado de uma bicicleta rosa com flores em Amsterdam" style="object-position:62% 40%" decoding="async"><i>Amsterdam</i></div>
+      <div class="pc sm" style="left:20.13%;top:52.29%;width:18.21%;height:25.41%;transform:rotate(6.5deg);z-index:36"><img src="hero-londres.jpg" alt="Giulia na ponte de Westminster, em Londres" style="object-position:70% 50%" decoding="async"><i>Londres</i></div>
+      <div class="pc sm" style="left:40.13%;top:9.66%;width:18.21%;height:25.41%;transform:rotate(-1.9deg);z-index:35"><img src="hero-sardenha.jpg" alt="Giulia e Danilo num banco de pedra" style="object-position:72% 42%" decoding="async"><i>Sardenha</i></div>
+      <div class="pc sm" style="left:58.59%;top:19.14%;width:18.21%;height:25.41%;transform:rotate(2.5deg);z-index:34"><img src="hero-roma.jpg" alt="Giulia no Coliseu, em Roma" style="object-position:55% 45%" decoding="async"><i>Roma</i></div>
+      <div class="pc sm" style="left:61.67%;top:52.29%;width:18.21%;height:25.41%;transform:rotate(3.0deg);z-index:33"><img src="hero-gruyeres.jpg" alt="Selfie da Giulia com amigos em Gruyères" style="object-position:45% 60%" decoding="async"><i>Gruyères</i></div>
+      <div class="pc sm" style="left:12.44%;top:39.66%;width:18.21%;height:25.41%;transform:rotate(0.6deg);z-index:32"><img src="hero-mallorca.jpg" alt="Giulia no mar de uma enseada em Mallorca" style="object-position:55% 45%" decoding="async"><i>Mallorca</i></div>
+      <div class="pc sm" style="left:26.28%;top:15.98%;width:18.21%;height:25.41%;transform:rotate(3.1deg);z-index:31"><img src="hero-florenca.jpg" alt="Giulia e Danilo na frente do Duomo de Florença" style="object-position:60% 75%" decoding="async"><i>Florença</i></div>
+      <div class="pc sm" style="left:69.36%;top:31.77%;width:18.21%;height:25.41%;transform:rotate(-6.7deg);z-index:30"><img src="hero-toscana.jpg" alt="Giulia e Danilo sob um arco de pedra na Toscana" style="object-position:50% 55%" decoding="async"><i>Toscana</i></div>
+      <div class="pc sm" style="left:35.51%;top:63.35%;width:18.21%;height:25.41%;transform:rotate(6.2deg);z-index:29"><img src="hero-milao.jpg" alt="Giulia na frente do Duomo de Milão" style="object-position:55% 50%" decoding="async"><i>Milão</i></div>
+      <div class="pc sm" style="left:47.82%;top:11.24%;width:18.21%;height:25.41%;transform:rotate(5.2deg);z-index:28"><img src="hero-bahia.jpg" alt="Giulia na praia com um drink no cacau" style="object-position:50% 40%" decoding="async"><i>Bahia</i></div>
+      <div class="pc sm" style="left:55.51%;top:58.61%;width:18.21%;height:25.41%;transform:rotate(-1.3deg);z-index:27"><img src="hero-lauterbrunnen.jpg" alt="Giulia no vale de Lauterbrunnen" style="object-position:45% 60%" decoding="async"><i>Lauterbrunnen</i></div>
+      <div class="pc sm" style="left:26.28%;top:58.61%;width:18.21%;height:25.41%;transform:rotate(5.7deg);z-index:26"><img src="hero-suica.jpg" alt="Giulia e Danilo na frente de um lago na Suíça" style="object-position:50% 62%" decoding="async"><i>Suíça</i></div>
+      <div class="pc sm" style="left:63.21%;top:25.45%;width:18.21%;height:25.41%;transform:rotate(6.9deg);z-index:25"><img src="hero-madrid.jpg" alt="Selfie da Giulia num jardim em Madrid" style="object-position:50% 45%" decoding="async"><i>Madrid</i></div>
+      <div class="pc sm" style="left:13.97%;top:30.19%;width:18.21%;height:25.41%;transform:rotate(1.6deg);z-index:24"><img src="hero-mineirao.jpg" alt="Giulia com a camisa do Cruzeiro no Mineirão" style="object-position:50% 35%" decoding="async"><i>Mineirão</i></div>
+      <div class="pc sm" style="left:67.82%;top:42.82%;width:18.21%;height:25.41%;transform:rotate(-3.4deg);z-index:23"><img src="hero-selfie.jpg" alt="Selfie da Giulia sob um teto de estrelas" style="object-position:50% 45%" decoding="async"><i>&nbsp;</i></div>
+    </div>
+    <div class="stamp">roteiro<br>testado</div>
+  </div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<section class="band cupband" id="cupons"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Copia e cola na hora de pagar</span><h2>Meus cupons</h2></div><p>Os mesmos códigos que eu uso nas minhas viagens. Toca em copiar e cola no site antes de pagar.</p></div>
+  <div class="cps" id="cps"></div>
+  <div class="cphint"><span>Arrasta pro lado pra ver todos</span><span>Hotel, trem e conta em euro com link de desconto lá embaixo, em <a href="#economize" style="color:var(--ink);font-weight:700">Economize aqui</a></span></div>
+</div></section>
+
+<section class="band" id="guias"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Roteiros prontos</span><h2>Guias de viagem</h2></div><p>Tudo o que eu queria ter na mão antes de ir. Você compra, recebe na hora e abre os mapas direto no celular.</p></div>
+  <div class="guides" id="gl"></div>
+  <div class="combo"><b>Vai pra mais de um lugar?</b><span>Na hora de pagar, dá pra levar um segundo guia por R$ 9,90.</span></div>
+  <div class="trust"><span>Pagamento seguro pela Kiwify</span><span>Pix ou cartão parcelado</span><span>Chega no seu e-mail na hora</span></div>
+</div></section>
+
+<section class="band sand" id="quiz"><div class="wrap quiz">
+  <div>
+    <span class="eyebrow">Teste de 3 toques</span>
+    <h2>Não sabe pra onde ir?</h2>
+    <p style="margin-top:18px;color:var(--soft)">Responde três perguntas que eu te digo qual roteiro combina com você e qual cupom vai te fazer economizar mais.</p>
+    <p class="hand" style="margin-top:8px">vai, é rapidinho</p>
+  </div>
+  <div class="qcard" id="qz" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="gastos"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Sem filtro</span><h2>Quanto eu gastei</h2></div><p>Os valores reais das minhas viagens, por pessoa. Escolhe o destino e vê pra onde foi cada real.</p></div>
+  <div class="gastos">
+    <div class="gbox">
+      <div class="chips" id="gch" role="group" aria-label="Escolher viagem" style="margin-bottom:18px"></div>
+      <div class="gtop"><h3 id="gt"></h3><small id="gd"></small></div>
+      <div class="bars" id="gb"></div>
+      <div class="gsum" id="gs"></div>
+      <div class="acts" id="ga"></div>
+    </div>
+    <figure class="gphoto" style="margin:0"><img id="gimg" src="madrid.jpg" alt="" loading="lazy"><i id="gcap">Madrid</i></figure>
+  </div>
+</div></section>
+
+<section class="band sand" id="depoimentos"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Quem foi com meu roteiro</span><h2>Elas viajaram com meus guias</h2></div><p>Mensagens de seguidoras que usaram os roteiros e os cupons.</p></div>
+  <div class="deps" id="dps"></div>
+  <div class="acts" style="margin-top:28px"><a class="btn solid" href="#guias">Quero viajar assim</a></div>
+</div></section>
+
+<section class="band" id="lugares"><div class="wrap">
+  <div class="head"><h2>Por onde eu já andei</h2><div class="nav2"><button id="pv" aria-label="Fotos anteriores">&#8249;</button><button id="nx" aria-label="Próximas fotos">&#8250;</button></div></div>
+  <p style="color:var(--soft);margin:-18px 0 8px">12 países e contando. Cada dica daqui eu vi de perto.</p>
+  <div class="posts" id="ps"></div>
+</div></section>
+
+<section class="band" id="passaporte" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Meu passaporte</h2><p>Toca num carimbo pra ver o que eu fiz em cada país.</p></div>
+  <div class="counter"><span><b>12</b> países carimbados</span><span><b>2</b> continentes</span><span><b>1</b> mala sendo feita</span></div>
+  <div class="pass"><div class="stamps" id="sts"></div><aside class="det" id="det" aria-live="polite"></aside></div>
+</div></section>
+
+<section class="band sand" id="destinos"><div class="wrap">
+  <div class="head"><h2>Passeios que eu fiz e indico</h2><p>Reserva pela GetYourGuide. O meu cupom dá 5% de desconto no passeio.</p></div>
+  <div class="coupon"><span><b>5% off</b> com o meu cupom</span><code id="cup">GIUPELOMUNDOO5</code><button class="btn copy" data-c="GIUPELOMUNDOO5">Copiar cupom</button><a class="btn" href="https://gyg.me/giupelomundoo-app">Ver todos</a></div>
+  <div class="chips" id="ch" role="group" aria-label="Filtrar por país"></div>
+  <div class="tours" id="tl"></div>
+</div></section>
+
+<section class="band" id="economize"><div class="wrap">
+  <div class="head"><h2>Economize aqui</h2><p>Os sites que eu uso pra pagar menos em hotel, trem, carro e seguro. Onde tem cupom, é só copiar antes de pagar.</p></div>
+  <div class="partners" id="pl"></div>
+  <div class="check">
+    <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="8" width="56" height="66" rx="8" fill="#fff"/><rect x="28" y="3" width="24" height="12" rx="4" fill="#072a2e"/><g stroke="#1FB5C1" stroke-width="5" stroke-linecap="round" fill="none"><path d="M22 30l5 5 9-10"/><path d="M22 48l5 5 9-10"/></g><g stroke="#e6d6bb" stroke-width="5" stroke-linecap="round"><path d="M44 31h14"/><path d="M44 49h14"/><path d="M24 64h34"/></g></svg>
+    <div><h3>Checklist grátis: o que levar pra Europa</h3><p>Manda <b>CHECKLIST</b> no meu direct que eu te envio.</p></div>
+    <a class="btn" href="https://ig.me/m/giupelomundoo">Pedir no direct</a>
+  </div>
+</div></section>
+
+<section class="band" id="brasil" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Pelo Brasil</h2><p>Antes de rodar o mundo, eu rodei a minha casa. E ainda tem muito canto do Brasil pra mostrar.</p></div>
+  <div class="bahia">
+    <div>
+      <small style="font-weight:700;color:#072a2e">Minha casa</small>
+      <h2 style="margin-top:6px">Bahia</h2>
+      <p style="margin-top:14px">Sou de Salvador. Itacimirim, o litoral norte e os cantos da cidade que turista não acha sozinho vão ganhar roteiro aqui.</p>
+      <a class="btn" style="border-color:#072a2e;color:#072a2e;margin-top:8px" href="https://www.instagram.com/giupelomundoo">Ver dicas da Bahia no Instagram</a>
+    </div>
+    <svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="230" cy="58" r="30" fill="#FD91CC"/><path d="M0 140 Q75 112 150 136 T300 128 V200 H0Z" fill="#F1DEC1"/><path d="M0 150 Q80 132 160 152 T300 142" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><path d="M60 140 C64 100 70 82 84 64" stroke="#072a2e" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#0b6b73"><path d="M84 64 q-30 -6 -44 12 q20 -4 44 -12Z"/><path d="M84 64 q-10 -28 -34 -30 q16 12 34 30Z"/><path d="M84 64 q20 -24 44 -18 q-24 2 -44 18Z"/><path d="M84 64 q34 -4 44 16 q-22 -12 -44 -16Z"/></g></svg>
+  </div>
+  <div class="br" id="br"></div>
+</div></section>
+
+<section class="band sand" id="sobre"><div class="wrap split">
+  <div class="ph" id="vid"></div>
+  <div>
+    <h2>Oi, eu sou a Giulia</h2>
+    <p style="margin-top:18px">Sou baiana de Salvador, médica e apaixonada por viajar. Nas primeiras viagens eu passei aperto. Foi prejuízo atrás de prejuízo até eu aprender a pesquisar, comparar e comprar no precinho.</p>
+    <p>Criei o Instagram pra ninguém passar pelo que eu passei. Aqui ficam os roteiros prontos, os passeios que valeram a pena e os cupons que eu mesma uso.</p>
+    <p class="hand">te encontro no próximo destino</p>
+    <div class="acts" style="margin-top:22px"><a class="btn solid" href="#guias">Ver meus guias</a><a class="btn" href="https://www.instagram.com/giupelomundoo">Seguir @giupelomundoo</a></div>
+  </div>
+</div></section>
+
+<section class="band brands" id="marcas"><div class="wrap">
+  <div class="head"><h2>Para marcas e parcerias</h2><p>Hotéis, passeios, restaurantes e marcas de viagem que querem chegar em quem está planejando a próxima viagem.</p></div>
+  <div class="nums">
+    <div class="n"><b>6,9 mil</b><span>seguidores no Instagram</span></div>
+    <div class="n"><b>+3 milhões</b><span>de views</span></div>
+    <div class="n"><b>53 mil</b><span>views no segundo maior</span></div>
+    <div class="n"><b>159</b><span>publicações de viagem</span></div>
+  </div>
+  <div class="acts"><a class="btn solid" href="mailto:contatogiuliamatos@hotmail.com?subject=Parceria%20Giu%20pelo%20mundo">Falar sobre parceria</a><button class="btn copy" data-c="contatogiuliamatos@hotmail.com">Copiar e-mail</button></div>
+  <p class="mail">contatogiuliamatos@hotmail.com</p>
+</div></section>
+
+<section class="band" id="loja"><div class="wrap">
+  <div class="head"><h2>Minhas escolhas</h2><p>O que vai comigo na mala.</p></div>
+  <div class="shop">
+    <div class="p"><h3>Loja na Shopee</h3><p>Os achados que eu levo na mala.</p><div class="row"><a class="btn solid" href="https://collshp.com/giuliamatos?view=storefront">Abrir loja</a></div></div>
+    <div class="p"><h3>Minhas escolhas na SHEIN</h3><p>Looks de viagem que eu uso. Código <b>26CAJ</b>.</p><div class="row"><a class="btn solid" href="https://onelink.shein.com/58/660l2mhuxiys">Ver looks</a><button class="btn copy" data-c="26CAJ">Copiar código</button></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Giu pelo mundo · Giulia Matos · Salvador, Bahia</span><a href="https://www.instagram.com/giupelomundoo">@giupelomundoo</a></div></footer>
+<div class="sbar" id="sbar"><a class="btn solid" href="#guias">Guias desde R$ 9,90</a><a class="btn out" href="#cupons">Cupons</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ============ PRA GIU PREENCHER ============
+   VIDEO: nome do arquivo do vídeo de apresentação (ex.: 'oi-giu.mp4'). Vazio = mostra a foto.
+   DEPOIMENTOS: { nome:'Ana', de:'Salvador', guia:'Guia Mallorca', texto:'...', img:'print-ana.jpg' }
+   GASTOS: valores por pessoa, em reais. null = ainda não preenchido.            */
+const VIDEO='';
+const DEPOIMENTOS=[];
+const GASTOS={
+ Madrid:{img:'madrid',pos:'50% 40%',dias:null,guia:2,itens:[['Hospedagem',null],['Passeios',null],['Comida',null],['Transporte',null]],economia:null},
+ Mallorca:{img:'mallorca',pos:'40% 60%',dias:null,guia:1,itens:[['Hospedagem',null],['Passeios',null],['Comida',null],['Carro',null]],economia:null},
+ Toscana:{img:'florenca',pos:'50% 74%',dias:null,guia:0,itens:[['Hospedagem',null],['Vinícolas',null],['Comida',null],['Carro',null]],economia:null}
+};
+/* ========================================== */
+
+const ic={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5"/></svg>'};
+const K='https://pay.kiwify.com.br/';
+const guides=[
+ {n:'Guia Toscana',p:'19,90',x:'ou 4x de R$ 5,42',u:K+'vqfltG1',img:'florenca',pos:'50% 74%',l:['Onde ficar em Florença, Chianti e Val d’Orcia','Vinícolas do Chianti que pedem reserva','Carro, ZTL e regras pra não levar multa','Mapa interativo pronto no Google Maps']},
+ {n:'Guia Mallorca',p:'19,90',x:'ou 4x de R$ 5,42',u:K+'mhIbang',img:'mallorca',pos:'40% 60%',l:['Hotéis por região e faixa de preço','Mais de 15 praias: estacionamento, banheiro, trilha','Onde comer, até estrela Michelin','Quantos dias ficar e onde fazer base']},
+ {n:'Guia Madrid',p:'19,90',x:'ou 4x de R$ 5,42',u:K+'ZG1Z1YQ',img:'madrid',pos:'50% 40%',l:['Mais de 15 pontos turísticos','Mais de 35 restaurantes, rooftops e bares','Lojas, mercados, outlets e 4 bate-voltas','Links e mapas de cada lugar']},
+ {n:'Madrid em 1 dia',p:'9,90',x:'ou 2x de R$ 5,21',u:K+'KtcdALQ',clock:true,t:'1 dia',l:['Roteiro de hora em hora','Onde guardar a mala e como circular','Plano B pra chuva ou cansaço','Checklist e mapa interativo']}
+];
+const clock='<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice"><rect width="400" height="340" fill="#1FB5C1"/><circle cx="200" cy="160" r="92" fill="#FBF4E8"/><circle cx="200" cy="160" r="92" fill="none" stroke="#072a2e" stroke-width="6"/><g stroke="#072a2e" stroke-width="5" stroke-linecap="round"><path d="M200 160V100"/><path d="M200 160l40 24"/></g><circle cx="200" cy="160" r="8" fill="#FD91CC"/><path d="M40 300 C120 260 280 330 360 280" stroke="#FBF4E8" stroke-width="6" fill="none" stroke-dasharray="1 13" stroke-linecap="round"/><circle cx="360" cy="280" r="9" fill="#FD91CC"/></svg>';
+const cov=g=>g.clock?clock:`<img src="${g.img}.jpg" alt="" style="object-position:${g.pos}" loading="lazy">`;
+document.getElementById('gl').innerHTML=guides.map(g=>`<article class="g"><div class="cover">${cov(g)}<span class="tag">${g.t||'Guia completo'}</span></div><div class="in"><h3>${g.n}</h3><ul>${g.l.map(i=>`<li>${i}</li>`).join('')}</ul><div class="price"><b>R$ ${g.p}</b><span>${g.x}</span></div><a class="btn solid" href="${g.u}">Comprar guia</a></div></article>`).join('');
+
+/* CUPONS */
+const CUP=[
+ {s:'GetYourGuide',o:'Passeios e ingressos',off:'5%',c:'GIUPELOMUNDOO5',u:'https://gyg.me/giupelomundoo-app'},
+ {s:'Rentcars',o:'Aluguel de carro',off:'5%',c:'GIUPELOMUNDO',u:'https://www.rentcars.com/pt-br/?requestorid=10925&utm_source=www.instagram.com%2Fgiupelomundoo%3Futm_source%3Dqr&utm_medium=afiliado-link'},
+ {s:'Real Seguros',o:'Seguro viagem',off:'Desconto',c:'GIULIAMATOS',u:'https://www.seguroviagem.srv.br/?ag=giuliamatos'},
+ {s:'TheFork',o:'Restaurantes na Europa',off:'Desconto',c:'852498BD',u:'https://tfk.io/f67bcye7'},
+ {s:'SHEIN',o:'Looks de viagem',off:'Desconto',c:'26CAJ',u:'https://onelink.shein.com/58/660l2mhuxiys'}
+];
+document.getElementById('cps').innerHTML=CUP.map(x=>`<div class="cp"><div class="top"><div><small>${x.o}</small><b>${x.s}</b></div><div class="off">${x.off}${x.off.endsWith('%')?'<small>off</small>':''}</div></div><div class="code"><code>${x.c}</code></div><div class="row"><button class="btn solid copy" data-c="${x.c}">Copiar</button><a class="btn" href="${x.u}">Usar</a></div></div>`).join('');
+
+/* PASSEIOS */
+const tours=[
+ ['Espanha','Madrid','Estádio Santiago Bernabéu','https://gyg.me/bA2eX5Qf'],
+ ['Espanha','Barcelona','Sagrada Família','https://gyg.me/noScFYkQ'],
+ ['Espanha','Maiorca','Cuevas del Drach','https://gyg.me/cQdqcbbC'],
+ ['Itália','Roma','Coliseu, Fórum Romano e Palatino','https://gyg.me/TiEWPPs3'],
+ ['Itália','Milão','Catedral e terraço','https://gyg.me/beGb6TGq'],
+ ['Itália','Sardenha','Barco pelo Golfo di Orosei','https://gyg.me/2S51QKvI'],
+ ['Portugal','Lisboa','Oceanário de Lisboa','https://gyg.me/n37XrLFT'],
+ ['Holanda','Amsterdam','Barco com queijos e vinhos','https://gyg.me/AkY6Q4AY'],
+ ['Holanda','Amsterdam','Heineken Experience','https://gyg.me/h4iaNSny'],
+ ['Suíça','Broc','Fábrica de chocolate Maison Cailler','https://gyg.me/nhSvunqz'],
+ ['Espanha','Madrid','Guia Madrid completo',K+'ZG1Z1YQ',1],
+ ['Espanha','Maiorca','Guia Mallorca completo',K+'mhIbang',1],
+ ['Itália','Toscana','Guia Toscana completo',K+'vqfltG1',1]
+];
+const th={Madrid:'madrid',Barcelona:'barcelona',Maiorca:'mallorca',Roma:'roma',Milão:'milao',Sardenha:'sardenha',Amsterdam:'amsterdam',Toscana:'florenca'};
+const countries=['Todos',...new Set(tours.map(t=>t[0]))];
+const ch=document.getElementById('ch'),tl=document.getElementById('tl');
+let cur='Todos';
+const draw=()=>{
+  ch.innerHTML=countries.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-k="${c}">${c}</button>`).join('');
+  tl.innerHTML=tours.filter(t=>cur==='Todos'?!t[4]:t[0]===cur).map(t=>`<a class="t${t[4]?' guia':''}" href="${t[3]}"><span class="dot">${th[t[1]]?`<img src="${th[t[1]]}.jpg" alt="" loading="lazy">`:(t[4]?ic.book:ic.pin)}</span><span><small>${t[1]} · ${t[0]}${t[4]?' · guia':''}</small><b>${t[2]}</b></span></a>`).join('');
+};
+ch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;draw()});
+draw();
+
+const partners=[
+ ['Hoteis.com','Reserva de hotel com o meu link.','https://www.hotels.com/affiliate/OwjlYTl'],
+ ['Trainpal','Passagem de trem na Europa com desconto.','https://t.trainpal.com/5vapGOY'],
+ ['Omio','Trem, ônibus e avião no mesmo lugar.','https://omio.sjv.io/zzkybG'],
+ ['Real Seguros','Seguro viagem com desconto.','https://www.seguroviagem.srv.br/?ag=giuliamatos','GIULIAMATOS'],
+ ['Rentcars','Aluguel de carro com 5% off.','https://www.rentcars.com/pt-br/?requestorid=10925&utm_source=www.instagram.com%2Fgiupelomundoo%3Futm_source%3Dqr&utm_medium=afiliado-link','GIUPELOMUNDO'],
+ ['TheFork','Desconto em restaurantes pela Europa.','https://tfk.io/f67bcye7','852498BD'],
+ ['Wise','Conta em euro com a primeira transferência sem tarifa.','https://wise.com/invite/ihpc/giuliag548']
+];
+document.getElementById('pl').innerHTML=partners.map(p=>`<div class="p"><h3>${p[0]}</h3><p>${p[1]}${p[3]?` Cupom <b>${p[3]}</b>.`:''}</p><div class="row"><a class="btn solid" href="${p[2]}">Acessar</a>${p[3]?`<button class="btn copy" data-c="${p[3]}">Copiar cupom</button>`:''}</div></div>`).join('');
+
+/* QUIZ */
+const QS=[
+ {q:'Quantos dias você tem nesse destino?',o:[['Só 1 dia','escala ou bate-volta'],['De 3 a 5 dias',''],['6 dias ou mais','']]},
+ {q:'Qual é a sua vibe?',o:[['Praia e mar azul',''],['Cidade, compras e comida boa',''],['Campo, vinho e vilarejo','']]},
+ {q:'Onde você mais quer economizar?',o:[['Passeios e ingressos',''],['Restaurantes',''],['Aluguel de carro',''],['Seguro viagem','']]}
+];
+const QCUP=[CUP[0],CUP[3],CUP[1],CUP[2]];
+const qz=document.getElementById('qz');let qa=[];
+const why={0:'Florença, o Chianti e os vilarejos da Val d’Orcia, com as vinícolas que pedem reserva e as regras de carro pra não levar multa.',1:'As praias certas pra cada dia, onde fazer base e onde comer bem, até estrela Michelin.',2:'Os pontos turísticos, mais de 35 restaurantes e rooftops e 4 bate-voltas pra encaixar nos seus dias.',3:'Um dia inteiro de hora em hora, com onde guardar a mala e plano B pra chuva.'};
+const qDraw=()=>{
+  const prog=`<div class="qprog">${QS.map((_,i)=>`<i class="${i<=qa.length?'on':''}"></i>`).join('')}</div>`;
+  if(qa.length<QS.length){
+    const s=QS[qa.length];
+    qz.innerHTML=prog+`<small style="color:var(--soft)">Pergunta ${qa.length+1} de 3</small><h3 style="margin-top:4px">${s.q}</h3><div class="opts">${s.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${'ABCD'[i]}</span><div>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</div></button>`).join('')}</div>${qa.length?'<button class="qback" data-b="1">‹ Voltar</button>':''}`;
+    return;
+  }
+  const gi=qa[0]===0?3:[1,2,0][qa[1]];const g=guides[gi];const c=QCUP[qa[2]];
+  qz.innerHTML=`<div class="qprog">${QS.map(()=>'<i class="on"></i>').join('')}</div><div class="res"><div class="im">${cov(g)}<b>Seu roteiro</b></div><h3 style="margin-bottom:8px">${g.n}</h3><p>${why[gi]}</p><div class="buy"><b>R$ ${g.p}</b><a class="btn solid" href="${g.u}">Comprar meu guia</a></div><div class="mini"><span>Pra economizar em <b>${c.o.toLowerCase()}</b>, use <b>${c.s}</b>:</span><code>${c.c}</code><button class="btn copy" data-c="${c.c}">Copiar</button></div><button class="qback" data-r="1">Refazer o teste</button></div>`;
+};
+qz.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');if(o){qa.push(+o.dataset.i);qDraw();return}
+  if(e.target.closest('[data-b]')){qa.pop();qDraw();return}
+  if(e.target.closest('[data-r]')){qa=[];qDraw()}
+});
+qDraw();
+
+/* QUANTO GASTEI */
+const brl=v=>'R$ '+v.toLocaleString('pt-BR');
+const gch=document.getElementById('gch');let gk='Madrid';
+const gDraw=()=>{
+  const d=GASTOS[gk];const g=guides[d.guia];
+  gch.innerHTML=Object.keys(GASTOS).map(k=>`<button class="chip" aria-pressed="${k===gk}" data-k="${k}">${k}</button>`).join('');
+  document.getElementById('gt').textContent=gk;
+  document.getElementById('gd').textContent=d.dias?`${d.dias} dias, por pessoa`:'por pessoa';
+  const max=Math.max(1,...d.itens.map(i=>i[1]||0));
+  document.getElementById('gb').innerHTML=d.itens.map(i=>`<div class="b${i[1]==null?' pend':''}"><span>${i[0]}</span><div class="track"><div class="fill" data-w="${i[1]==null?0:Math.round(i[1]/max*100)}"></div></div><b>${i[1]==null?'em breve':brl(i[1])}</b></div>`).join('');
+  const tot=d.itens.every(i=>i[1]!=null)?d.itens.reduce((a,i)=>a+i[1],0):null;
+  document.getElementById('gs').innerHTML=`<div><small>Total da viagem</small><b>${tot==null?'em breve':brl(tot)}</b></div><div class="save"><small>Economizei com cupons</small><b>${d.economia==null?'em breve':brl(d.economia)}</b></div>`;
+  document.getElementById('ga').innerHTML=`<a class="btn solid" href="${g.u}">Quero o ${g.n}</a><a class="btn" href="#cupons">Ver cupons</a>`;
+  const im=document.getElementById('gimg');im.src=`${d.img}.jpg`;im.style.objectPosition=d.pos;im.alt=`Giulia em ${gk}`;
+  document.getElementById('gcap').textContent=gk;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#gb .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+};
+gch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gk=b.dataset.k;gDraw()});
+gDraw();
+
+/* DEPOIMENTOS */
+const dps=document.getElementById('dps');
+dps.innerHTML=DEPOIMENTOS.length?DEPOIMENTOS.map((d,i)=>`<figure class="dep" style="--r:${[-1.5,1,-.8][i%3]}deg;margin:0">${d.img?`<img src="${d.img}" alt="Mensagem de ${d.nome}" loading="lazy">`:''}${d.texto?`<q>${d.texto}</q>`:''}<small><b>${d.nome}</b>${d.de?', '+d.de:''}${d.guia?' · '+d.guia:''}</small></figure>`).join('')
+ :[0,1,2].map(i=>`<div class="dep ph0" style="--r:${[-1.5,1,-.8][i]}deg"><div class="bub"></div><div class="bub r"></div><div class="bub" style="width:55%"></div><small style="margin-top:10px">Print de seguidora<br>entra aqui</small></div>`).join('');
+
+/* VIDEO */
+document.getElementById('vid').innerHTML=VIDEO
+ ?`<video src="${VIDEO}" poster="setenil.jpg" playsinline controls preload="metadata"></video>`
+ :`<img src="setenil.jpg" alt="Giulia sentada sob a rocha em Setenil de las Bodegas, na Espanha" style="object-position:50% 70%"><span class="vbadge"><i><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5Z" fill="#072a2e"/></svg></i>Vídeo da Giu em breve</span>`;
+
+const places=['Londres','Barcelona','Florença','Edimburgo','Mallorca','Roma','Lauterbrunnen','Madrid','Amsterdam','Ronda','Milão','Sardenha','Setenil','Salvador'];
+const row=places.map(p=>`<span>${p}</span>`).join('');
+document.getElementById('tk').innerHTML=row+row;
+
+const posts=[['londres','Londres','Inglaterra'],['amsterdam','Amsterdam','Holanda'],['roma','Roma','Itália'],['florenca','Florença','Itália'],['lauterbrunnen','Lauterbrunnen','Suíça'],['milao','Milão','Itália'],['sardenha','Sardenha','Itália'],['barcelona','Barcelona','Espanha'],['ronda','Ronda','Espanha'],['mallorca','Mallorca','Espanha'],['setenil','Setenil','Espanha'],['madrid','Madrid','Espanha']];
+const ps=document.getElementById('ps');
+ps.innerHTML=posts.map((p,i)=>`<figure class="post" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i%6]}deg;margin:0"><img src="${p[0]}.jpg" alt="Giulia em ${p[1]}" loading="lazy"><i>${p[1]}<small>${p[2]}</small></i></figure>`).join('');
+const go=d=>ps.scrollBy({left:d*(ps.querySelector('.post').offsetWidth+26)*2,behavior:'smooth'});
+document.getElementById('pv').onclick=()=>go(-1);document.getElementById('nx').onclick=()=>go(1);
+ps.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});ps.tabIndex=0;
+const F={
+pt:'<rect width="60" height="40" fill="#e0262b"/><rect width="24" height="40" fill="#0a6b34"/><circle cx="24" cy="20" r="7" fill="#f7d417"/>',
+es:'<rect width="60" height="40" fill="#c60b1e"/><rect y="10" width="60" height="20" fill="#ffc400"/>',
+en:'<rect width="60" height="40" fill="#fff"/><rect x="25" width="10" height="40" fill="#ce1124"/><rect y="15" width="60" height="10" fill="#ce1124"/>',
+sc:'<rect width="60" height="40" fill="#005eb8"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="7"/>',
+ad:'<rect width="60" height="40" fill="#fedf00"/><rect width="20" height="40" fill="#10069f"/><rect x="40" width="20" height="40" fill="#d50032"/>',
+be:'<rect width="60" height="40" fill="#fdda24"/><rect width="20" height="40" fill="#111"/><rect x="40" width="20" height="40" fill="#ef3340"/>',
+nl:'<rect width="60" height="40" fill="#fff"/><rect width="60" height="13.3" fill="#ae1c28"/><rect y="26.7" width="60" height="13.3" fill="#21468b"/>',
+uy:'<rect width="60" height="40" fill="#fff"/><g fill="#0038a8"><rect y="4.4" width="60" height="4.4"/><rect y="13.3" width="60" height="4.4"/><rect y="22.2" width="60" height="4.4"/><rect y="31.1" width="60" height="4.4"/></g><rect width="24" height="22" fill="#fff"/><circle cx="12" cy="11" r="6" fill="#fcd116"/>',
+ar:'<rect width="60" height="40" fill="#74acdf"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><circle cx="30" cy="20" r="4" fill="#f6b40e"/>',
+fr:'<rect width="60" height="40" fill="#fff"/><rect width="20" height="40" fill="#0055a4"/><rect x="40" width="20" height="40" fill="#ef4135"/>',
+it:'<rect width="60" height="40" fill="#fff"/><rect width="20" height="40" fill="#009246"/><rect x="40" width="20" height="40" fill="#ce2b37"/>',
+ch:'<rect width="60" height="40" fill="#da291c"/><rect x="26" y="9" width="8" height="22" fill="#fff"/><rect x="19" y="16" width="22" height="8" fill="#fff"/>',
+fi:'<rect width="60" height="40" fill="#fff"/><rect x="16" width="10" height="40" fill="#002f6c"/><rect y="15" width="60" height="10" fill="#002f6c"/>'};
+const C=[
+{k:'it',n:'Itália',c:'Europa',im:'roma',cities:'Roma, Florença, Milão, Toscana e Sardenha',f:'Itália',g:'#guias'},
+{k:'es',n:'Espanha',c:'Europa',im:'barcelona',cities:'Madrid, Barcelona, Mallorca, Ronda e Setenil',f:'Espanha',g:'#guias'},
+{k:'pt',n:'Portugal',c:'Europa',cities:'Lisboa e o Oceanário',f:'Portugal'},
+{k:'fr',n:'França',c:'Europa'},
+{k:'en',n:'Inglaterra',c:'Europa',im:'londres',cities:'Londres'},
+{k:'sc',n:'Escócia',c:'Europa',cities:'Edimburgo'},
+{k:'nl',n:'Holanda',c:'Europa',im:'amsterdam',cities:'Amsterdam',f:'Holanda'},
+{k:'be',n:'Bélgica',c:'Europa'},
+{k:'ch',n:'Suíça',c:'Europa',im:'lauterbrunnen',cities:'Lauterbrunnen e a fábrica da Cailler',f:'Suíça'},
+{k:'ad',n:'Andorra',c:'Europa'},
+{k:'ar',n:'Argentina',c:'América do Sul'},
+{k:'uy',n:'Uruguai',c:'América do Sul'},
+{k:'fi',n:'Finlândia',c:'Europa',next:1}];
+const sts=document.getElementById('sts'),det=document.getElementById('det');
+let sel='it';
+const flag=k=>`<svg viewBox="0 0 60 40" aria-hidden="true">${F[k]}</svg>`;
+const showDet=()=>{
+  const x=C.find(c=>c.k===sel);
+  const body=x.next?'<p>É o próximo carimbo. A mala já está sendo feita e o roteiro vai sair do forno assim que eu voltar.</p><div class="row"><a class="btn solid" href="https://www.instagram.com/giupelomundoo">Acompanhar a viagem</a></div>'
+   :`<p>${x.cities?'Por onde eu passei: '+x.cities+'.':'Carimbo garantido. As dicas daqui estão no meu Instagram.'}</p><div class="row">${x.g?`<a class="btn solid" href="${x.g}">Ver guias</a>`:''}${x.f?`<a class="btn${x.g?'':' solid'}" href="#destinos" data-f="${x.f}">Passeios com 5% off</a>`:''}${!x.f&&!x.g?'<a class="btn" href="https://www.instagram.com/giupelomundoo">Ver no Instagram</a>':''}</div>`;
+  det.innerHTML=`<div class="im">${x.im?`<img src="${x.im}.jpg" alt="Giulia na ${x.n}">`:`<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${F[x.k]}</svg>`}</div><div class="bd"><small style="color:var(--tqd);font-weight:600">${x.next?'Próximo destino':x.c}</small><h3>${x.n}</h3>${body}</div>`;
+};
+const drawSt=()=>{sts.innerHTML=C.map((c,i)=>`<button class="st${c.next?' next':''}" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg" aria-pressed="${c.k===sel}" data-k="${c.k}">${flag(c.k)}${c.n}<small>${c.next?'próximo destino':c.c}</small></button>`).join('');showDet()};
+sts.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;sel=b.dataset.k;drawSt()});
+det.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a){cur=a.dataset.f;draw()}});
+drawSt();
+document.getElementById('br').innerHTML=[['Salvador','Bahia'],['Itacimirim','Bahia'],['Próximo destino no Brasil','em breve']].map(d=>`<div><b>${d[0]}</b>${d[1]}</div>`).join('');
+
+/* COPIAR */
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)};
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  const c=b.dataset.c;
+  try{await navigator.clipboard.writeText(c);b.classList.add('ok');const t=b.textContent;b.textContent='Copiado ✓';say('Copiado: '+c+'. Agora é só colar no site');setTimeout(()=>{b.classList.remove('ok');b.textContent=t},1800)}
+  catch(_){say('Código: '+c)}
+});
+
+/* BARRA FIXA */
+const sbar=document.getElementById('sbar'),hero=document.getElementById('inicio'),foot=document.querySelector('footer');
+const vis=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));sbar.classList.toggle('on',!vis.size)},{threshold:0});
+io.observe(hero);io.observe(foot);
+
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const s=document.querySelector('.fig svg');s&&s.pauseAnimations&&s.pauseAnimations()}
+}
+</script>
+</body>
+</html>
