@@ -177,6 +177,7 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .gpais div span{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
 .gpais em{font-style:normal;color:var(--soft);font-size:13px}
 .gpais b{white-space:nowrap}
+.gpais div.gtot{border-bottom:0;border-top:2px solid var(--ink);margin-top:4px;font-weight:700}
 .gest span em{margin-left:2px}
 .gpais b i{font-style:normal;font-weight:500;font-size:13px;color:var(--soft)}
 .gpais>small em{text-transform:none;letter-spacing:0;font-weight:500}
@@ -662,8 +663,10 @@ const gDraw=()=>{
   if(gmode==='v'){
     const v=GV.find(x=>x.k===gk);itens=v.itens;title=v.t;img=v.img;pos=v.pos;cap=v.t;
     sub=(v.paises.length?v.paises.map(k=>fl(k)+cn(k)).join(' '):'Países em breve')+(v.quando?` <span>· ${v.quando}</span>`:'');
+    const cs=[...new Set(itens.filter(i=>!i[3]).map(i=>i[0]))].map(c=>({'Voos':'voos','Hospedagem':'hospedagem','Transporte':'transporte','Passeios':'passeios','No destino':'gastos no cartão'})[c]);
+    const semPais=cs.length>1?cs.slice(0,-1).join(', ')+' e '+cs.at(-1):(cs[0]||'');
     const por={};itens.forEach(i=>{const k=i[3]||'_';por[k]=(por[k]||0)+i[2]});
-    foot=`<div class="gpais"><small>Separado por país</small>${Object.keys(por).sort((a,b)=>a==='_'?1:b==='_'?-1:por[b]-por[a]).map(k=>`<div>${k==='_'?'<span>Viagem toda <em>voos, cartão e gastos sem país</em></span>':`<span>${fl(k)}${cn(k)}</span>`}<b>${brl(por[k])}</b></div>`).join('')}</div>`;
+    foot=`<div class="gpais"><small>Separado por país</small>${Object.keys(por).sort((a,b)=>a==='_'?1:b==='_'?-1:por[b]-por[a]).map(k=>`<div>${k==='_'?`<span>Sem país definido <em>${semPais}</em></span>`:`<span>${fl(k)}${cn(k)}</span>`}<b>${brl(por[k])}</b></div>`).join('')}<div class="gtot"><span>Total da viagem</span><b>${brl(sum(itens))}</b></div></div>`;
     if(v.extra)foot+=`<p class="gnote">${v.extra}</p>`;
     if(v.est)foot=estHtml(v.est,`${v.noites} noites no total`)+foot;
     acts=v.guias.map((g,n)=>`<a class="btn${n?'':' solid'}" href="${guides[g].u}">Quero o ${guides[g].n}</a>`).join('');
