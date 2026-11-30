@@ -203,7 +203,7 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 /* DEPOIMENTOS */
 .deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .dep{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;transform:rotate(var(--r));display:flex;flex-direction:column;gap:12px}
-.dep img{border-radius:14px;width:100%;aspect-ratio:9/12;object-fit:cover}
+.dep img{border-radius:14px;width:100%;height:auto;display:block;border:1px solid var(--line)}
 .dep q{font-size:16.5px;quotes:none}
 .dep q::before{content:'“';display:block;font:700 54px/.6 Caveat,cursive;color:var(--coral);margin:10px 0 6px}
 .dep small{color:var(--soft)}
@@ -526,7 +526,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
    GASTOS: ver o comentário logo acima da lista.            */
 const VIDEO='';
 const DEPOIMENTOS=[
- {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Passando pra agradecer imensamente pela indicação da Europcar. Eu fechei com eles e acho que vai ser muito bom. Tive um atendimento muito bom pelo Whats. Tu me ajudou demaaaais, de verdade. Acho que vamos pegar o seguro completo, porque vamos viajar um pouco ali pela Itália.'}
+ {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Tu me ajudou demaaaais, de verdade.',img:'print-leandro.jpg'}
 ];
 /* GASTOS: uma entrada por viagem, valores do CASAL em reais.
    Cada item: [categoria, descrição, valor, país]. País = código do carimbo (es, it, pt...) ou null quando vale pra viagem toda.
