@@ -526,8 +526,7 @@ const DEPOIMENTOS=[
  {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Passando pra agradecer imensamente pela indicação da Europcar. Eu fechei com eles e acho que vai ser muito bom. Tive um atendimento muito bom pelo Whats. Tu me ajudou demaaaais, de verdade. Acho que vamos pegar o seguro completo, porque vamos viajar um pouco ali pela Itália.'}
 ];
 /* GASTOS: uma entrada por viagem, valores do CASAL em reais.
-   Cada item: [categoria, descrição, valor, país]. País = código do carimbo (es, it, pt...) ou null quando vale pra viagem toda.
-   est:1 = valor convertido de euro (R$ 6 por euro), ainda estimado. */
+   Cada item: [categoria, descrição, valor, país]. País = código do carimbo (es, it, pt...) ou null quando vale pra viagem toda. */
 const GASTOS=[
  {k:'Reino Unido e Amsterdam',t:'Londres, Edimburgo e Amsterdam',img:'amsterdam',pos:'50% 50%',paises:['pt','en','sc','nl','fr'],guias:[],itens:[
   ['Voos','Voos internacionais',11200,null],
@@ -548,10 +547,10 @@ const GASTOS=[
  {k:'Barcelona, Andorra e Sardenha',t:'Madrid, Barcelona, Andorra e Sardenha',img:'sardenha',pos:'72% 42%',paises:['es','ad','it'],guias:[2],itens:[
   ['Voos','Brasil → Madrid',6600,null],['Voos','Voos pra Sardenha',2200,null],
   ['Hospedagem','Madrid (com café)',2000,'es'],['Hospedagem','Barcelona',1932,'es'],['Hospedagem','Andorra (com café)',1740,'ad'],['Hospedagem','Sardenha (com café)',5620,'it'],
-  ['Hospedagem','Saldo pago no hotel em Barcelona (280 €)',1680,'es',1],['Hospedagem','Saldo pago no hotel em Andorra (292 €)',1752,'ad',1],
+  ['Hospedagem','Saldo pago no hotel em Barcelona',280,'es'],['Hospedagem','Saldo pago no hotel em Andorra',292,'ad'],
   ['Hospedagem','Taxa turística de Barcelona',185,'es'],['Hospedagem','Taxa turística de Andorra',48,'ad'],['Hospedagem','Taxa turística da Sardenha',316,'it'],
-  ['Transporte','Trem Madrid → Barcelona',640,'es'],['Transporte','Carro em Barcelona',1200,'es'],['Transporte','Seguro do carro e taxa de fronteira em Andorra (52 €)',312,'ad',1],['Transporte','Carro na Sardenha',4500,'it'],['Transporte','Seguro do carro na Sardenha (180 €)',1080,'it',1],
-  ['Passeios','Sagrada Família (26 € por pessoa)',300,'es'],['Passeios','Aluguel de barco (80 € por pessoa)',1032,'it']]}
+  ['Transporte','Trem Madrid → Barcelona',640,'es'],['Transporte','Carro em Barcelona',1200,'es'],['Transporte','Seguro do carro e taxa de fronteira em Andorra',52,'ad'],['Transporte','Carro na Sardenha',4500,'it'],['Transporte','Seguro do carro na Sardenha',180,'it'],
+  ['Passeios','Sagrada Família (2 ingressos)',300,'es'],['Passeios','Aluguel de barco (2 pessoas)',1032,'it']]}
 ];
 /* ========================================== */
 
