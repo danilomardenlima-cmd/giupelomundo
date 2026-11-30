@@ -633,7 +633,7 @@ const places=['Londres','Barcelona','Florença','Edimburgo','Mallorca','Veneza',
 const row=places.map(p=>`<span>${p}</span>`).join('');
 document.getElementById('tk').innerHTML=row+row;
 
-const posts=[['gramado','Gramado','Brasil'],['londres','Londres','Inglaterra'],['amsterdam','Amsterdam','Holanda'],['roma','Roma','Itália'],['florenca','Florença','Itália'],['lauterbrunnen','Lauterbrunnen','Suíça'],['milao','Milão','Itália'],['sardenha','Sardenha','Itália'],['barcelona','Barcelona','Espanha'],['ronda','Ronda','Espanha'],['mallorca','Mallorca','Espanha'],['setenil','Setenil','Espanha'],['madrid','Madrid','Espanha']];
+const posts=[['gramado','Gramado','Brasil'],['londres','Londres','Inglaterra'],['amsterdam','Amsterdam','Holanda'],['roma','Roma','Itália'],['florenca','Florença','Itália'],['lauterbrunnen','Lauterbrunnen','Suíça'],['milao','Milão','Itália'],['sardenha','Sardenha','Itália'],['barcelona','Barcelona','Espanha'],['ronda','Ronda','Espanha'],['mallorca','Mallorca','Espanha'],['setenil','Setenil','Espanha'],['andorra','Andorra','Europa'],['madrid','Madrid','Espanha']];
 const ps=document.getElementById('ps');
 ps.innerHTML=posts.map((p,i)=>`<figure class="post" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i%6]}deg;margin:0"><img src="${p[0]}.jpg" alt="Giulia em ${p[1]}" loading="lazy"><i>${p[1]}<small>${p[2]}</small></i></figure>`).join('');
 const go=d=>ps.scrollBy({left:d*(ps.querySelector('.post').offsetWidth+26)*2,behavior:'smooth'});
@@ -663,7 +663,7 @@ const C=[
 {k:'nl',n:'Holanda',c:'Europa',im:'amsterdam',cities:'Amsterdam',f:'Holanda'},
 {k:'be',n:'Bélgica',c:'Europa',cities:'Bruges'},
 {k:'ch',n:'Suíça',c:'Europa',im:'lauterbrunnen',cities:'Lauterbrunnen e a fábrica da Cailler',f:'Suíça'},
-{k:'ad',n:'Andorra',c:'Europa',cities:'Andorra la Vella e arredores'},
+{k:'ad',n:'Andorra',c:'Europa',im:'andorra-passaporte',cities:'Andorra, no meio dos Pirineus'},
 {k:'ar',n:'Argentina',c:'América do Sul',cities:'Buenos Aires'},
 {k:'uy',n:'Uruguai',c:'América do Sul',cities:'Montevidéu'},
 {k:'fi',n:'Finlândia',c:'Europa',next:1}];
@@ -674,7 +674,7 @@ const showDet=()=>{
   const x=C.find(c=>c.k===sel);
   const body=x.next?'<p>É o próximo carimbo. A mala já está sendo feita e o roteiro vai sair do forno assim que eu voltar.</p><div class="row"><a class="btn solid" href="https://www.instagram.com/giupelomundoo">Acompanhar a viagem</a></div>'
    :`<p>${x.cities?'Por onde eu passei: '+x.cities+'.':'Carimbo garantido. As dicas daqui estão no meu Instagram.'}</p><div class="row">${x.g?`<a class="btn solid" href="${x.g}">Ver guias</a>`:''}${x.f?`<a class="btn${x.g?'':' solid'}" href="#destinos" data-f="${x.f}">Passeios com 5% off</a>`:''}${!x.f&&!x.g?'<a class="btn" href="https://www.instagram.com/giupelomundoo">Ver no Instagram</a>':''}</div>`;
-  det.innerHTML=`<div class="im">${x.im?`<img src="${x.im}.jpg" alt="Giulia na ${x.n}">`:`<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${F[x.k]}</svg>`}</div><div class="bd"><small style="color:var(--tqd);font-weight:600">${x.next?'Próximo destino':x.c}</small><h3>${x.n}</h3>${body}</div>`;
+  det.innerHTML=`<div class="im">${x.im?`<img src="${x.im}.jpg" alt="Giulia em viagem: ${x.n}">`:`<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${F[x.k]}</svg>`}</div><div class="bd"><small style="color:var(--tqd);font-weight:600">${x.next?'Próximo destino':x.c}</small><h3>${x.n}</h3>${body}</div>`;
 };
 const drawSt=()=>{sts.innerHTML=C.map((c,i)=>`<button class="st${c.next?' next':''}" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg" aria-pressed="${c.k===sel}" data-k="${c.k}">${flag(c.k)}${c.n}<small>${c.next?'próximo destino':c.c}</small></button>`).join('');showDet()};
 sts.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;sel=b.dataset.k;drawSt()});
