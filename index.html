@@ -663,10 +663,10 @@ const gDraw=()=>{
   if(gmode==='v'){
     const v=GV.find(x=>x.k===gk);itens=v.itens;title=v.t;img=v.img;pos=v.pos;cap=v.t;
     sub=(v.paises.length?v.paises.map(k=>fl(k)+cn(k)).join(' '):'Países em breve')+(v.quando?` <span>· ${v.quando}</span>`:'');
-    const cs=[...new Set(itens.filter(i=>!i[3]).map(i=>i[0]))].map(c=>({'Voos':'voos','Hospedagem':'hospedagem','Transporte':'transporte','Passeios':'passeios','No destino':'gastos no cartão'})[c]);
-    const semPais=cs.length>1?cs.slice(0,-1).join(', ')+' e '+cs.at(-1):(cs[0]||'');
-    const por={};itens.forEach(i=>{const k=i[3]||'_';por[k]=(por[k]||0)+i[2]});
-    foot=`<div class="gpais"><small>Separado por país</small>${Object.keys(por).sort((a,b)=>a==='_'?1:b==='_'?-1:por[b]-por[a]).map(k=>`<div>${k==='_'?`<span>Sem país definido <em>${semPais}</em></span>`:`<span>${fl(k)}${cn(k)}</span>`}<b>${brl(por[k])}</b></div>`).join('')}<div class="gtot"><span>Total da viagem</span><b>${brl(sum(itens))}</b></div></div>`;
+    const LB={'Voos':'Passagens aéreas','Hospedagem':'Hospedagens (várias cidades)','No destino':'Cartão de viagem (vários países)','Transporte':'Transporte entre países','Passeios':'Passeios em mais de um país'};
+    const por={};itens.forEach(i=>{const k=i[3]||'#'+i[0];por[k]=(por[k]||0)+i[2]});
+    const ks=Object.keys(por).sort((a,b)=>(a[0]==='#')-(b[0]==='#')||(a[0]==='#'?0:por[b]-por[a]));
+    foot=`<div class="gpais"><small>Onde foi o dinheiro</small>${ks.map(k=>`<div>${k[0]==='#'?`<span>${LB[k.slice(1)]}</span>`:`<span>${fl(k)}Gastos ${['pt','ad'].includes(k)?'em':'na'} ${cn(k)}</span>`}<b>${brl(por[k])}</b></div>`).join('')}<div class="gtot"><span>Total da viagem</span><b>${brl(sum(itens))}</b></div></div>`;
     if(v.extra)foot+=`<p class="gnote">${v.extra}</p>`;
     if(v.est)foot=estHtml(v.est,`${v.noites} noites no total`)+foot;
     acts=v.guias.map((g,n)=>`<a class="btn${n?'':' solid'}" href="${guides[g].u}">Quero o ${guides[g].n}</a>`).join('');
