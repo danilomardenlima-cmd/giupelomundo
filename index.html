@@ -177,9 +177,12 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .gpais div span{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
 .gpais em{font-style:normal;color:var(--soft);font-size:13px}
 .gpais b{white-space:nowrap}
+.gest span em{margin-left:2px}
+.gpais b i{font-style:normal;font-weight:500;font-size:13px;color:var(--soft)}
+.gpais>small em{text-transform:none;letter-spacing:0;font-weight:500}
 .gnote{color:var(--soft);font-size:13.5px;margin:-6px 0 18px}
 .gsum b{white-space:nowrap}
-.gpais div span{min-width:0}
+.gpais div span{min-width:0;flex:1 1 auto}.gpais div b{flex:none}
 @media(max-width:520px){.gsum b{font-size:clamp(17px,5vw,20px)}.gsum div{padding:12px}.bars .b{grid-template-columns:84px minmax(0,1fr) auto;gap:8px;font-size:14px}.gpais div{font-size:14px}.gtop h3{width:100%}}
 .bars .b{display:grid;grid-template-columns:100px minmax(0,1fr) 104px;gap:12px;align-items:center;margin-bottom:14px;font-size:15.5px}
 .bars .b b{text-align:right;font-weight:700;white-space:nowrap}
@@ -526,30 +529,32 @@ const DEPOIMENTOS=[
  {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Passando pra agradecer imensamente pela indicação da Europcar. Eu fechei com eles e acho que vai ser muito bom. Tive um atendimento muito bom pelo Whats. Tu me ajudou demaaaais, de verdade. Acho que vamos pegar o seguro completo, porque vamos viajar um pouco ali pela Itália.'}
 ];
 /* GASTOS: uma entrada por viagem, valores do CASAL em reais.
-   Cada item: [categoria, descrição, valor, país]. País = código do carimbo (es, it, pt...) ou null quando vale pra viagem toda. */
+   Cada item: [categoria, descrição, valor, país]. País = código do carimbo (es, it, pt...) ou null quando vale pra viagem toda.
+   est:1 = pago em euro, convertido a R$ 5,90 (o câmbio que os hotéis cobraram nessa viagem).
+   est (lista) = [país, lugar, noites, gasto por dia no cartão de viagem sem hospedagem e sem compras, moeda]. */
 const GASTOS=[
- {k:'Reino Unido e Amsterdam',t:'Londres, Edimburgo e Amsterdam',img:'amsterdam',pos:'50% 50%',paises:['pt','en','sc','nl','fr'],guias:[],itens:[
+ {k:'Reino Unido e Amsterdam',t:'Londres, Edimburgo e Amsterdam',noites:17,est:[['pt','Lisboa',2,119,'€'],['en','Londres',4,52,'£'],['en','Interior da Inglaterra e Liverpool',5,31,'£'],['sc','Edimburgo',2,81,'£'],['fr','Norte da França (passagem por Bruges)',1,null,'€'],['nl','Amsterdam',3,98,'€']],img:'amsterdam',pos:'50% 50%',paises:['pt','en','sc','nl','fr'],guias:[],itens:[
   ['Voos','Voos internacionais',11200,null],
   ['Transporte','Voo Manchester → Amsterdam',640,null],
   ['Hospedagem','Lisboa',850,'pt'],['Hospedagem','Londres',3000,'en'],['Hospedagem','Edimburgo',840,'sc'],['Hospedagem','Amsterdam',2200,'nl'],['Hospedagem','França (só de passagem)',300,'fr'],
   ['Passeios','Heineken Experience e Oceanário de Lisboa',520,null],['Passeios','Barco em Amsterdam',380,'nl'],
   ['No destino','Comida, transporte e compras (cartão Wise)',9680,null]]},
- {k:'2024',oculto:1,t:'Europa 2024',img:'hero-selfie',pos:'50% 30%',paises:[],guias:[],itens:[
+ {k:'Suíça e Itália',t:'Zurique, Lucerna, Lago de Como, Veneza, Florença, Toscana e Roma',img:'lauterbrunnen',pos:'50% 50%',paises:['ch','it'],guias:[0],noites:16,est:[['ch','Zurique, Gruyères, Lauterbrunnen e Lucerna',4,85,'CHF'],['it','Lago de Como e Milão',3,78,'€'],['it','Veneza',2,138,'€'],['it','Florença',2,215,'€'],['it','Toscana',2,105,'€'],['it','Roma',3,60,'€']],itens:[
   ['Voos','Voos',8500,null],
   ['Hospedagem','Hospedagens',7500,null],
-  ['No destino','Euro no cartão Wise',15444,null],['No destino','Libras',7500,null]]},
- {k:'Espanha e Lisboa',t:'Madrid, Sevilha, Ronda, Mallorca e Lisboa',img:'ronda',pos:'50% 50%',paises:['es','pt'],guias:[2,1],extra:'+ 70 mil pontos Azul no voo nacional',itens:[
+  ['No destino','Gastos na Itália (cartão em euro)',15444,'it'],['No destino','Gastos na Suíça (franco suíço)',7500,'ch']]},
+ {k:'Espanha e Lisboa',t:'Madrid, Sevilha, Ronda, Mallorca e Lisboa',noites:17,est:[['es','Madrid',3,96,'€'],['es','Sevilha',3,40,'€'],['es','Ronda, Setenil e Zahara',3,78,'€'],['es','Mallorca',5,60,'€'],['pt','Lisboa',3,65,'€']],img:'ronda',pos:'50% 50%',paises:['es','pt'],guias:[2,1],extra:'+ 70 mil pontos Azul no voo nacional',itens:[
   ['Voos','Internacional',5300,null],['Voos','Lisboa → Madrid',655,null],['Voos','Sevilha → Palma',874,'es'],['Voos','Palma → Lisboa',987,null],
   ['Hospedagem','Madrid (3 noites)',3200,'es'],['Hospedagem','Sevilha (3 noites)',2212,'es'],['Hospedagem','Ronda (3 noites)',1660,'es'],['Hospedagem','Mallorca',6000,'es'],['Hospedagem','Taxa turística de Mallorca',210,'es'],['Hospedagem','Lisboa (3 noites)',1600,'pt'],
   ['Transporte','Aluguel de carro',1740,'es'],['Transporte','Seguros do carro',1765,'es'],['Transporte','Estacionamento',287,'es'],['Transporte','Trem Madrid → Sevilha',600,'es'],
   ['Passeios','Estádio Santiago Bernabéu',420,'es'],
   ['No destino','Comida, transporte e compras (cartão Wise)',6200,null]]},
- {k:'Barcelona, Andorra e Sardenha',t:'Madrid, Barcelona, Andorra e Sardenha',img:'sardenha',pos:'72% 42%',paises:['es','ad','it'],guias:[2],itens:[
+ {k:'Barcelona, Andorra e Sardenha',t:'Madrid, Barcelona, Andorra e Sardenha',noites:12,est:[['es','Barcelona',2,null,'€'],['ad','Andorra',2,null,'€'],['it','Sardenha',6,null,'€'],['es','Madrid',2,null,'€']],img:'sardenha',pos:'72% 42%',paises:['es','ad','it'],guias:[2],itens:[
   ['Voos','Brasil → Madrid',6600,null],['Voos','Voos pra Sardenha',2200,null],
   ['Hospedagem','Madrid (com café)',2000,'es'],['Hospedagem','Barcelona',1932,'es'],['Hospedagem','Andorra (com café)',1740,'ad'],['Hospedagem','Sardenha (com café)',5620,'it'],
-  ['Hospedagem','Saldo pago no hotel em Barcelona',280,'es'],['Hospedagem','Saldo pago no hotel em Andorra',292,'ad'],
+  ['Hospedagem','Saldo pago no hotel em Barcelona (279 €)',1646,'es',1],['Hospedagem','Saldo pago no hotel em Andorra (289 €)',1707,'ad',1],
   ['Hospedagem','Taxa turística de Barcelona',185,'es'],['Hospedagem','Taxa turística de Andorra',48,'ad'],['Hospedagem','Taxa turística da Sardenha',316,'it'],
-  ['Transporte','Trem Madrid → Barcelona',640,'es'],['Transporte','Carro em Barcelona',1200,'es'],['Transporte','Seguro do carro e taxa de fronteira em Andorra',52,'ad'],['Transporte','Carro na Sardenha',4500,'it'],['Transporte','Seguro do carro na Sardenha',180,'it'],
+  ['Transporte','Trem Madrid → Barcelona',640,'es'],['Transporte','Carro em Barcelona',1200,'es'],['Transporte','Seguro do carro e taxa de fronteira em Andorra (52 €)',307,'ad',1],['Transporte','Carro na Sardenha',4500,'it'],['Transporte','Seguro do carro na Sardenha (180 €)',1062,'it',1],
   ['Passeios','Sagrada Família (2 ingressos)',300,'es'],['Passeios','Aluguel de barco (2 pessoas)',1032,'it']]}
 ];
 /* ========================================== */
@@ -648,6 +653,7 @@ const cn=k=>(C.find(c=>c.k===k)||{}).n||k;
 const gPaises=[...new Set(GV.flatMap(v=>v.itens.map(i=>i[3]).filter(Boolean)))];
 const fl=k=>`<svg class="gfl" viewBox="0 0 60 40" aria-hidden="true">${F[k]}</svg>`;
 const sum=a=>a.reduce((n,i)=>n+i[2],0);
+const estHtml=(L,tit)=>`<div class="gpais gest"><small>Onde ficamos e quanto saiu por dia <em>· ${tit}</em></small>${L.map(e=>`<div><span>${fl(e[0])}${e[1]}<em>${e[2]} ${e[2]>1?'noites':'noite'}</em></span><b>${e[3]==null?'<i>—</i>':`${e[4]} ${e[3]}<i>/dia</i>`}</b></div>`).join('')}<p class="gnote" style="margin:10px 0 0">Por dia: comida, transporte e passeios no cartão de viagem, sem hotel e sem compras. Valor do casal.${L.some(e=>e[3]==null)?' Onde aparece “—”, os gastos foram em outro cartão.':''}</p></div>`;
 const gDraw=()=>{
   gch.innerHTML=GV.map(v=>`<button class="chip" aria-pressed="${gmode==='v'&&v.k===gk}" data-v="${v.k}">${v.k}</button>`).join('');
   gpc.innerHTML=gPaises.map(k=>`<button class="chip gpc" aria-pressed="${gmode==='p'&&k===gk}" data-p="${k}">${fl(k)}${cn(k)}</button>`).join('');
@@ -658,6 +664,7 @@ const gDraw=()=>{
     const por={};itens.forEach(i=>{const k=i[3]||'_';por[k]=(por[k]||0)+i[2]});
     foot=`<div class="gpais"><small>Separado por país</small>${Object.keys(por).sort((a,b)=>a==='_'?1:b==='_'?-1:por[b]-por[a]).map(k=>`<div>${k==='_'?'<span>Viagem toda <em>voos, cartão e gastos sem país</em></span>':`<span>${fl(k)}${cn(k)}</span>`}<b>${brl(por[k])}</b></div>`).join('')}</div>`;
     if(v.extra)foot+=`<p class="gnote">${v.extra}</p>`;
+    if(v.est)foot=estHtml(v.est,`${v.noites} noites no total`)+foot;
     acts=v.guias.map((g,n)=>`<a class="btn${n?'':' solid'}" href="${guides[g].u}">Quero o ${guides[g].n}</a>`).join('');
   }else{
     itens=GV.flatMap(v=>v.itens.filter(i=>i[3]===gk).map(i=>[i[0],i[1],i[2],gk,i[4]]));
@@ -665,7 +672,8 @@ const gDraw=()=>{
     title=cn(gk);sub=fl(gk)+(nv>1?`Somando ${nv} viagens`:'Uma viagem');
     const ph={es:['madrid','50% 40%'],it:['sardenha','72% 42%'],pt:['hero-selfie','50% 30%'],en:['londres','50% 50%'],nl:['amsterdam','50% 50%'],ad:['andorra','50% 40%'],sc:['londres','50% 50%'],fr:['hero-selfie','50% 30%']}[gk]||['hero-selfie','50% 30%'];
     [img,pos]=ph;cap=cn(gk);
-    foot=`<div class="gpais"><small>Item por item</small>${itens.map(i=>`<div><span>${i[1]}</span><b>${brl(i[2])}</b></div>`).join('')}</div><p class="gnote">Só o que foi gasto dentro de ${cn(gk)}. Voo internacional e cartão de viagem ficam na aba da viagem.</p>`;
+    const ee=GV.flatMap(v=>(v.est||[]).filter(e=>e[0]===gk));
+    foot=(ee.length?estHtml(ee,`${ee.reduce((n,e)=>n+e[2],0)} noites no país`):'')+`<div class="gpais"><small>Item por item</small>${itens.map(i=>`<div><span>${i[1]}</span><b>${brl(i[2])}</b></div>`).join('')}</div><p class="gnote">Só o que foi gasto dentro de ${cn(gk)}. Voo internacional e cartão de viagem ficam na aba da viagem.</p>`;
   }
   const cats=CATS.map(c=>[c,itens.filter(i=>i[0]===c)]).filter(c=>c[1].length);
   const max=Math.max(1,...cats.map(c=>sum(c[1])));
@@ -673,7 +681,7 @@ const gDraw=()=>{
   document.getElementById('gd').innerHTML=sub;
   document.getElementById('gb').innerHTML=cats.map(([c,a])=>`<div class="b"><span>${c}</span><div class="track"><div class="fill" data-w="${Math.round(sum(a)/max*100)}"></div></div><b>${brl(sum(a))}</b></div>`).join('');
   const tot=sum(itens),est=itens.some(i=>i[4]);
-  document.getElementById('gs').innerHTML=`<div><small>${gmode==='v'?'Total do casal':'Total no país, casal'}</small><b>${brl(tot)}</b></div><div class="save"><small>Por pessoa</small><b>${brl(Math.round(tot/2))}</b></div>`+(est?'<p class="gnote" style="grid-column:1/-1;margin:0">Os itens pagos em euro foram convertidos a R$ 6.</p>':'');
+  document.getElementById('gs').innerHTML=`<div><small>${gmode==='v'?'Total do casal':'Total no país, casal'}</small><b>${brl(tot)}</b></div><div class="save"><small>Por pessoa</small><b>${brl(Math.round(tot/2))}</b></div>`+(est?'<p class="gnote" style="grid-column:1/-1;margin:0">Os itens pagos em euro foram convertidos a R$ 5,90, o câmbio que os hotéis cobraram nessa viagem.</p>':'');
   document.getElementById('gx').innerHTML=foot;
   document.getElementById('ga').innerHTML=acts+`<a class="btn${acts?'':' solid'}" href="#cupons">Ver cupons</a>`;
   const im=document.getElementById('gimg');im.src=`${img}.jpg`;im.style.objectPosition=pos;im.alt=`Foto da Giulia: ${cap}`;
