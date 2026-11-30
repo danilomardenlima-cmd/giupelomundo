@@ -5,7 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giu pelo mundo</title>
 <meta name="description" content="Giulia Matos, Giu pelo mundo: roteiros, guias de viagem e cupons para viajar melhor gastando menos na Europa e na Bahia.">
-<link rel="preload" as="image" href="hero-barcelona.jpg" fetchpriority="high">
+<link rel="canonical" href="https://giupelomundo.com.br/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#072a2e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Giu pelo mundo">
+<meta property="og:url" content="https://giupelomundo.com.br/">
+<meta property="og:title" content="Giu pelo mundo | Viajar melhor gastando menos">
+<meta property="og:description" content="Roteiros prontos, passeios que eu fiz e os cupons que eu uso nas minhas viagens.">
+<meta property="og:image" content="https://giupelomundo.com.br/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giulia sorrindo sentada numa pedra à beira do rio no vale de Lauterbrunnen, na Suíça">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/hero-barcelona.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Allison&family=Outfit:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -214,13 +230,19 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 
 .pass{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:start}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px}
-.st{position:relative;background:var(--card);border:2.5px dashed var(--tqd);border-radius:14px;padding:12px 8px 10px;text-align:center;cursor:pointer;color:var(--ink);font:700 15px/1.15 Outfit,sans-serif;transform:rotate(var(--r));transition:transform .2s,box-shadow .2s}
-.st:hover,.st[aria-pressed=true]{transform:rotate(0) scale(1.06);box-shadow:0 12px 26px -12px rgba(2,12,40,.5)}
-.st[aria-pressed=true]{border-style:solid;border-color:var(--coral)}
-.st svg{width:54px;height:36px;display:block;margin:0 auto 8px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-.st small{display:block;font:500 12.5px Outfit,sans-serif;color:var(--soft);margin-top:3px}
-.st.next{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--card))}
-.st.next::after{content:"";position:absolute;inset:-7px;border-radius:18px;border:2px solid var(--coral);animation:pulse 1.8s ease-out infinite}
+.st{position:relative;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:700 14.5px/1.15 Outfit,sans-serif;text-align:center;transform:rotate(var(--r));transition:transform .2s,filter .2s;filter:drop-shadow(0 6px 7px rgba(2,12,40,.28))}
+.st:hover,.st[aria-pressed=true]{transform:rotate(0) scale(1.06);filter:drop-shadow(0 12px 14px rgba(2,12,40,.38))}
+.st .sp{display:block;background:#fff;padding:7px;-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3.6px,#0000 96%,#000) -5px -5px/10px 10px round;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3.6px,#0000 96%,#000) -5px -5px/10px 10px round;transition:background .2s}
+.st[aria-pressed=true] .sp{background:var(--coral)}
+.st .in{display:block;position:relative;background:var(--card);border:1px solid rgba(7,42,46,.18);padding:6px 6px 8px}
+.st .fl{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:2px}
+.st .no{position:absolute;left:9px;top:9px;font:800 9.5px/1 Outfit,sans-serif;letter-spacing:.05em;background:rgba(255,255,255,.92);color:var(--ink);padding:3px 4px;border-radius:3px}
+.st .nm{display:block;margin-top:8px}
+.st small{display:block;font:500 11.5px Outfit,sans-serif;color:var(--soft);margin-top:2px;letter-spacing:.02em}
+.st .pm{position:absolute;right:-6px;top:22%;width:74px;height:auto;color:rgba(8,71,77,.6);transform:rotate(-14deg);pointer-events:none;mix-blend-mode:multiply}
+.st.next .sp{background:color-mix(in srgb,var(--coral) 55%,#fff)}
+.st.next::after{content:"";position:absolute;inset:-6px;border-radius:6px;border:2px solid var(--coral);animation:pulse 1.8s ease-out infinite}
+.st .soon{position:absolute;right:-6px;top:-8px;background:var(--coral);color:var(--ink);font:800 10px/1 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;transform:rotate(8deg)}
 @keyframes pulse{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.08)}}
 .det{position:sticky;top:110px;background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden}
 .det .im{aspect-ratio:16/10;background:var(--sand)}
@@ -230,6 +252,35 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .det p{color:var(--soft);font-size:15.5px}
 .det .row{display:flex;flex-wrap:wrap;gap:8px}
 .det .row .btn{min-height:44px;font-size:15px}
+.det h4{margin:16px 0 8px;font:700 12.5px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tqd)}
+.det .x{display:none}
+.pics{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px;margin:0 -2px}
+.pics figure{flex:0 0 104px;margin:0;background:#fff;padding:5px 5px 0;border-radius:5px;box-shadow:0 8px 18px -10px rgba(2,12,40,.45)}
+.pics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.pics i{display:block;font:700 16px/1 Caveat,cursive;font-style:normal;color:#163638;padding:5px 2px 6px}
+.rel{display:grid;gap:8px}
+.rel a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.25;transition:transform .15s}
+.rel a:hover{transform:translateX(3px)}
+.rel a small{display:block;font-weight:400;color:var(--soft);font-size:13px;margin-top:2px}
+.rel a.gd{background:var(--coral);border-color:var(--coral)}
+.rel a em{font-style:normal;font-weight:800;white-space:nowrap}
+.det .mini{margin-top:10px}
+.det .bd>*{animation:rise .35s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.st.thud{animation:thud .4s}
+@keyframes thud{0%{transform:scale(1.3) rotate(-10deg)}55%{transform:scale(.94) rotate(0)}100%{transform:scale(1.06)}}
+.scrim{display:none}
+@media(max-width:760px){
+ .det{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;border-radius:26px 26px 0 0;border:0;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.8,.2,1);box-shadow:0 -18px 50px -10px rgba(0,0,0,.5)}
+ .det.on{transform:none}
+ .det::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:99px;background:rgba(255,255,255,.85);z-index:2}
+ .det .im{aspect-ratio:16/9}
+ .det .x{display:grid;place-items:center;position:absolute;right:12px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:600 22px/1 Outfit,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:2}
+ .det .bd{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+ .scrim{display:block;position:fixed;inset:0;background:rgba(7,42,46,.55);z-index:49;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+ .scrim.on{opacity:1;visibility:visible}
+}
+@media(prefers-reduced-motion:reduce){.det,.det .bd>*,.st.thud{transition:none;animation:none}}
 .counter{display:flex;flex-wrap:wrap;gap:8px 26px;margin:-14px 0 24px;color:var(--soft)}
 .counter b{color:var(--tqd);font-size:22px;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
@@ -286,6 +337,19 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .br div.ba{grid-column:1/-1}
 .br b{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ink);font-size:18px;margin-bottom:4px}
 .br b small{font-weight:500;font-size:13px;color:var(--soft)}
+.dest{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding:10px 4px 8px}
+.dc{background:#fff;padding:9px 9px 0;border-radius:6px;box-shadow:0 16px 34px -16px rgba(2,12,40,.45);transform:rotate(var(--r));transition:transform .3s}
+.dc:hover{transform:rotate(0) translateY(-6px)}
+.dc .sl{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:var(--sand);cursor:pointer}
+.dc .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.dc .sl img.on{opacity:1}
+.dc .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;z-index:2}
+.dc .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.dc .dots i.on{background:#fff;width:18px;border-radius:99px}
+.dc .n{position:absolute;right:8px;top:8px;z-index:2;background:rgba(7,42,46,.7);color:#fff;font:600 12px/1 Outfit,sans-serif;padding:5px 8px;border-radius:99px}
+.dc .cap{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:700 24px/1 Caveat,cursive;color:#163638;padding:10px 3px 12px}
+.dc .cap small{font:500 12.5px Outfit,sans-serif;color:#4f6466;white-space:nowrap}
+@media(max-width:1020px){.dest{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 6px 26px;margin:0 -6px}.dc{flex:0 0 clamp(220px,62vw,270px);scroll-snap-align:start}}
 .brands{background:var(--dark);color:#fff}
 .brands h2{color:#fff}
 .brands .head p{color:#cfe3e1}
@@ -306,12 +370,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 .sbar a{flex:1;min-height:48px;font-size:14.5px;padding:0 10px;white-space:nowrap}
 .sbar a.solid{flex:1.5}
 .sbar a.out{border-color:var(--sand);color:var(--sand)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);visibility:hidden;background:var(--dark);color:var(--card);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:30;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);visibility:hidden;background:var(--dark);color:var(--card);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:60;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 
 @media(prefers-reduced-motion:reduce){.st.next::after{animation:none}.fill{transition:none}}
 @media(max-width:1020px){.guides{grid-template-columns:repeat(2,minmax(0,1fr))}.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.det{position:static}.br{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.br div{padding:14px 16px;font-size:14px}.br b{flex-direction:column;gap:0;font-size:16px}.sbar{display:flex}.toast{bottom:82px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
+@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.br div{padding:14px 16px;font-size:14px}.br b{flex-direction:column;gap:0;font-size:16px}.sbar{display:flex}.toast{bottom:82px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
 @media(max-width:700px){.hero,.split,.bahia{grid-template-columns:minmax(0,1fr)}.hero .fig{order:2}.hero .txt{display:contents}.hero .acts{order:3}.hero .stats{order:4}.split .ph{max-width:320px}.bahia svg{max-width:200px}}
 @media(max-width:560px){.guides,.tours,.shop,.deps{grid-template-columns:minmax(0,1fr)}.city{font-size:28px}.bar{gap:10px}.logo{gap:8px}.logo svg{width:56px;height:56px;margin:-4px 0}.wm{font-size:40px}.bar .btn{padding:0 14px;font-size:14px;min-height:40px}.cover{aspect-ratio:5/2}.bars .b{grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;font-size:14.5px}.dep{transform:none}}
 @media(prefers-reduced-motion:reduce){.orbit,.ticker div{animation:none}html{scroll-behavior:auto}}
@@ -370,24 +434,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <g class="spin"><g><g fill="#4f9a55"> <path d="M70 120C140 70 250 80 290 130C315 175 285 230 240 255C205 275 185 245 150 235C95 215 40 170 70 120Z"/> <path d="M190 300C235 285 270 310 278 360C290 420 268 500 228 580C205 540 190 480 175 430C160 380 160 320 190 300Z"/> <path d="M370 110C420 85 490 95 515 135C535 165 505 190 480 205C540 225 570 300 548 380C530 450 490 520 450 520C425 470 418 420 398 380C378 340 360 290 372 250C380 220 350 150 370 110Z"/> <path d="M545 110C590 105 640 120 660 160L660 260C630 250 600 230 575 210C548 190 525 140 545 110Z"/> <path d="M500 560C530 545 570 552 585 575C570 600 530 610 505 595C490 585 488 568 500 560Z"/> </g> <g fill="#d9c48f" opacity=".85"> <path d="M400 230C440 220 490 235 500 265C470 285 425 280 405 265C395 255 392 240 400 230Z"/> <path d="M205 360C225 355 245 370 245 395C230 405 210 398 202 385C198 375 198 365 205 360Z"/> </g></g><g transform="translate(700 0)"><g fill="#4f9a55"> <path d="M70 120C140 70 250 80 290 130C315 175 285 230 240 255C205 275 185 245 150 235C95 215 40 170 70 120Z"/> <path d="M190 300C235 285 270 310 278 360C290 420 268 500 228 580C205 540 190 480 175 430C160 380 160 320 190 300Z"/> <path d="M370 110C420 85 490 95 515 135C535 165 505 190 480 205C540 225 570 300 548 380C530 450 490 520 450 520C425 470 418 420 398 380C378 340 360 290 372 250C380 220 350 150 370 110Z"/> <path d="M545 110C590 105 640 120 660 160L660 260C630 250 600 230 575 210C548 190 525 140 545 110Z"/> <path d="M500 560C530 545 570 552 585 575C570 600 530 610 505 595C490 585 488 568 500 560Z"/> </g> <g fill="#d9c48f" opacity=".85"> <path d="M400 230C440 220 490 235 500 265C470 285 425 280 405 265C395 255 392 240 400 230Z"/> <path d="M205 360C225 355 245 370 245 395C230 405 210 398 202 385C198 375 198 365 205 360Z"/> </g></g></g>
 <rect width="640" height="640" fill="url(#gbH)"/><rect width="640" height="640" fill="url(#gbS)"/></g></svg></div>
     <div class="clg">
-      <div class="pc big" style="left:37.82%;top:32.57%;width:24.36%;height:34.87%;transform:rotate(-3deg);z-index:40"><img src="hero-barcelona.jpg" alt="Giulia em frente à Sagrada Família, em Barcelona" style="object-position:60% 35%" decoding="async" fetchpriority="high"><i>Barcelona</i></div>
-      <div class="pc sm" style="left:38.65%;top:70.34%;width:27.31%;height:17.75%;transform:rotate(-0.7deg);z-index:39"><img src="hero-setenil.jpg" alt="Giulia e Danilo num mirante em Setenil de las Bodegas" style="object-position:62% 50%" decoding="async"><i>Setenil</i></div>
-      <div class="pc sm" style="left:18.59%;top:27.03%;width:18.21%;height:25.41%;transform:rotate(-0.0deg);z-index:38"><img src="hero-ronda.jpg" alt="Giulia com uma taça de vinho num terraço em Ronda" style="object-position:70% 50%" decoding="async"><i>Ronda</i></div>
-      <div class="pc sm" style="left:66.28%;top:39.66%;width:18.21%;height:25.41%;transform:rotate(0.4deg);z-index:37"><img src="hero-amsterdam.jpg" alt="Giulia ao lado de uma bicicleta rosa com flores em Amsterdam" style="object-position:62% 40%" decoding="async"><i>Amsterdam</i></div>
-      <div class="pc sm" style="left:20.13%;top:52.29%;width:18.21%;height:25.41%;transform:rotate(6.5deg);z-index:36"><img src="hero-londres.jpg" alt="Giulia na ponte de Westminster, em Londres" style="object-position:70% 50%" decoding="async"><i>Londres</i></div>
-      <div class="pc sm" style="left:40.13%;top:9.66%;width:18.21%;height:25.41%;transform:rotate(-1.9deg);z-index:35"><img src="hero-sardenha.jpg" alt="Giulia e Danilo num banco de pedra" style="object-position:72% 42%" decoding="async"><i>Sardenha</i></div>
-      <div class="pc sm" style="left:58.59%;top:19.14%;width:18.21%;height:25.41%;transform:rotate(2.5deg);z-index:34"><img src="hero-roma.jpg" alt="Giulia no Coliseu, em Roma" style="object-position:55% 45%" decoding="async"><i>Roma</i></div>
-      <div class="pc sm" style="left:61.67%;top:52.29%;width:18.21%;height:25.41%;transform:rotate(3.0deg);z-index:33"><img src="hero-gruyeres.jpg" alt="Selfie da Giulia com amigos em Gruyères" style="object-position:45% 60%" decoding="async"><i>Gruyères</i></div>
-      <div class="pc sm" style="left:12.44%;top:39.66%;width:18.21%;height:25.41%;transform:rotate(0.6deg);z-index:32"><img src="hero-mallorca.jpg" alt="Giulia no mar de uma enseada em Mallorca" style="object-position:55% 45%" decoding="async"><i>Mallorca</i></div>
-      <div class="pc sm" style="left:26.28%;top:15.98%;width:18.21%;height:25.41%;transform:rotate(3.1deg);z-index:31"><img src="hero-florenca.jpg" alt="Giulia e Danilo na frente do Duomo de Florença" style="object-position:60% 75%" decoding="async"><i>Florença</i></div>
-      <div class="pc sm" style="left:69.36%;top:31.77%;width:18.21%;height:25.41%;transform:rotate(-6.7deg);z-index:30"><img src="hero-toscana.jpg" alt="Giulia e Danilo sob um arco de pedra na Toscana" style="object-position:50% 55%" decoding="async"><i>Toscana</i></div>
-      <div class="pc sm" style="left:35.51%;top:63.35%;width:18.21%;height:25.41%;transform:rotate(6.2deg);z-index:29"><img src="hero-milao.jpg" alt="Giulia na frente do Duomo de Milão" style="object-position:55% 50%" decoding="async"><i>Milão</i></div>
-      <div class="pc sm" style="left:47.82%;top:11.24%;width:18.21%;height:25.41%;transform:rotate(5.2deg);z-index:28"><img src="hero-bahia.jpg" alt="Giulia na praia com um drink no cacau" style="object-position:50% 40%" decoding="async"><i>Bahia</i></div>
-      <div class="pc sm" style="left:55.51%;top:58.61%;width:18.21%;height:25.41%;transform:rotate(-1.3deg);z-index:27"><img src="hero-lauterbrunnen.jpg" alt="Giulia no vale de Lauterbrunnen" style="object-position:45% 60%" decoding="async"><i>Lauterbrunnen</i></div>
-      <div class="pc sm" style="left:26.28%;top:58.61%;width:18.21%;height:25.41%;transform:rotate(5.7deg);z-index:26"><img src="hero-suica.jpg" alt="Giulia e Danilo na frente de um lago na Suíça" style="object-position:50% 62%" decoding="async"><i>Suíça</i></div>
-      <div class="pc sm" style="left:63.21%;top:25.45%;width:18.21%;height:25.41%;transform:rotate(6.9deg);z-index:25"><img src="hero-madrid.jpg" alt="Selfie da Giulia num jardim em Madrid" style="object-position:50% 45%" decoding="async"><i>Madrid</i></div>
-      <div class="pc sm" style="left:13.97%;top:30.19%;width:18.21%;height:25.41%;transform:rotate(1.6deg);z-index:24"><img src="hero-mineirao.jpg" alt="Giulia com a camisa do Cruzeiro no Mineirão" style="object-position:50% 35%" decoding="async"><i>Mineirão</i></div>
-      <div class="pc sm" style="left:67.82%;top:42.82%;width:18.21%;height:25.41%;transform:rotate(-3.4deg);z-index:23"><img src="hero-selfie.jpg" alt="Selfie da Giulia sob um teto de estrelas" style="object-position:50% 45%" decoding="async"><i>&nbsp;</i></div>
+      <div class="pc big" style="left:37.82%;top:32.57%;width:24.36%;height:34.87%;transform:rotate(-3deg);z-index:40"><img src="img/hero-barcelona.jpg" alt="Giulia em frente à Sagrada Família, em Barcelona" style="object-position:60% 35%" decoding="async" fetchpriority="high"><i>Barcelona</i></div>
+      <div class="pc sm" style="left:38.65%;top:70.34%;width:27.31%;height:17.75%;transform:rotate(-0.7deg);z-index:39"><img src="img/hero-setenil.jpg" alt="Giulia e Danilo num mirante em Setenil de las Bodegas" style="object-position:62% 50%" decoding="async"><i>Setenil</i></div>
+      <div class="pc sm" style="left:18.59%;top:27.03%;width:18.21%;height:25.41%;transform:rotate(-0.0deg);z-index:38"><img src="img/hero-ronda.jpg" alt="Giulia com uma taça de vinho num terraço em Ronda" style="object-position:70% 50%" decoding="async"><i>Ronda</i></div>
+      <div class="pc sm" style="left:66.28%;top:39.66%;width:18.21%;height:25.41%;transform:rotate(0.4deg);z-index:37"><img src="img/hero-amsterdam.jpg" alt="Giulia ao lado de uma bicicleta rosa com flores em Amsterdam" style="object-position:62% 40%" decoding="async"><i>Amsterdam</i></div>
+      <div class="pc sm" style="left:20.13%;top:52.29%;width:18.21%;height:25.41%;transform:rotate(6.5deg);z-index:36"><img src="img/hero-londres.jpg" alt="Giulia na ponte de Westminster, em Londres" style="object-position:70% 50%" decoding="async"><i>Londres</i></div>
+      <div class="pc sm" style="left:40.13%;top:9.66%;width:18.21%;height:25.41%;transform:rotate(-1.9deg);z-index:35"><img src="img/hero-sardenha.jpg" alt="Giulia e Danilo num banco de pedra" style="object-position:72% 42%" decoding="async"><i>Sardenha</i></div>
+      <div class="pc sm" style="left:58.59%;top:19.14%;width:18.21%;height:25.41%;transform:rotate(2.5deg);z-index:34"><img src="img/hero-roma.jpg" alt="Giulia no Coliseu, em Roma" style="object-position:55% 45%" decoding="async"><i>Roma</i></div>
+      <div class="pc sm" style="left:61.67%;top:52.29%;width:18.21%;height:25.41%;transform:rotate(3.0deg);z-index:33"><img src="img/hero-gruyeres.jpg" alt="Selfie da Giulia com amigos em Gruyères" style="object-position:45% 60%" decoding="async"><i>Gruyères</i></div>
+      <div class="pc sm" style="left:12.44%;top:39.66%;width:18.21%;height:25.41%;transform:rotate(0.6deg);z-index:32"><img src="img/hero-mallorca.jpg" alt="Giulia no mar de uma enseada em Mallorca" style="object-position:55% 45%" decoding="async"><i>Mallorca</i></div>
+      <div class="pc sm" style="left:26.28%;top:15.98%;width:18.21%;height:25.41%;transform:rotate(3.1deg);z-index:31"><img src="img/hero-florenca.jpg" alt="Giulia e Danilo na frente do Duomo de Florença" style="object-position:60% 75%" decoding="async"><i>Florença</i></div>
+      <div class="pc sm" style="left:69.36%;top:31.77%;width:18.21%;height:25.41%;transform:rotate(-6.7deg);z-index:30"><img src="img/hero-toscana.jpg" alt="Giulia e Danilo sob um arco de pedra na Toscana" style="object-position:50% 55%" decoding="async"><i>Toscana</i></div>
+      <div class="pc sm" style="left:35.51%;top:63.35%;width:18.21%;height:25.41%;transform:rotate(6.2deg);z-index:29"><img src="img/hero-milao.jpg" alt="Giulia na frente do Duomo de Milão" style="object-position:55% 50%" decoding="async"><i>Milão</i></div>
+      <div class="pc sm" style="left:47.82%;top:11.24%;width:18.21%;height:25.41%;transform:rotate(5.2deg);z-index:28"><img src="img/hero-bahia.jpg" alt="Giulia na praia com um drink no cacau" style="object-position:50% 40%" decoding="async"><i>Bahia</i></div>
+      <div class="pc sm" style="left:55.51%;top:58.61%;width:18.21%;height:25.41%;transform:rotate(-1.3deg);z-index:27"><img src="img/hero-lauterbrunnen.jpg" alt="Giulia no vale de Lauterbrunnen" style="object-position:45% 60%" decoding="async"><i>Lauterbrunnen</i></div>
+      <div class="pc sm" style="left:26.28%;top:58.61%;width:18.21%;height:25.41%;transform:rotate(5.7deg);z-index:26"><img src="img/hero-suica.jpg" alt="Giulia e Danilo na frente de um lago na Suíça" style="object-position:50% 62%" decoding="async"><i>Suíça</i></div>
+      <div class="pc sm" style="left:63.21%;top:25.45%;width:18.21%;height:25.41%;transform:rotate(6.9deg);z-index:25"><img src="img/hero-madrid.jpg" alt="Selfie da Giulia num jardim em Madrid" style="object-position:50% 45%" decoding="async"><i>Madrid</i></div>
+      <div class="pc sm" style="left:13.97%;top:30.19%;width:18.21%;height:25.41%;transform:rotate(1.6deg);z-index:24"><img src="img/hero-mineirao.jpg" alt="Giulia com a camisa do Cruzeiro no Mineirão" style="object-position:50% 35%" decoding="async"><i>Mineirão</i></div>
+      <div class="pc sm" style="left:67.82%;top:42.82%;width:18.21%;height:25.41%;transform:rotate(-3.4deg);z-index:23"><img src="img/hero-selfie.jpg" alt="Selfie da Giulia sob um teto de estrelas" style="object-position:50% 45%" decoding="async"><i>&nbsp;</i></div>
     </div>
     <div class="stamp">roteiro<br>testado</div>
   </div>
@@ -430,7 +494,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
       <div id="gx"></div>
       <div class="acts" id="ga"></div>
     </div>
-    <figure class="gphoto" style="margin:0"><img id="gimg" src="madrid.jpg" alt="" loading="lazy"><i id="gcap">Madrid</i></figure>
+    <figure class="gphoto" style="margin:0"><img id="gimg" src="img/madrid.jpg" alt="" loading="lazy"><i id="gcap">Madrid</i></figure>
   </div>
 </div></section>
 
@@ -449,7 +513,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <section class="band" id="passaporte" style="padding-top:0"><div class="wrap">
   <div class="head"><h2>Meu passaporte</h2><p>Toca num carimbo pra ver o que eu fiz em cada país.</p></div>
   <div class="counter"><span><b>12</b> países carimbados</span><span><b>2</b> continentes</span><span><b>1</b> mala sendo feita</span></div>
-  <div class="pass"><div class="stamps" id="sts"></div><aside class="det" id="det" aria-live="polite"></aside></div>
+  <div class="pass"><div class="stamps" id="sts"></div><aside class="det" id="det" aria-live="polite"></aside></div><div class="scrim" id="scrim"></div>
 </div></section>
 
 <section class="band sand" id="destinos"><div class="wrap">
@@ -470,7 +534,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </div></section>
 
 <section class="band" id="brasil" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Pelo Brasil</h2><p>Antes de rodar o mundo, eu rodei a minha casa. <span id="brn"></span></p></div>
+  <div class="head"><h2>Pelo Brasil</h2><p>Antes de rodar o mundo, eu rodei a minha casa. <span id="brn"></span> E ainda tem muito canto do Brasil pra mostrar.</p></div>
   <div class="bahia">
     <div>
       <small style="font-weight:700;color:#072a2e">Minha casa</small>
@@ -480,6 +544,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     </div>
     <svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="230" cy="58" r="30" fill="#FD91CC"/><path d="M0 140 Q75 112 150 136 T300 128 V200 H0Z" fill="#F1DEC1"/><path d="M0 150 Q80 132 160 152 T300 142" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><path d="M60 140 C64 100 70 82 84 64" stroke="#072a2e" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#0b6b73"><path d="M84 64 q-30 -6 -44 12 q20 -4 44 -12Z"/><path d="M84 64 q-10 -28 -34 -30 q16 12 34 30Z"/><path d="M84 64 q20 -24 44 -18 q-24 2 -44 18Z"/><path d="M84 64 q34 -4 44 16 q-22 -12 -44 -16Z"/></g></svg>
   </div>
+  <div class="head" style="margin:40px 0 4px"><h3 style="font-size:24px">Onde eu já fui no Brasil</h3><p class="hand" style="margin:0;font-size:24px">toca na foto pra ver a próxima</p></div>
+  <div class="dest" id="dest"></div>
+  <div class="head" style="margin:36px 0 4px"><h3 style="font-size:22px">Todos os lugares, estado por estado</h3></div>
   <div class="br" id="br"></div>
 </div></section>
 
@@ -522,12 +589,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 <script>
 {
 /* ============ PRA GIU PREENCHER ============
-   VIDEO: nome do arquivo do vídeo de apresentação (ex.: 'oi-giu.mp4'). Vazio = mostra a foto.
-   DEPOIMENTOS: { nome:'Ana', de:'Salvador', guia:'Guia Mallorca', texto:'...', img:'print-ana.jpg' }
+   VIDEO: nome do arquivo do vídeo de apresentação (ex.: 'img/oi-giu.mp4'). Vazio = mostra a foto.
+   DEPOIMENTOS: { nome:'Ana', de:'Salvador', guia:'Guia Mallorca', texto:'...', img:'img/print-ana.jpg' }
    GASTOS: ver o comentário logo acima da lista.            */
 const VIDEO='';
 const DEPOIMENTOS=[
- {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Tu me ajudou demaaaais, de verdade.',img:'print-leandro.jpg'}
+ {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Tu me ajudou demaaaais, de verdade.',img:'img/print-leandro.jpg'}
 ];
 /* GASTOS: uma entrada por viagem, valores do CASAL em reais.
    Cada item: [categoria, descrição, valor, país]. País = código do carimbo (es, it, pt...) ou null quando vale pra viagem toda.
@@ -570,7 +637,7 @@ const guides=[
  {n:'Madrid em 1 dia',p:'9,90',x:'ou 2x de R$ 5,21',u:K+'KtcdALQ',clock:true,t:'1 dia',l:['Roteiro de hora em hora','Onde guardar a mala e como circular','Plano B pra chuva ou cansaço','Checklist e mapa interativo']}
 ];
 const clock='<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice"><rect width="400" height="340" fill="#1FB5C1"/><circle cx="200" cy="160" r="92" fill="#FBF4E8"/><circle cx="200" cy="160" r="92" fill="none" stroke="#072a2e" stroke-width="6"/><g stroke="#072a2e" stroke-width="5" stroke-linecap="round"><path d="M200 160V100"/><path d="M200 160l40 24"/></g><circle cx="200" cy="160" r="8" fill="#FD91CC"/><path d="M40 300 C120 260 280 330 360 280" stroke="#FBF4E8" stroke-width="6" fill="none" stroke-dasharray="1 13" stroke-linecap="round"/><circle cx="360" cy="280" r="9" fill="#FD91CC"/></svg>';
-const cov=g=>g.clock?clock:`<img src="${g.img}.jpg" alt="" style="object-position:${g.pos}" loading="lazy">`;
+const cov=g=>g.clock?clock:`<img src="img/${g.img}.jpg" alt="" style="object-position:${g.pos}" loading="lazy">`;
 document.getElementById('gl').innerHTML=guides.map(g=>`<article class="g"><div class="cover">${cov(g)}<span class="tag">${g.t||'Guia completo'}</span></div><div class="in"><h3>${g.n}</h3><ul>${g.l.map(i=>`<li>${i}</li>`).join('')}</ul><div class="price"><b>R$ ${g.p}</b><span>${g.x}</span></div><a class="btn solid" href="${g.u}">Comprar guia</a></div></article>`).join('');
 
 /* CUPONS */
@@ -605,7 +672,7 @@ const ch=document.getElementById('ch'),tl=document.getElementById('tl');
 let cur='Todos';
 const draw=()=>{
   ch.innerHTML=countries.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-k="${c}">${c}</button>`).join('');
-  tl.innerHTML=tours.filter(t=>cur==='Todos'?!t[4]:t[0]===cur).map(t=>`<a class="t${t[4]?' guia':''}" href="${t[3]}"><span class="dot">${th[t[1]]?`<img src="${th[t[1]]}.jpg" alt="" loading="lazy">`:(t[4]?ic.book:ic.pin)}</span><span><small>${t[1]} · ${t[0]}${t[4]?' · guia':''}</small><b>${t[2]}</b></span></a>`).join('');
+  tl.innerHTML=tours.filter(t=>cur==='Todos'?!t[4]:t[0]===cur).map(t=>`<a class="t${t[4]?' guia':''}" href="${t[3]}"><span class="dot">${th[t[1]]?`<img src="img/${th[t[1]]}.jpg" alt="" loading="lazy">`:(t[4]?ic.book:ic.pin)}</span><span><small>${t[1]} · ${t[0]}${t[4]?' · guia':''}</small><b>${t[2]}</b></span></a>`).join('');
 };
 ch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;draw()});
 draw();
@@ -688,7 +755,7 @@ const gDraw=()=>{
   document.getElementById('gs').innerHTML=`<div><small>${gmode==='v'?'Total do casal':'Total no país, casal'}</small><b>${brl(tot)}</b></div><div class="save"><small>Por pessoa</small><b>${brl(Math.round(tot/2))}</b></div>`+(est?'<p class="gnote" style="grid-column:1/-1;margin:0">Os itens pagos em euro foram convertidos a R$ 5,90, o câmbio que os hotéis cobraram nessa viagem.</p>':'');
   document.getElementById('gx').innerHTML=foot;
   document.getElementById('ga').innerHTML=acts+`<a class="btn${acts?'':' solid'}" href="#cupons">Ver cupons</a>`;
-  const im=document.getElementById('gimg');im.src=`${img}.jpg`;im.style.objectPosition=pos;im.alt=`Foto da Giulia: ${cap}`;
+  const im=document.getElementById('gimg');im.src=`img/${img}.jpg`;im.style.objectPosition=pos;im.alt=`Foto da Giulia: ${cap}`;
   document.getElementById('gcap').textContent=cap;
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#gb .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
 };
@@ -702,16 +769,16 @@ dps.innerHTML=DEPOIMENTOS.length?DEPOIMENTOS.map((d,i)=>`<figure class="dep" sty
 
 /* VIDEO */
 document.getElementById('vid').innerHTML=VIDEO
- ?`<video src="${VIDEO}" poster="setenil.jpg" playsinline controls preload="metadata"></video>`
- :`<img src="setenil.jpg" alt="Giulia sentada sob a rocha em Setenil de las Bodegas, na Espanha" style="object-position:50% 70%"><span class="vbadge"><i><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5Z" fill="#072a2e"/></svg></i>Vídeo da Giu em breve</span>`;
+ ?`<video src="${VIDEO}" poster="img/setenil.jpg" playsinline controls preload="metadata"></video>`
+ :`<img src="img/setenil.jpg" alt="Giulia sentada sob a rocha em Setenil de las Bodegas, na Espanha" style="object-position:50% 70%"><span class="vbadge"><i><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5Z" fill="#072a2e"/></svg></i>Vídeo da Giu em breve</span>`;
 
-const places=['Londres','Barcelona','Florença','Edimburgo','Mallorca','Veneza','Roma','Lauterbrunnen','Sevilha','Madrid','Amsterdam','Bruges','Ronda','Lago de Como','Milão','Sardenha','Buenos Aires','Setenil','Fernando de Noronha','Jericoacoara','Gramado','Trancoso','Salvador'];
+const places=['Londres','Barcelona','Florença','Edimburgo','Mallorca','Veneza','Roma','Lauterbrunnen','Sevilha','Madrid','Amsterdam','Bruges','Ronda','Lago de Como','Milão','Sardenha','Buenos Aires','Setenil','Fernando de Noronha','Jericoacoara','Gramado','Trancoso','Barra Grande','Monte Verde','Salvador'];
 const row=places.map(p=>`<span>${p}</span>`).join('');
 document.getElementById('tk').innerHTML=row+row;
 
-const posts=[['gramado','Gramado','Brasil'],['londres','Londres','Inglaterra'],['amsterdam','Amsterdam','Holanda'],['roma','Roma','Itália'],['florenca','Florença','Itália'],['lauterbrunnen','Lauterbrunnen','Suíça'],['milao','Milão','Itália'],['sardenha','Sardenha','Itália'],['barcelona','Barcelona','Espanha'],['ronda','Ronda','Espanha'],['mallorca','Mallorca','Espanha'],['setenil','Setenil','Espanha'],['andorra','Andorra','Europa'],['madrid','Madrid','Espanha']];
+const posts=[['gramado','Gramado','Brasil'],['londres','Londres','Inglaterra'],['amsterdam','Amsterdam','Holanda'],['roma','Roma','Itália'],['florenca','Florença','Itália'],['bruges','Bruges','Bélgica'],['veneza','Veneza','Itália'],['lauterbrunnen','Lauterbrunnen','Suíça'],['milao','Milão','Itália'],['sardenha','Sardenha','Itália'],['barcelona','Barcelona','Espanha'],['ronda','Ronda','Espanha'],['mallorca','Mallorca','Espanha'],['setenil','Setenil','Espanha'],['andorra','Andorra','Andorra'],['madrid','Madrid','Espanha']];
 const ps=document.getElementById('ps');
-ps.innerHTML=posts.map((p,i)=>`<figure class="post" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i%6]}deg;margin:0"><img src="${p[0]}.jpg" alt="Giulia em ${p[1]}" loading="lazy"><i>${p[1]}<small>${p[2]}</small></i></figure>`).join('');
+ps.innerHTML=posts.map((p,i)=>`<figure class="post" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i%6]}deg;margin:0"><img src="img/${p[0]}.jpg" alt="Giulia em ${p[1]}" loading="lazy"><i>${p[1]}<small>${p[2]}</small></i></figure>`).join('');
 const go=d=>ps.scrollBy({left:d*(ps.querySelector('.post').offsetWidth+26)*2,behavior:'smooth'});
 document.getElementById('pv').onclick=()=>go(-1);document.getElementById('nx').onclick=()=>go(1);
 ps.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});ps.tabIndex=0;
@@ -737,7 +804,7 @@ const C=[
 {k:'en',n:'Inglaterra',c:'Europa',im:'londres',cities:'Londres e Liverpool'},
 {k:'sc',n:'Escócia',c:'Europa',cities:'Edimburgo'},
 {k:'nl',n:'Holanda',c:'Europa',im:'amsterdam',cities:'Amsterdam',f:'Holanda'},
-{k:'be',n:'Bélgica',c:'Europa',cities:'Bruges'},
+{k:'be',n:'Bélgica',c:'Europa',im:'bruges',cities:'Bruges'},
 {k:'ch',n:'Suíça',c:'Europa',im:'lauterbrunnen',cities:'Lauterbrunnen e a fábrica da Cailler',f:'Suíça'},
 {k:'ad',n:'Andorra',c:'Europa',im:'andorra-passaporte',cities:'Andorra, no meio dos Pirineus'},
 {k:'ar',n:'Argentina',c:'América do Sul',cities:'Buenos Aires'},
@@ -746,18 +813,49 @@ const C=[
 const sts=document.getElementById('sts'),det=document.getElementById('det');
 let sel='it';
 const flag=k=>`<svg viewBox="0 0 60 40" aria-hidden="true">${F[k]}</svg>`;
+const GC=['Itália','Espanha','Espanha','Espanha'];
+const scrim=document.getElementById('scrim');
+const mob=()=>matchMedia('(max-width:760px)').matches;
+const openSheet=()=>{if(!mob())return;det.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden'};
+const closeSheet=()=>{det.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow=''};
+scrim.addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 const showDet=()=>{
   const x=C.find(c=>c.k===sel);
+  if(!x.next){
+    const gs=guides.filter((g,i)=>GC[i]===x.n),ts=tours.filter(t=>t[0]===x.n&&!t[4]),ph=posts.filter(p=>p[2]===x.n&&p[0]!==x.im);
+    let h=`<p>${x.cities?'Por onde eu passei: '+x.cities+'.':'Carimbo garantido. As dicas daqui estão no meu Instagram.'}</p>`;
+    if(ph.length)h+=`<div class="pics">${ph.map(p=>`<figure><img src="img/${p[0]}.jpg" alt="Giulia em ${p[1]}" loading="lazy"><i>${p[1]}</i></figure>`).join('')}</div>`;
+    if(gs.length)h+=`<h4>Meus roteiros prontos</h4><div class="rel">${gs.map(g=>`<a class="gd" href="${g.u}"><span>${g.n}<small>${g.x}</small></span><em>R$ ${g.p}</em></a>`).join('')}</div>`;
+    if(ts.length)h+=`<h4>Passeios que eu fiz</h4><div class="rel">${ts.map(t=>`<a href="${t[3]}"><span>${t[2]}<small>${t[1]}</small></span><em>›</em></a>`).join('')}</div><div class="mini"><span>5% off no passeio:</span><code>GIUPELOMUNDOO5</code><button class="btn copy" data-c="GIUPELOMUNDOO5">Copiar</button></div>`;
+    if(!gs.length&&!ts.length)h+=`<div class="row"><a class="btn solid" href="https://www.instagram.com/giupelomundoo">Ver as dicas no Instagram</a></div>`;
+    x.rich=h;
+  }
   const body=x.next?'<p>É o próximo carimbo. A mala já está sendo feita e o roteiro vai sair do forno assim que eu voltar.</p><div class="row"><a class="btn solid" href="https://www.instagram.com/giupelomundoo">Acompanhar a viagem</a></div>'
-   :`<p>${x.cities?'Por onde eu passei: '+x.cities+'.':'Carimbo garantido. As dicas daqui estão no meu Instagram.'}</p><div class="row">${x.g?`<a class="btn solid" href="${x.g}">Ver guias</a>`:''}${x.f?`<a class="btn${x.g?'':' solid'}" href="#destinos" data-f="${x.f}">Passeios com 5% off</a>`:''}${!x.f&&!x.g?'<a class="btn" href="https://www.instagram.com/giupelomundoo">Ver no Instagram</a>':''}</div>`;
-  det.innerHTML=`<div class="im">${x.im?`<img src="${x.im}.jpg" alt="Giulia em viagem: ${x.n}">`:`<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${F[x.k]}</svg>`}</div><div class="bd"><small style="color:var(--tqd);font-weight:600">${x.next?'Próximo destino':x.c}</small><h3>${x.n}</h3>${body}</div>`;
+   :x.rich;
+  det.innerHTML=`<button class="x" aria-label="Fechar">×</button><div class="im">${x.im?`<img src="img/${x.im}.jpg" alt="Giulia em viagem: ${x.n}">`:`<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${F[x.k]}</svg>`}</div><div class="bd"><small style="color:var(--tqd);font-weight:600">${x.next?'Próximo destino':x.c}</small><h3>${x.n}</h3>${body}</div>`;
 };
-const drawSt=()=>{sts.innerHTML=C.map((c,i)=>`<button class="st${c.next?' next':''}" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg" aria-pressed="${c.k===sel}" data-k="${c.k}">${flag(c.k)}${c.n}<small>${c.next?'próximo destino':c.c}</small></button>`).join('');showDet()};
-sts.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;sel=b.dataset.k;drawSt()});
-det.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a){cur=a.dataset.f;draw()}});
+const PM='<svg class="pm" viewBox="0 0 90 50" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="64" cy="25" r="19" stroke-width="2.2"/><circle cx="64" cy="25" r="14.5" stroke-width="1"/><path stroke-width="2" d="M2 15q4-4 8 0t8 0t8 0t8 0M2 23q4-4 8 0t8 0t8 0t8 0M2 31q4-4 8 0t8 0t8 0t8 0M2 39q4-4 8 0t8 0t8 0t8 0"/></g><g fill="currentColor" font-family="Outfit,sans-serif" text-anchor="middle"><text x="64" y="25" font-size="9" font-weight="800">GIU</text><text x="64" y="33" font-size="5.5" font-weight="700">MUNDO</text></g></svg>';
+const drawSt=()=>{sts.innerHTML=C.map((c,i)=>`<button class="st${c.next?' next':''}" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg" aria-pressed="${c.k===sel}" data-k="${c.k}"><span class="sp"><span class="in"><svg class="fl" viewBox="0 0 60 40" aria-hidden="true">${F[c.k]}</svg><span class="no">Nº ${String(i+1).padStart(2,'0')}</span><span class="nm">${c.n}</span><small>${c.next?'próximo destino':c.c}</small></span></span>${c.next?'<span class="soon">em breve</span>':PM}</button>`).join('');showDet()};
+sts.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;sel=b.dataset.k;sts.querySelectorAll('.st').forEach(s=>{s.setAttribute('aria-pressed',s===b);s.classList.remove('thud')});void b.offsetWidth;b.classList.add('thud');showDet();det.scrollTop=0;openSheet()});
+det.addEventListener('click',e=>{if(e.target.closest('.x')){closeSheet();return}const a=e.target.closest('[data-f]');if(a){cur=a.dataset.f;draw()}});
+let ty=null;det.addEventListener('touchstart',e=>{ty=det.scrollTop<=0?e.touches[0].clientY:null},{passive:true});det.addEventListener('touchend',e=>{if(ty!=null&&e.changedTouches[0].clientY-ty>80)closeSheet();ty=null},{passive:true});
 drawSt();
-gDraw();
 const BR=[
+ ['Trancoso','Bahia',[['br-trancoso','50% 45%']]],
+ ['Barra Grande','Bahia',[['br-barragrande-1','70% 50%'],['br-barragrande-2','50% 35%'],['br-barragrande-3','50% 40%']]],
+ ['Jericoacoara','Ceará',[['br-jeri-1','50% 60%'],['br-jeri-2','50% 45%']]],
+ ['Noronha','Pernambuco',[['br-noronha-1','40% 70%'],['br-noronha-2','70% 55%']]],
+ ['Monte Verde','Minas Gerais',[['br-monteverde-1','55% 60%'],['br-monteverde-2','55% 55%']]],
+ ['Gramado','Rio Grande do Sul',[['gramado','50% 35%']]]
+];
+const dest=document.getElementById('dest');
+dest.innerHTML=BR.map((d,i)=>`<figure class="dc" style="--r:${[-2.5,1.5,-1,2.5,-1.5,2][i%6]}deg;margin:0"><div class="sl" data-i="0" role="button" tabindex="0" aria-label="Ver a próxima foto de ${d[0]}">${d[2].map((p,j)=>`<img class="${j?'':'on'}" src="img/${p[0]}.jpg" style="object-position:${p[1]}" alt="Giulia em ${d[0]}, ${d[1]}" loading="lazy">`).join('')}${d[2].length>1?`<span class="n">1/${d[2].length}</span><span class="dots">${d[2].map((_,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</span>`:''}</div><figcaption class="cap">${d[0]}<small>${d[1]}</small></figcaption></figure>`).join('');
+const nextPic=s=>{const ims=s.querySelectorAll('img');if(ims.length<2)return;const k=(+s.dataset.i+1)%ims.length;s.dataset.i=k;ims.forEach((im,j)=>im.classList.toggle('on',j===k));s.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k));s.querySelector('.n').textContent=`${k+1}/${ims.length}`};
+dest.addEventListener('click',e=>{const s=e.target.closest('.sl');if(s)nextPic(s)});
+dest.addEventListener('keydown',e=>{const s=e.target.closest('.sl');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nextPic(s)}});
+gDraw();
+const BRE=[
  ['Bahia',['Salvador','Morro de São Paulo','Praia do Forte','Costa do Sauípe','Guarajuba','Itacimirim','Itacaré','Barra Grande (Península de Maraú)','Arraial d’Ajuda','Trancoso','Ilha de Itaparica','Ilha dos Frades','Ilha de Maré','Entre Rios','Vitória da Conquista']],
  ['Minas Gerais',['Belo Horizonte','Tiradentes','Monte Verde','Montes Claros']],
  ['Pernambuco',['Fernando de Noronha','Porto de Galinhas','Recife']],
@@ -766,8 +864,8 @@ const BR=[
  ['São Paulo',['São Paulo']],
  ['Rio Grande do Sul',['Gramado']],
  ['Santa Catarina',['Balneário Camboriú']]];
-document.getElementById('br').innerHTML=BR.map(([e,c],i)=>`<div${i?'':' class="ba"'}><b>${e}<small>${c.length} ${c.length>1?'lugares':'lugar'}</small></b>${c.join(' · ')}</div>`).join('');
-document.getElementById('brn').textContent=`${BR.length} estados e ${BR.reduce((n,x)=>n+x[1].length,0)} lugares até agora.`;
+document.getElementById('br').innerHTML=BRE.map(([e,c],i)=>`<div${i?'':' class="ba"'}><b>${e}<small>${c.length} ${c.length>1?'lugares':'lugar'}</small></b>${c.join(' · ')}</div>`).join('');
+document.getElementById('brn').textContent=`${BRE.length} estados e ${BRE.reduce((n,x)=>n+x[1].length,0)} lugares até agora.`;
 
 /* COPIAR */
 const toast=document.getElementById('toast');let tt;
