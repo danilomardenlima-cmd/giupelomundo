@@ -188,6 +188,7 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .dep{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;transform:rotate(var(--r));display:flex;flex-direction:column;gap:12px}
 .dep img{border-radius:14px;width:100%;aspect-ratio:9/12;object-fit:cover}
 .dep q{font-size:16.5px;quotes:none}
+.dep q::before{content:'“';display:block;font:700 54px/.6 Caveat,cursive;color:var(--coral);margin:10px 0 6px}
 .dep small{color:var(--soft)}
 .dep.ph0{border:2.5px dashed var(--tqd);background:transparent;min-height:300px;justify-content:center;align-items:center;text-align:center;color:var(--soft)}
 .bub{width:72%;height:14px;border-radius:99px;background:var(--line)}
@@ -414,7 +415,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </div></section>
 
 <section class="band sand" id="depoimentos"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Quem foi com meu roteiro</span><h2>Elas viajaram com meus guias</h2></div><p>Mensagens de seguidoras que usaram os roteiros e os cupons.</p></div>
+  <div class="head"><div><span class="eyebrow">Quem foi com as minhas dicas</span><h2>Quem já viajou economizando</h2></div><p>Mensagens de seguidores que usaram os roteiros, as indicações e os cupons.</p></div>
   <div class="deps" id="dps"></div>
   <div class="acts" style="margin-top:28px"><a class="btn solid" href="#guias">Quero viajar assim</a></div>
 </div></section>
@@ -505,7 +506,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
    DEPOIMENTOS: { nome:'Ana', de:'Salvador', guia:'Guia Mallorca', texto:'...', img:'print-ana.jpg' }
    GASTOS: valores por pessoa, em reais. null = ainda não preenchido.            */
 const VIDEO='';
-const DEPOIMENTOS=[];
+const DEPOIMENTOS=[
+ {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Passando pra agradecer imensamente pela indicação da Europcar. Eu fechei com eles e acho que vai ser muito bom. Tive um atendimento muito bom pelo Whats. Tu me ajudou demaaaais, de verdade. Acho que vamos pegar o seguro completo, porque vamos viajar um pouco ali pela Itália.'}
+];
 const GASTOS={
  Madrid:{img:'madrid',pos:'50% 40%',dias:null,guia:2,itens:[['Hospedagem',null],['Passeios',null],['Comida',null],['Transporte',null]],economia:null},
  Mallorca:{img:'mallorca',pos:'40% 60%',dias:null,guia:1,itens:[['Hospedagem',null],['Passeios',null],['Comida',null],['Carro',null]],economia:null},
@@ -621,6 +624,7 @@ gDraw();
 
 /* DEPOIMENTOS */
 const dps=document.getElementById('dps');
+if(DEPOIMENTOS.length&&DEPOIMENTOS.length<3){dps.style.gridTemplateColumns=`repeat(${DEPOIMENTOS.length},minmax(0,460px))`;dps.style.justifyContent='center'}
 dps.innerHTML=DEPOIMENTOS.length?DEPOIMENTOS.map((d,i)=>`<figure class="dep" style="--r:${[-1.5,1,-.8][i%3]}deg;margin:0">${d.img?`<img src="${d.img}" alt="Mensagem de ${d.nome}" loading="lazy">`:''}${d.texto?`<q>${d.texto}</q>`:''}<small><b>${d.nome}</b>${d.de?', '+d.de:''}${d.guia?' · '+d.guia:''}</small></figure>`).join('')
  :[0,1,2].map(i=>`<div class="dep ph0" style="--r:${[-1.5,1,-.8][i]}deg"><div class="bub"></div><div class="bub r"></div><div class="bub" style="width:55%"></div><small style="margin-top:10px">Print de seguidora<br>entra aqui</small></div>`).join('');
 
