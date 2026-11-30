@@ -262,9 +262,11 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .bahia h2{color:#072a2e}
 .bahia p{color:#0e3d42}
 .bahia svg{width:100%;height:auto;max-width:360px;justify-self:center}
-.br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-.br div{border:2px dashed var(--line);border-radius:18px;padding:18px 20px;color:var(--soft)}
-.br b{display:block;color:var(--ink);font-size:18px}
+.br{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.br div{border:2px solid var(--line);border-radius:18px;padding:18px 20px;color:var(--soft);line-height:1.55}
+.br div.ba{grid-column:1/-1}
+.br b{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ink);font-size:18px;margin-bottom:4px}
+.br b small{font-weight:500;font-size:13px;color:var(--soft)}
 .brands{background:var(--dark);color:#fff}
 .brands h2{color:#fff}
 .brands .head p{color:#cfe3e1}
@@ -290,7 +292,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 
 @media(prefers-reduced-motion:reduce){.st.next::after{animation:none}.fill{transition:none}}
 @media(max-width:1020px){.guides{grid-template-columns:repeat(2,minmax(0,1fr))}.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.det{position:static}.br{grid-template-columns:minmax(0,1fr)}.sbar{display:flex}.toast{bottom:82px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
+@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.det{position:static}.br{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.br div{padding:14px 16px;font-size:14px}.br b{flex-direction:column;gap:0;font-size:16px}.sbar{display:flex}.toast{bottom:82px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
 @media(max-width:700px){.hero,.split,.bahia{grid-template-columns:minmax(0,1fr)}.hero .fig{order:2}.hero .txt{display:contents}.hero .acts{order:3}.hero .stats{order:4}.split .ph{max-width:320px}.bahia svg{max-width:200px}}
 @media(max-width:560px){.guides,.tours,.shop,.deps{grid-template-columns:minmax(0,1fr)}.city{font-size:28px}.bar{gap:10px}.logo{gap:8px}.logo svg{width:56px;height:56px;margin:-4px 0}.wm{font-size:40px}.bar .btn{padding:0 14px;font-size:14px;min-height:40px}.cover{aspect-ratio:5/2}.bars .b{grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;font-size:14.5px}.dep{transform:none}}
 @media(prefers-reduced-motion:reduce){.orbit,.ticker div{animation:none}html{scroll-behavior:auto}}
@@ -447,7 +449,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </div></section>
 
 <section class="band" id="brasil" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Pelo Brasil</h2><p>Antes de rodar o mundo, eu rodei a minha casa. E ainda tem muito canto do Brasil pra mostrar.</p></div>
+  <div class="head"><h2>Pelo Brasil</h2><p>Antes de rodar o mundo, eu rodei a minha casa. <span id="brn"></span></p></div>
   <div class="bahia">
     <div>
       <small style="font-weight:700;color:#072a2e">Minha casa</small>
@@ -627,11 +629,11 @@ document.getElementById('vid').innerHTML=VIDEO
  ?`<video src="${VIDEO}" poster="setenil.jpg" playsinline controls preload="metadata"></video>`
  :`<img src="setenil.jpg" alt="Giulia sentada sob a rocha em Setenil de las Bodegas, na Espanha" style="object-position:50% 70%"><span class="vbadge"><i><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5Z" fill="#072a2e"/></svg></i>Vídeo da Giu em breve</span>`;
 
-const places=['Londres','Barcelona','Florença','Edimburgo','Mallorca','Roma','Lauterbrunnen','Madrid','Amsterdam','Ronda','Milão','Sardenha','Setenil','Salvador'];
+const places=['Londres','Barcelona','Florença','Edimburgo','Mallorca','Veneza','Roma','Lauterbrunnen','Sevilha','Madrid','Amsterdam','Bruges','Ronda','Lago de Como','Milão','Sardenha','Buenos Aires','Setenil','Fernando de Noronha','Jericoacoara','Gramado','Trancoso','Salvador'];
 const row=places.map(p=>`<span>${p}</span>`).join('');
 document.getElementById('tk').innerHTML=row+row;
 
-const posts=[['londres','Londres','Inglaterra'],['amsterdam','Amsterdam','Holanda'],['roma','Roma','Itália'],['florenca','Florença','Itália'],['lauterbrunnen','Lauterbrunnen','Suíça'],['milao','Milão','Itália'],['sardenha','Sardenha','Itália'],['barcelona','Barcelona','Espanha'],['ronda','Ronda','Espanha'],['mallorca','Mallorca','Espanha'],['setenil','Setenil','Espanha'],['madrid','Madrid','Espanha']];
+const posts=[['gramado','Gramado','Brasil'],['londres','Londres','Inglaterra'],['amsterdam','Amsterdam','Holanda'],['roma','Roma','Itália'],['florenca','Florença','Itália'],['lauterbrunnen','Lauterbrunnen','Suíça'],['milao','Milão','Itália'],['sardenha','Sardenha','Itália'],['barcelona','Barcelona','Espanha'],['ronda','Ronda','Espanha'],['mallorca','Mallorca','Espanha'],['setenil','Setenil','Espanha'],['madrid','Madrid','Espanha']];
 const ps=document.getElementById('ps');
 ps.innerHTML=posts.map((p,i)=>`<figure class="post" style="--r:${[-3,2,-1.5,3,-2.5,1.5][i%6]}deg;margin:0"><img src="${p[0]}.jpg" alt="Giulia em ${p[1]}" loading="lazy"><i>${p[1]}<small>${p[2]}</small></i></figure>`).join('');
 const go=d=>ps.scrollBy({left:d*(ps.querySelector('.post').offsetWidth+26)*2,behavior:'smooth'});
@@ -652,18 +654,18 @@ it:'<rect width="60" height="40" fill="#fff"/><rect width="20" height="40" fill=
 ch:'<rect width="60" height="40" fill="#da291c"/><rect x="26" y="9" width="8" height="22" fill="#fff"/><rect x="19" y="16" width="22" height="8" fill="#fff"/>',
 fi:'<rect width="60" height="40" fill="#fff"/><rect x="16" width="10" height="40" fill="#002f6c"/><rect y="15" width="60" height="10" fill="#002f6c"/>'};
 const C=[
-{k:'it',n:'Itália',c:'Europa',im:'roma',cities:'Roma, Florença, Milão, Toscana e Sardenha',f:'Itália',g:'#guias'},
-{k:'es',n:'Espanha',c:'Europa',im:'barcelona',cities:'Madrid, Barcelona, Mallorca, Ronda e Setenil',f:'Espanha',g:'#guias'},
+{k:'it',n:'Itália',c:'Europa',im:'roma',cities:'Roma, Milão, Florença, Veneza, Lago de Como, Toscana e Sardenha',f:'Itália',g:'#guias'},
+{k:'es',n:'Espanha',c:'Europa',im:'barcelona',cities:'Madrid, Barcelona, Sevilha, Ronda, Setenil de las Bodegas, Zahara de la Sierra e Mallorca',f:'Espanha',g:'#guias'},
 {k:'pt',n:'Portugal',c:'Europa',cities:'Lisboa e o Oceanário',f:'Portugal'},
 {k:'fr',n:'França',c:'Europa'},
-{k:'en',n:'Inglaterra',c:'Europa',im:'londres',cities:'Londres'},
+{k:'en',n:'Inglaterra',c:'Europa',im:'londres',cities:'Londres e Liverpool'},
 {k:'sc',n:'Escócia',c:'Europa',cities:'Edimburgo'},
 {k:'nl',n:'Holanda',c:'Europa',im:'amsterdam',cities:'Amsterdam',f:'Holanda'},
-{k:'be',n:'Bélgica',c:'Europa'},
+{k:'be',n:'Bélgica',c:'Europa',cities:'Bruges'},
 {k:'ch',n:'Suíça',c:'Europa',im:'lauterbrunnen',cities:'Lauterbrunnen e a fábrica da Cailler',f:'Suíça'},
-{k:'ad',n:'Andorra',c:'Europa'},
-{k:'ar',n:'Argentina',c:'América do Sul'},
-{k:'uy',n:'Uruguai',c:'América do Sul'},
+{k:'ad',n:'Andorra',c:'Europa',cities:'Andorra la Vella e arredores'},
+{k:'ar',n:'Argentina',c:'América do Sul',cities:'Buenos Aires'},
+{k:'uy',n:'Uruguai',c:'América do Sul',cities:'Montevidéu'},
 {k:'fi',n:'Finlândia',c:'Europa',next:1}];
 const sts=document.getElementById('sts'),det=document.getElementById('det');
 let sel='it';
@@ -678,7 +680,17 @@ const drawSt=()=>{sts.innerHTML=C.map((c,i)=>`<button class="st${c.next?' next':
 sts.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;sel=b.dataset.k;drawSt()});
 det.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a){cur=a.dataset.f;draw()}});
 drawSt();
-document.getElementById('br').innerHTML=[['Salvador','Bahia'],['Itacimirim','Bahia'],['Próximo destino no Brasil','em breve']].map(d=>`<div><b>${d[0]}</b>${d[1]}</div>`).join('');
+const BR=[
+ ['Bahia',['Salvador','Morro de São Paulo','Praia do Forte','Costa do Sauípe','Guarajuba','Itacimirim','Itacaré','Barra Grande (Península de Maraú)','Arraial d’Ajuda','Trancoso','Ilha de Itaparica','Ilha dos Frades','Ilha de Maré','Entre Rios','Vitória da Conquista']],
+ ['Minas Gerais',['Belo Horizonte','Tiradentes','Monte Verde','Montes Claros']],
+ ['Pernambuco',['Fernando de Noronha','Porto de Galinhas','Recife']],
+ ['Ceará',['Jericoacoara','Fortaleza']],
+ ['Alagoas',['Maragogi']],
+ ['São Paulo',['São Paulo']],
+ ['Rio Grande do Sul',['Gramado']],
+ ['Santa Catarina',['Balneário Camboriú']]];
+document.getElementById('br').innerHTML=BR.map(([e,c],i)=>`<div${i?'':' class="ba"'}><b>${e}<small>${c.length} ${c.length>1?'lugares':'lugar'}</small></b>${c.join(' · ')}</div>`).join('');
+document.getElementById('brn').textContent=`${BR.length} estados e ${BR.reduce((n,x)=>n+x[1].length,0)} lugares até agora.`;
 
 /* COPIAR */
 const toast=document.getElementById('toast');let tt;
