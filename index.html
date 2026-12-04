@@ -290,6 +290,12 @@ button.at{width:100%}
 #gastos .gastos{grid-template-columns:minmax(0,1fr)}#gastos .gphoto{display:none}#gastos .pdia{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .nv{grid-template-columns:minmax(0,1fr)!important}.nv div{display:grid;grid-template-columns:72px auto minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px}.nv b{margin:0}.nv em{text-align:right}
 
+.gteaser{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:14px;padding:16px 20px;border-radius:18px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .15s}
+.gteaser:hover{transform:translateY(-2px)}
+.gteaser b{font-size:18px}
+.gteaser span{color:var(--soft);font-size:15px}
+#gastos[hidden]{display:none}
+
 /* CONSULTORIA */
 .cons{background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
 .cons p{color:#0e3d42;font-size:18px;margin-top:16px}
@@ -566,6 +572,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="head"><div><span class="eyebrow">Roteiros prontos</span><h2>Guias de viagem</h2></div><p>Tudo o que eu queria ter na mão antes de ir. Você compra, recebe na hora e abre os mapas direto no celular.</p></div>
   <div class="guides" id="gl"></div>
   <div class="combo"><b>Vai pra mais de um lugar?</b><span>Na hora de pagar, dá pra levar um segundo guia por R$ 9,90.</span></div>
+  <button class="gteaser" type="button" data-gastos><b>Quanto custa viajar por dia?</b><span>Veja o gasto por pessoa em cada país, numa viagem econômica, média ou cara ›</span></button>
   <div class="trust"><span>Pagamento seguro pela Kiwify</span><span>Pix ou cartão parcelado</span><span>Chega no seu e-mail na hora</span></div>
 </div></section>
 
@@ -579,8 +586,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   <div class="qcard" id="qz" aria-live="polite"></div>
 </div></section>
 
-<section class="band" id="gastos"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Pra planejar</span><h2>Quanto custa por dia</h2></div><p>Quanto você gastaria por dia em cada país, numa viagem econômica, média ou cara. Hospedagem e alimentação, por pessoa.</p></div>
+<section class="band" id="gastos" hidden><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Pra planejar</span><h2>Quanto custa por dia</h2></div><button class="btn" type="button" data-gfechar style="margin-left:auto">Fechar ×</button><p>Quanto você gastaria por dia em cada país, numa viagem econômica, média ou cara. Hospedagem e alimentação, por pessoa.</p></div>
   <div class="gastos">
     <div class="gbox">
       <div class="chips" id="gch" role="group" aria-label="Mostrar valor do casal ou por pessoa" style="margin-bottom:20px"></div>
@@ -985,6 +992,7 @@ const ATAL=[
  {g:'e',t:'Aluguel de carro',s:'5% off',c:'GIUPELOMUNDO',u:'https://www.rentcars.com/pt-br/?requestorid=10925&utm_source=www.instagram.com%2Fgiupelomundoo%3Futm_source%3Dqr&utm_medium=afiliado-link',i:'car'},
  {g:'e',t:'Trem na Europa',s:'Trainpal com desconto',u:'https://t.trainpal.com/5vapGOY',i:'train'},
  {g:'e',t:'Restaurantes',s:'TheFork',c:'852498BD',u:'https://tfk.io/f67bcye7',i:'fork'},
+ {g:'e',t:'Quanto custa por dia',s:'econômica, média ou cara, por país',u:'#gastos',i:'card'},
  {g:'e',t:'Conta em euro',s:'Wise, 1ª transferência sem tarifa',u:'https://wise.com/invite/ihpc/giuliag548',i:'card'},
  {g:'p',t:'Consultoria',s:'lista de interesse',cons:1,i:'chat',tg:'em breve'},
  {g:'p',t:'Minha mala',s:'Shopee e SHEIN',u:'#loja',i:'bag'}];
@@ -1004,6 +1012,16 @@ document.addEventListener('click',e=>{
   const go=()=>{location.href=a.href};
   (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>{say('Cupom '+c+' copiado. Cola na hora de pagar');setTimeout(go,900)}).catch(()=>{say('Cupom: '+c);setTimeout(go,1400)});
 });
+
+/* QUANTO CUSTA: só aparece pra quem pedir */
+const gsec=document.getElementById('gastos');
+const gOpen=()=>{gsec.hidden=false;if(document.getElementById('adlg').open)document.getElementById('adlg').close();requestAnimationFrame(()=>gsec.scrollIntoView({behavior:'smooth'}))};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-gastos],a[href="#gastos"]');
+  if(t){e.preventDefault();gOpen();return}
+  if(e.target.closest('[data-gfechar]')){gsec.hidden=true;document.getElementById('guias').scrollIntoView({behavior:'smooth'})}
+},true);
+if(location.hash==='#gastos')gOpen();
 
 /* COPIAR */
 const toast=document.getElementById('toast');let tt;
