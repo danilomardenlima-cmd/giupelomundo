@@ -241,6 +241,13 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .pv div:nth-child(2){background:color-mix(in srgb,var(--coral) 22%,var(--card))}
 .pv small{display:block;font-size:12px;color:var(--soft)}
 .pv b{font-size:18px;font-weight:800;white-space:nowrap}
+.tier{margin-bottom:18px}
+.th{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px}
+.th b{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:99px;background:var(--tq);color:var(--ink)}
+.t1 .th b{background:var(--sand)}
+.t2 .th b{background:var(--coral)}
+.th small{color:var(--soft);font-size:13.5px}
+.ps{color:var(--soft);font-size:12.5px;margin-top:-4px}
 .pt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px;font-size:14px;color:var(--soft)}
 .pt b{color:var(--tqd);font-size:16px;white-space:nowrap}
 @media(max-width:1020px) and (min-width:761px){.pdia{grid-template-columns:minmax(0,1fr)}}
@@ -562,7 +569,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </div></section>
 
 <section class="band" id="gastos"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Sem filtro</span><h2>Quanto eu gastei</h2></div><p>A média por dia de hospedagem e de alimentação em cada país que a gente visitou. Valores reais, em reais, conferidos no extrato.</p></div>
+  <div class="head"><div><span class="eyebrow">Sem filtro</span><h2>Quanto eu gastei</h2></div><p>Separei os países em viagem econômica, média e cara, com quanto cada um de nós gastou por dia em hospedagem e alimentação.</p></div>
   <div class="gastos">
     <div class="gbox">
       <div class="chips" id="gch" role="group" aria-label="Mostrar valor do casal ou por pessoa" style="margin-bottom:20px"></div>
@@ -793,7 +800,6 @@ const PAIS=[
  {k:'en',onde:'Londres e Liverpool',noites:9,h:750,a:250},
  {k:'sc',onde:'Edimburgo',noites:2,h:420,a:500},
  {k:'pt',onde:'Lisboa',noites:5,h:490,a:510},
- {k:'ch',onde:'Zurique, Lauterbrunnen e Lucerna',noites:4,h:470,a:550},
  {k:'nl',onde:'Amsterdam',noites:3,h:730,a:580},
  {k:'it',onde:'Roma, Florença, Veneza, Toscana e Sardenha',noites:18,h:640,a:650},
  {k:'es',onde:'Madrid, Sevilha, Ronda, Mallorca e Barcelona',noites:18,h:1060,a:400}
@@ -801,11 +807,15 @@ const PAIS=[
 const brl=v=>'R$ '+v.toLocaleString('pt-BR');
 const cn=k=>(C.find(c=>c.k===k)||{}).n||k;
 const fl=k=>`<svg class="gfl" viewBox="0 0 60 40" aria-hidden="true">${F[k]}</svg>`;
+const TIER=[['Econômica','gastamos até R$ 500 por pessoa ao dia',0,500],['Média','de R$ 500 a R$ 700 por pessoa ao dia',501,700],['Cara','mais de R$ 700 por pessoa ao dia',701,1e9]];
 const gDraw=()=>{
   document.getElementById('gch').remove();
-  document.getElementById('gt').textContent='Quanto custa um dia em cada país';
-  document.getElementById('gd').innerHTML='<span>média por dia, valor do casal</span>';
-  document.getElementById('gx').innerHTML=`<div class="pdia">${PAIS.map(x=>`<div class="pd"><div class="pn">${fl(x.k)}<b>${cn(x.k)}</b><em>${x.noites} noites</em></div><small class="po">${x.onde}</small><div class="pv"><div><small>Hospedagem</small><b>${brl(x.h)}</b></div><div><small>Alimentação</small><b>${brl(x.a)}</b></div></div><div class="pt"><span>Total por dia</span><b>${brl(x.h+x.a)}</b></div></div>`).join('')}</div><p class="gnote" style="margin:16px 0 18px">Médias tiradas do extrato do cartão de viagem, sem passagem e sem compras. Pra uma pessoa, é só dividir por dois.</p>`;
+  document.getElementById('gt').textContent='Quanto gastamos por dia em cada país';
+  document.getElementById('gd').textContent='valor médio por pessoa, hospedagem e alimentação';
+  const pp=x=>Math.round((x.h+x.a)/2/5)*5;
+  document.getElementById('gx').innerHTML=TIER.map(([t,sub,lo,hi],i)=>{const L=PAIS.filter(x=>pp(x)>=lo&&pp(x)<=hi);if(!L.length)return'';
+   return `<div class="tier t${i}"><div class="th"><b>${t}</b><small>${sub}</small></div><div class="pdia">${L.map(x=>`<div class="pd"><div class="pn">${fl(x.k)}<b>${cn(x.k)}</b><em>${x.noites} noites</em></div><small class="po">${x.onde}</small><div class="pt"><span>Por pessoa, por dia</span><b>${brl(pp(x))}</b></div><small class="ps">hospedagem ${brl(Math.round(x.h/2/5)*5)} + alimentação ${brl(Math.round(x.a/2/5)*5)}</small></div>`).join('')}</div></div>`}).join('')+
+   `<p class="gnote" style="margin:16px 0 18px">É o que a gente gastou de verdade, tirado do extrato do cartão de viagem. Sem passagem e sem compras.</p>`;
   document.getElementById('ga').innerHTML=`<a class="btn solid" href="#guias">Ver os guias</a><a class="btn" href="#cupons">Ver cupons</a>`;
 };
 
