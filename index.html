@@ -296,15 +296,11 @@ button.at{width:100%}
 .gteaser span{color:var(--soft);font-size:15px}
 #gastos[hidden]{display:none}
 
-.sbar{overflow:visible}
-.sbar::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid var(--coral);animation:sring 2.6s ease-out infinite;pointer-events:none}
-@keyframes sring{0%{opacity:.85;transform:scale(.98)}70%,100%{opacity:0;transform:scale(1.05)}}
-.snote{position:absolute;right:18px;bottom:calc(100% + 4px);display:flex;align-items:flex-end;gap:2px;font:700 24px/1 Caveat,cursive;color:var(--ink);background:var(--sand);padding:4px 12px 6px;border-radius:12px;box-shadow:0 8px 18px -10px rgba(7,42,46,.6);transform:rotate(-3deg);pointer-events:none;white-space:nowrap}
-.snote svg{width:34px;height:26px;margin:0 -4px -14px 2px;overflow:visible}
-.snote path{fill:none;stroke:var(--coral);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 6}
-.snote .hd{stroke-dasharray:none}
-.sbar.seen::after,.sbar.seen .snote{display:none}
-@media(prefers-reduced-motion:reduce){.sbar::after{animation:none;opacity:0}}
+.sbar button{flex-direction:column;gap:1px;line-height:1.1;min-height:54px}
+.sbar button small{font:500 12px Outfit,sans-serif;opacity:.8;display:flex;align-items:center;gap:5px}
+.sbar button small i{font-style:normal;display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;font-weight:800;font-size:11px}
+.sbar .out small i{background:var(--sand);color:var(--ink)}
+.sbar .solid small i{background:var(--ink);color:var(--coral)}
 
 /* CONSULTORIA */
 .cons{background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
@@ -719,7 +715,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </main>
 
 <footer><div class="wrap"><span>Giu pelo mundo · Giulia Matos · Salvador, Bahia</span><a href="https://www.instagram.com/giupelomundoo">@giupelomundoo</a></div></footer>
-<div class="sbar on" id="sbar"><span class="snote">toca pra ver tudo da Giu<svg viewBox="0 0 34 26" aria-hidden="true"><path d="M2 4 C14 2 24 8 28 20"/><path class="hd" d="M22 17 L28 21 L30 14"/></svg></span><button class="btn out" type="button" data-atal="e">No precinho</button><button class="btn solid" type="button" data-atal="p">Guias e consultoria</button></div>
+<div class="sbar on" id="sbar"><button class="btn out" type="button" data-atal="e">No precinho<small><i id="ne"></i>cupons e parceiros</small></button><button class="btn solid" type="button" data-atal="p">Guias e consultoria<small><i id="np"></i>guias, consultoria e loja</small></button></div>
 <dialog class="cdlg adlg" id="adlg" aria-labelledby="adt"><button class="cx" type="button" aria-label="Fechar">×</button><div class="al"><h3 id="adt">Tudo da Giu num lugar</h3><div id="al"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1011,6 +1007,7 @@ const atHtml=L=>L.map(a=>{const inner=`<i><svg viewBox="0 0 24 24" fill="none" s
 const GRP={p:'Guias e consultoria',e:'No precinho: cupons e parceiros'};
 const atRender=first=>{const o=first==='e'?['e','p']:['p','e'];document.getElementById('al').innerHTML=o.map(g=>`<h4 class="agh">${GRP[g]}</h4>`+atHtml(ATAL.filter(a=>a.g===g))).join('')};
 atRender('p');
+document.getElementById('ne').textContent=ATAL.filter(a=>a.g==='e').length;document.getElementById('np').textContent=ATAL.filter(a=>a.g==='p').length;
 const adlg=document.getElementById('adlg');
 const bindCons=()=>document.querySelectorAll('#al .at[data-cons]').forEach(b=>b.onclick=()=>{aClose();cOpen()});
 const aClose=()=>{adlg.close?adlg.close():adlg.removeAttribute('open')};
