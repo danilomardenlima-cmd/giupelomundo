@@ -229,7 +229,7 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .loc b{display:block;white-space:nowrap;font-weight:700}
 .loc em{display:block;font-style:normal;font-size:12.5px;color:var(--soft);line-height:1.3}
 .loc.tot{border-bottom:0;border-top:2px solid var(--ink);margin-top:-1px;font-weight:700}
-@media(max-width:520px){.loc{font-size:14px;gap:8px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr)}}
+@media(max-width:520px){.loc{font-size:14px;gap:8px;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr) minmax(0,.85fr)}.loc .ond{display:none}.loc.hd{font-size:10.5px}}
 
 /* CONSULTORIA */
 .cons{background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
@@ -521,15 +521,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </div></section>
 
 <section class="band" id="gastos"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Sem filtro</span><h2>Quanto eu gastei</h2></div><p>Quanto custou cada viagem nos três gastos que mais pesam: passagem, hospedagem e alimentação. Valores do casal, conferidos no extrato do cartão.</p></div>
+  <div class="head"><div><span class="eyebrow">Sem filtro</span><h2>Quanto eu gastei</h2></div><p>Quanto custa, em média, um dia em cada país: a hospedagem por noite e o que a gente gastou no cartão com comida e passeios. Tudo conferido no extrato.</p></div>
   <div class="gastos">
     <div class="gbox">
-      <div class="chips" id="gch" role="group" aria-label="Escolher viagem" style="margin-bottom:20px"></div>
+      <div class="chips" id="gch" role="group" aria-label="Mostrar valor do casal ou por pessoa" style="margin-bottom:20px"></div>
       <div class="gtop"><h3 id="gt"></h3><small id="gd"></small></div>
       <div id="gx"></div>
       <div class="acts" id="ga"></div>
     </div>
-    <figure class="gphoto" style="margin:0"><img id="gimg" src="img/ronda.jpg" alt="" loading="lazy" decoding="async"><i id="gcap">Madrid</i></figure>
+    <figure class="gphoto" style="margin:0"><img id="gimg" src="img/ronda.jpg" alt="Giulia num terraço em Ronda, na Espanha" loading="lazy" decoding="async"><i id="gcap">Ronda, Espanha</i></figure>
   </div>
 </div></section>
 
@@ -745,32 +745,35 @@ qz.addEventListener('click',e=>{
 });
 qDraw();
 
-/* QUANTO GASTEI: só viagens com os três gastos principais completos (valores do casal, em reais)
-   p = passagens aéreas, h = hospedagem, d = alimentação e gastos no destino (cartão de viagem) */
-const RES=[
- {k:'Espanha e Lisboa',t:'Madrid, Sevilha, Ronda, Mallorca e Lisboa',paises:['es','pt'],noites:17,img:'ronda',pos:'50% 50%',guias:[2,1],p:7816,h:14882,d:6200},
- {k:'Suíça e Itália',t:'Zurique, Lucerna, Lago de Como, Veneza, Florença, Toscana e Roma',paises:['ch','it'],noites:16,img:'lauterbrunnen',pos:'50% 50%',guias:[0],p:8500,h:7500,d:22944}
+/* QUANTO GASTEI POR PAÍS: média do casal, em reais
+   h = hospedagem por noite; d = cartão de viagem por dia (comida, transporte local e passeios, sem hotel e sem compras)
+   noites = quantas noites somamos no país; null = sem dado */
+const PAIS=[
+ {k:'en',onde:'Londres, interior e Liverpool',noites:9,h:750,d:250},
+ {k:'sc',onde:'Edimburgo',noites:2,h:420,d:500},
+ {k:'pt',onde:'Lisboa, em duas viagens',noites:5,h:490,d:510},
+ {k:'ch',onde:'Zurique, Gruyères, Lauterbrunnen e Lucerna',noites:4,h:470,d:550},
+ {k:'nl',onde:'Amsterdam',noites:3,h:730,d:580},
+ {k:'it',onde:'Lago de Como, Veneza, Florença, Toscana, Roma e Sardenha',noites:18,h:640,d:650},
+ {k:'es',onde:'Madrid, Sevilha, Ronda, Mallorca e Barcelona',noites:18,h:1060,d:400},
+ {k:'ad',onde:'Andorra, no meio dos Pirineus',noites:2,h:1750,d:null}
 ];
 const brl=v=>'R$ '+v.toLocaleString('pt-BR');
-const gch=document.getElementById('gch');let gk=RES[0].k;
+const gch=document.getElementById('gch');let gq=1;
 const cn=k=>(C.find(c=>c.k===k)||{}).n||k;
 const fl=k=>`<svg class="gfl" viewBox="0 0 60 40" aria-hidden="true">${F[k]}</svg>`;
 const gDraw=()=>{
-  gch.innerHTML=RES.map(v=>`<button class="chip" aria-pressed="${v.k===gk}" data-v="${v.k}">${v.k}</button>`).join('');
-  const v=RES.find(x=>x.k===gk);
-  const cats=[['Passagens aéreas',v.p],['Hospedagem',v.h],['Alimentação e gastos no destino',v.d]];
-  const tot=v.p+v.h+v.d,max=Math.max(...cats.map(c=>c[1]));
-  document.getElementById('gt').textContent=v.t;
-  document.getElementById('gd').innerHTML=`<span><b style="color:var(--ink)">${v.noites} noites</b></span> `+v.paises.map(k=>`<span>${fl(k)}${cn(k)}</span>`).join(' ');
-  document.getElementById('gx').innerHTML=`<div class="bars gb3">${cats.map(([c,x])=>`<div class="b"><span>${c}</span><div class="track"><div class="fill" data-w="${Math.round(x/max*100)}"></div></div><b>${brl(x)}</b></div>`).join('')}</div>
-  <div class="gsum"><div><small>Total do casal</small><b>${brl(tot)}</b></div><div class="save"><small>Por pessoa</small><b>${brl(Math.round(tot/2))}</b></div><div style="grid-column:1/-1"><small>Média por dia de viagem, casal</small><b>${brl(Math.round(tot/v.noites))}</b></div></div>
-  <p class="gnote" style="margin:0 0 18px">Alimentação e gastos no destino é tudo que passou no cartão de viagem durante a viagem: comida, transporte local e as comprinhas. Aluguel de carro, trem e ingressos comprados antes ficam de fora.</p>`;
-  document.getElementById('ga').innerHTML=v.guias.map((g,n)=>`<a class="btn${n?'':' solid'}" href="${guides[g].u}">Quero o ${guides[g].n}</a>`).join('')+`<a class="btn" href="#cupons">Ver cupons</a>`;
-  const im=document.getElementById('gimg');im.src=`img/${v.img}.jpg`;im.style.objectPosition=v.pos;im.alt=`Foto da Giulia: ${v.t}`;
-  document.getElementById('gcap').textContent=v.k;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#gx .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+  gch.innerHTML=[[1,'Valor do casal'],[2,'Por pessoa']].map(([q,t])=>`<button class="chip" aria-pressed="${q===gq}" data-q="${q}">${t}</button>`).join('');
+  const v=x=>x==null?'<b style="color:var(--soft);font-weight:500">sem dado</b>':`<b>${brl(Math.round(x/gq/5)*5)}</b>`;
+  const L=[...PAIS].sort((a,b)=>(a.d==null)-(b.d==null)||(a.h+(a.d||0))-(b.h+(b.d||0)));
+  document.getElementById('gt').textContent='Um dia de viagem em cada país';
+  document.getElementById('gd').innerHTML=`<span>do mais em conta ao mais caro · ${gq===1?'casal':'por pessoa'}</span>`;
+  document.getElementById('gx').innerHTML=`<div class="loc hd"><span>País</span><span>Hospedagem por noite</span><span>Comida e passeios por dia</span></div>`+
+   L.map(x=>`<div class="loc"><span class="lw">${fl(x.k)}<span><b>${cn(x.k)}</b><em><span class="ond">${x.onde} · </span>${x.noites} noites</em>${x.d!=null?`<em style="color:var(--tqd);font-weight:700">dia completo <span style="white-space:nowrap">${brl(Math.round((x.h+x.d)/gq/5)*5)}</span></em>`:''}</span></span><span>${v(x.h)}</span><span>${v(x.d)}</span></div>`).join('')+
+   `<p class="gnote" style="margin:14px 0 18px">Comida e passeios é o que passou no cartão de viagem por dia: restaurante, mercado, transporte local e ingressos, sem hotel e sem comprinhas. Converti euro a R$ 5,90, libra a R$ 6,23 e franco suíço a R$ 6,50, o câmbio das viagens. Na Suíça e na Itália as hospedagens foram pagas juntas, então usei a média da viagem. Em Andorra os gastos do dia foram em outro cartão.</p>`;
+  document.getElementById('ga').innerHTML=`<a class="btn solid" href="#guias">Ver os guias</a><a class="btn" href="#cupons">Ver cupons</a>`;
 };
-document.getElementById('gastos').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gk=b.dataset.v;gDraw()});
+document.getElementById('gastos').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gq=+b.dataset.q;gDraw()});
 
 /* CONSULTORIA
    CONSULTORIA_URL: link do app da planilha (Google Apps Script). Vazio = a pessoa envia por e-mail. */
