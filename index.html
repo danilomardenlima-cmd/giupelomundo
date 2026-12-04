@@ -296,6 +296,14 @@ button.at{width:100%}
 .gteaser span{color:var(--soft);font-size:15px}
 #gastos[hidden]{display:none}
 
+.sbar button{position:relative;gap:6px}
+.sbar .up{width:16px;height:16px;flex:none;animation:upb 2.2s ease-in-out infinite}
+@keyframes upb{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}}
+.sbar .tap{position:absolute;right:12%;bottom:-16px;width:30px;height:30px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));pointer-events:none;animation:tap 3.2s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translate(6px,10px) scale(1);opacity:0}15%{opacity:1;transform:translate(0,0) scale(1)}28%{transform:translate(0,2px) scale(.86)}40%{transform:translate(0,0) scale(1)}55%{opacity:1}70%{opacity:0}}
+.sbar button:active .tap,.sbar.seen .tap{display:none}
+@media(prefers-reduced-motion:reduce){.sbar .up,.sbar .tap{animation:none}.sbar .tap{opacity:1}}
+
 /* CONSULTORIA */
 .cons{background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
 .cons p{color:#0e3d42;font-size:18px;margin-top:16px}
@@ -709,7 +717,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </main>
 
 <footer><div class="wrap"><span>Giu pelo mundo · Giulia Matos · Salvador, Bahia</span><a href="https://www.instagram.com/giupelomundoo">@giupelomundoo</a></div></footer>
-<div class="sbar on" id="sbar"><button class="btn out" type="button" data-atal="e">No precinho</button><button class="btn solid" type="button" data-atal="p">Guias e consultoria</button></div>
+<div class="sbar on" id="sbar"><button class="btn out" type="button" data-atal="e"><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No precinho</button><button class="btn solid" type="button" data-atal="p"><svg class="up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Guias e consultoria<svg class="tap" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l.3-.1a1.5 1.5 0 0 1 2.2 1l.1.2a1.5 1.5 0 0 1 2.4.9l.1.3a1.5 1.5 0 0 1 2.4 1.2V16a6 6 0 0 1-6 6h-.7a6 6 0 0 1-4.6-2.2L5.3 16a1.5 1.5 0 0 1 2.1-2.1L9 15.4" fill="#fff" stroke="#072a2e" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
 <dialog class="cdlg adlg" id="adlg" aria-labelledby="adt"><button class="cx" type="button" aria-label="Fechar">×</button><div class="al"><h3 id="adt">Tudo da Giu num lugar</h3><div id="al"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1004,7 +1012,7 @@ atRender('p');
 const adlg=document.getElementById('adlg');
 const bindCons=()=>document.querySelectorAll('#al .at[data-cons]').forEach(b=>b.onclick=()=>{aClose();cOpen()});
 const aClose=()=>{adlg.close?adlg.close():adlg.removeAttribute('open')};
-document.querySelectorAll('[data-atal]').forEach(b=>b.addEventListener('click',()=>{atRender(b.dataset.atal);bindCons();adlg.showModal?adlg.showModal():adlg.setAttribute('open','');adlg.querySelector('.al').scrollTop=0;adlg.scrollTop=0}));
+document.querySelectorAll('[data-atal]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('sbar').classList.add('seen');atRender(b.dataset.atal);bindCons();adlg.showModal?adlg.showModal():adlg.setAttribute('open','');adlg.querySelector('.al').scrollTop=0;adlg.scrollTop=0}));
 adlg.addEventListener('click',e=>{if(e.target===adlg||e.target.closest('.cx'))aClose();else if(e.target.closest('a[href^="#"]'))aClose()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-ac]');if(!a)return;
