@@ -23,7 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="img/hero-barcelona.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Allison&family=Outfit:wght@300;400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allison&family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE leve, ensolarado, de amiga que já foi e conta como foi
    IDEA um cartão-postal de viagem: fotos dela como postais, a rota em volta, cupons como tíquetes destacáveis
@@ -217,6 +218,43 @@ nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .gphoto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
 .gphoto i{display:block;font:700 26px/1 Caveat,cursive;color:#163638;font-style:normal;padding:12px 4px 14px}
 
+/* GASTOS RESUMIDOS */
+.bars.gb3 .b{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto}
+@media(max-width:520px){.bars.gb3 .b{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.bars.gb3 .b .track{grid-column:1/-1;grid-row:2}}
+.loc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.85fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.loc>span:not(:first-child){text-align:right}
+.loc.hd{font:700 11.5px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-bottom:2px solid var(--ink);padding:0 0 8px}
+.loc .lw{display:flex;align-items:flex-start;gap:2px;line-height:1.3}
+.loc .lw .gfl{margin-top:3px}
+.loc b{display:block;white-space:nowrap;font-weight:700}
+.loc em{display:block;font-style:normal;font-size:12.5px;color:var(--soft);line-height:1.3}
+.loc.tot{border-bottom:0;border-top:2px solid var(--ink);margin-top:-1px;font-weight:700}
+@media(max-width:520px){.loc{font-size:14px;gap:8px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr)}}
+
+/* CONSULTORIA */
+.cons{background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
+.cons p{color:#0e3d42;font-size:18px;margin-top:16px}
+.cons .gphoto{transform:rotate(-3deg);max-width:300px}
+.ctags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 24px}
+.ctags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.cdlg{border:0;padding:0;border-radius:26px;width:calc(100% - 24px);max-width:520px;max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 30px 70px -20px rgba(0,0,0,.55)}
+.cdlg [hidden]{display:none!important}
+.cdlg::backdrop{background:rgba(7,42,46,.6)}
+.cdlg form,.cdlg .ok{padding:clamp(24px,4vw,34px);display:grid;gap:14px}
+.cdlg h3{font-size:24px;padding-right:44px}
+.cdlg label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.cdlg label small{font-weight:400;color:var(--soft)}
+.cdlg input,.cdlg select,.cdlg textarea{font:400 16px Outfit,sans-serif;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.cdlg textarea{min-height:100px;resize:vertical}
+.cdlg input:focus,.cdlg select:focus,.cdlg textarea:focus{outline:none;border-color:var(--tq)}
+.cdlg .btn[type=submit]{width:100%;margin-top:4px}
+.cdlg .btn[disabled]{opacity:.6}
+.cdlg .cx{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);font:600 22px/1 Outfit,sans-serif;cursor:pointer}
+.cdlg .ok{text-align:center;justify-items:center;padding-top:44px;padding-bottom:40px}
+.cdlg .ok b{font:700 30px/1.1 Caveat,cursive;color:var(--tqd)}
+.cdlg .ok p{margin:0;font-size:18px}
+@media(max-width:760px){.cons{grid-template-columns:minmax(0,1fr)}.cons .gphoto{max-width:210px;order:-1}.cdlg{margin:auto auto 0;width:100%;max-width:none;border-radius:26px 26px 0 0}.cdlg form{padding-bottom:calc(26px + env(safe-area-inset-bottom))}}
+
 /* DEPOIMENTOS */
 .deps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .dep{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;transform:rotate(var(--r));display:flex;flex-direction:column;gap:12px}
@@ -388,7 +426,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <span class="wm">Giu <span>pelo mundo</span><svg class="trail" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="tmask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="330" height="60"><path class="tm" pathLength="1" d="M6 20 C40 32 70 12 110 22 S180 32 222 21 S268 19 283 20"/></mask></defs><g class="all"><circle class="st0" cx="6" cy="20" r="3.5"/><path class="tp" mask="url(#tmask)" d="M6 20 C40 32 70 12 110 22 S180 32 222 21 S268 19 283 20"/><path class="ar" d="M281 13 L296 20 L281 27 L285 20Z"/></g></svg></span>
   </a>
   <nav aria-label="Seções">
-    <a class="hot" href="#cupons">Cupons</a><a href="#guias">Guias</a><a href="#quiz">Pra onde ir?</a><a href="#gastos">Quanto gastei</a><a href="#destinos">Passeios</a><a class="opt2" href="#passaporte">Passaporte</a><a class="opt2" href="#sobre">Sobre</a><a href="#marcas">Para marcas</a>
+    <a class="hot" href="#cupons">Cupons</a><a href="#guias">Guias</a><a href="#quiz">Pra onde ir?</a><a href="#gastos">Quanto gastei</a><a href="#consultoria">Consultoria</a><a href="#destinos">Passeios</a><a class="opt2" href="#passaporte">Passaporte</a><a class="opt2" href="#sobre">Sobre</a><a href="#marcas">Para marcas</a>
   </nav>
   <a class="btn solid" href="#guias">Ver os guias</a>
 </div></header>
@@ -483,20 +521,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </div></section>
 
 <section class="band" id="gastos"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Sem filtro</span><h2>Quanto eu gastei</h2></div><p>Os valores reais das minhas viagens, conferidos com o extrato do cartão. Nos gastos no destino entram as comprinhas, porque sempre tem. Escolhe a viagem ou o país e vê pra onde foi cada real.</p></div>
+  <div class="head"><div><span class="eyebrow">Sem filtro</span><h2>Quanto eu gastei</h2></div><p>Quanto custou cada viagem nos três gastos que mais pesam: passagem, hospedagem e alimentação. Valores do casal, conferidos no extrato do cartão.</p></div>
   <div class="gastos">
     <div class="gbox">
-      <small class="glab">Por viagem</small><div class="chips" id="gch" role="group" aria-label="Escolher viagem" style="margin-bottom:12px"></div>
-      <small class="glab">Por país</small><div class="chips" id="gpc" role="group" aria-label="Escolher país" style="margin-bottom:20px"></div>
+      <div class="chips" id="gch" role="group" aria-label="Escolher viagem" style="margin-bottom:20px"></div>
       <div class="gtop"><h3 id="gt"></h3><small id="gd"></small></div>
-      <div class="bars" id="gb"></div>
-      <div class="gsum" id="gs"></div>
       <div id="gx"></div>
       <div class="acts" id="ga"></div>
     </div>
-    <figure class="gphoto" style="margin:0"><img id="gimg" src="img/madrid.jpg" alt="" loading="lazy"><i id="gcap">Madrid</i></figure>
+    <figure class="gphoto" style="margin:0"><img id="gimg" src="img/ronda.jpg" alt="" loading="lazy" decoding="async"><i id="gcap">Madrid</i></figure>
   </div>
 </div></section>
+
+<section class="band" id="consultoria" style="padding-top:0"><div class="wrap cons">
+  <div>
+    <span class="eyebrow">Em breve</span>
+    <h2>Consultoria de viagens</h2>
+    <p>Já comprou a passagem e agora precisa decidir onde ficar, como se deslocar e o que fazer em cada dia? Estou preparando uma consultoria pra te ajudar a montar uma viagem que combine com seu ritmo e seu orçamento. Vou atender destinos no Brasil e na Europa, com foco em Salvador e no Litoral Norte da Bahia.</p>
+    <div class="ctags"><span>Brasil</span><span>Europa</span><span>Salvador e Litoral Norte da Bahia</span></div>
+    <button class="btn solid" type="button" data-cons>Tenho interesse na consultoria</button>
+  </div>
+  <figure class="gphoto" style="margin:0"><img src="img/hero-bahia.jpg" alt="Giulia na praia com um drink no cacau" style="object-position:50% 40%" loading="lazy"><i>Bahia, minha casa</i></figure>
+</div></section>
+
+<dialog class="cdlg" id="cdlg" aria-labelledby="cdt">
+  <button class="cx" type="button" aria-label="Fechar">×</button>
+  <form id="cf">
+    <h3 id="cdt">Lista de interesse da consultoria</h3>
+    <label>Nome<input name="nome" autocomplete="name" required></label>
+    <label>E-mail ou WhatsApp<input name="contato" autocomplete="email" inputmode="email" required placeholder="seu@email.com ou (71) 9..."></label>
+    <label>Destino<input name="destino" required placeholder="Ex.: Lisboa, Itacimirim, Toscana..."></label>
+    <label>Mês previsto da viagem<select name="mes" id="cmes" required></select></label>
+    <label>O que você mais precisa de ajuda pra decidir?<textarea name="ajuda" placeholder="Ex.: em que bairro ficar, se vale alugar carro, quantos dias em cada cidade"></textarea></label>
+    <button class="btn solid" type="submit">Entrar na lista</button>
+  </form>
+  <div class="ok" id="cok" hidden><b>Pronto!</b><p id="cokt"></p><button class="btn" type="button" data-close>Fechar</button></div>
+</dialog>
 
 <section class="band sand" id="depoimentos"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Quem foi com as minhas dicas</span><h2>Quem já viajou economizando</h2></div><p>Mensagens de seguidores que usaram os roteiros, as indicações e os cupons.</p></div>
@@ -591,40 +651,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 /* ============ PRA GIU PREENCHER ============
    VIDEO: nome do arquivo do vídeo de apresentação (ex.: 'img/oi-giu.mp4'). Vazio = mostra a foto.
    DEPOIMENTOS: { nome:'Ana', de:'Salvador', guia:'Guia Mallorca', texto:'...', img:'img/print-ana.jpg' }
-   GASTOS: ver o comentário logo acima da lista.            */
+   GASTOS: ficam mais abaixo, em QUANTO GASTEI.            */
 const VIDEO='';
 const DEPOIMENTOS=[
- {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Tu me ajudou demaaaais, de verdade.',img:'img/print-leandro.jpg'}
-];
-/* GASTOS: uma entrada por viagem, valores do CASAL em reais.
-   Cada item: [categoria, descrição, valor, país]. País = código do carimbo (es, it, pt...) ou null quando vale pra viagem toda.
-   est:1 = pago em euro, convertido a R$ 5,90 (o câmbio que os hotéis cobraram nessa viagem).
-   est (lista) = [país, lugar, noites, gasto por dia no cartão de viagem sem hospedagem e sem compras, moeda]. */
-const GASTOS=[
- {k:'Reino Unido e Amsterdam',t:'Londres, Edimburgo e Amsterdam',noites:17,est:[['pt','Lisboa',2,119,'€'],['en','Londres',4,52,'£'],['en','Interior da Inglaterra e Liverpool',5,31,'£'],['sc','Edimburgo',2,81,'£'],['fr','Norte da França (passagem por Bruges)',1,null,'€'],['nl','Amsterdam',3,98,'€']],img:'amsterdam',pos:'50% 50%',paises:['pt','en','sc','nl','fr'],guias:[],itens:[
-  ['Voos','Voos internacionais',11200,null],
-  ['Transporte','Voo Manchester → Amsterdam',640,null],
-  ['Hospedagem','Lisboa',850,'pt'],['Hospedagem','Londres',3000,'en'],['Hospedagem','Edimburgo',840,'sc'],['Hospedagem','Amsterdam',2200,'nl'],['Hospedagem','França (só de passagem)',300,'fr'],
-  ['Passeios','Heineken Experience e Oceanário de Lisboa',520,null],['Passeios','Barco em Amsterdam',380,'nl'],
-  ['No destino','Comida, transporte e compras em euro (cartão Wise)',9680,null],
-  ['No destino','Gastos em libra na Inglaterra (£ 984)',6130,'en'],['No destino','Gastos em libra na Escócia (£ 216)',1346,'sc']]},
- {k:'Suíça e Itália',t:'Zurique, Lucerna, Lago de Como, Veneza, Florença, Toscana e Roma',img:'lauterbrunnen',pos:'50% 50%',paises:['ch','it'],guias:[0],noites:16,est:[['ch','Zurique, Gruyères, Lauterbrunnen e Lucerna',4,85,'CHF'],['it','Lago de Como e Milão',3,78,'€'],['it','Veneza',2,138,'€'],['it','Florença',2,215,'€'],['it','Toscana',2,105,'€'],['it','Roma',3,60,'€']],itens:[
-  ['Voos','Voos',8500,null],
-  ['Hospedagem','Hospedagens',7500,null],
-  ['No destino','Gastos na Itália (cartão em euro)',15444,'it'],['No destino','Gastos na Suíça (franco suíço)',7500,'ch']]},
- {k:'Espanha e Lisboa',t:'Madrid, Sevilha, Ronda, Mallorca e Lisboa',noites:17,est:[['es','Madrid',3,96,'€'],['es','Sevilha',3,40,'€'],['es','Ronda, Setenil e Zahara',3,78,'€'],['es','Mallorca',5,60,'€'],['pt','Lisboa',3,65,'€']],img:'ronda',pos:'50% 50%',paises:['es','pt'],guias:[2,1],extra:'+ 70 mil pontos Azul no voo nacional',itens:[
-  ['Voos','Internacional',5300,null],['Voos','Lisboa → Madrid',655,null],['Voos','Sevilha → Palma',874,'es'],['Voos','Palma → Lisboa',987,null],
-  ['Hospedagem','Madrid (3 noites)',3200,'es'],['Hospedagem','Sevilha (3 noites)',2212,'es'],['Hospedagem','Ronda (3 noites)',1660,'es'],['Hospedagem','Mallorca',6000,'es'],['Hospedagem','Taxa turística de Mallorca',210,'es'],['Hospedagem','Lisboa (3 noites)',1600,'pt'],
-  ['Transporte','Aluguel de carro',1740,'es'],['Transporte','Seguros do carro',1765,'es'],['Transporte','Estacionamento',287,'es'],['Transporte','Trem Madrid → Sevilha',600,'es'],
-  ['Passeios','Estádio Santiago Bernabéu',420,'es'],
-  ['No destino','Comida, transporte e compras (cartão Wise)',6200,null]]},
- {k:'Barcelona, Andorra e Sardenha',t:'Madrid, Barcelona, Andorra e Sardenha',noites:12,est:[['es','Barcelona',2,null,'€'],['ad','Andorra',2,null,'€'],['it','Sardenha',6,null,'€'],['es','Madrid',2,null,'€']],img:'sardenha',pos:'72% 42%',paises:['es','ad','it'],guias:[2],itens:[
-  ['Voos','Brasil → Madrid',6600,null],['Voos','Voos pra Sardenha',2200,null],
-  ['Hospedagem','Madrid (com café)',2000,'es'],['Hospedagem','Barcelona',1932,'es'],['Hospedagem','Andorra (com café)',1740,'ad'],['Hospedagem','Sardenha (com café)',5620,'it'],
-  ['Hospedagem','Saldo pago no hotel em Barcelona (279 €)',1646,'es',1],['Hospedagem','Saldo pago no hotel em Andorra (289 €)',1707,'ad',1],
-  ['Hospedagem','Taxa turística de Barcelona',185,'es'],['Hospedagem','Taxa turística de Andorra',48,'ad'],['Hospedagem','Taxa turística da Sardenha',316,'it'],
-  ['Transporte','Trem Madrid → Barcelona',640,'es'],['Transporte','Carro em Barcelona',1200,'es'],['Transporte','Seguro do carro e taxa de fronteira em Andorra (52 €)',307,'ad',1],['Transporte','Carro na Sardenha',4500,'it'],['Transporte','Seguro do carro na Sardenha (180 €)',1062,'it',1],
-  ['Passeios','Sagrada Família (2 ingressos)',300,'es'],['Passeios','Aluguel de barco (2 pessoas)',1032,'it']]}
+ {nome:'Leandro',de:'',guia:'Aluguel de carro pra Itália',texto:'Tu me ajudou demaaaais, de verdade.',img:'img/print-leandro.jpg'},
+ {nome:'Seguidora',de:'',guia:'Primeira viagem de avião',texto:'Andar de avião pela primeira vez foi perfeito, amei amei.',img:'img/print-primeiro-voo.jpg'}
 ];
 /* ========================================== */
 
@@ -714,52 +745,57 @@ qz.addEventListener('click',e=>{
 });
 qDraw();
 
-/* QUANTO GASTEI */
+/* QUANTO GASTEI: só viagens com os três gastos principais completos (valores do casal, em reais)
+   p = passagens aéreas, h = hospedagem, d = alimentação e gastos no destino (cartão de viagem) */
+const RES=[
+ {k:'Espanha e Lisboa',t:'Madrid, Sevilha, Ronda, Mallorca e Lisboa',paises:['es','pt'],noites:17,img:'ronda',pos:'50% 50%',guias:[2,1],p:7816,h:14882,d:6200},
+ {k:'Suíça e Itália',t:'Zurique, Lucerna, Lago de Como, Veneza, Florença, Toscana e Roma',paises:['ch','it'],noites:16,img:'lauterbrunnen',pos:'50% 50%',guias:[0],p:8500,h:7500,d:22944}
+];
 const brl=v=>'R$ '+v.toLocaleString('pt-BR');
-const gch=document.getElementById('gch'),gpc=document.getElementById('gpc');const GV=GASTOS.filter(v=>!v.oculto);let gk='Espanha e Lisboa',gmode='v';
-const CATS=['Voos','Hospedagem','Transporte','Passeios','No destino'];
+const gch=document.getElementById('gch');let gk=RES[0].k;
 const cn=k=>(C.find(c=>c.k===k)||{}).n||k;
-const gPaises=[...new Set(GV.flatMap(v=>v.itens.map(i=>i[3]).filter(Boolean)))];
 const fl=k=>`<svg class="gfl" viewBox="0 0 60 40" aria-hidden="true">${F[k]}</svg>`;
-const sum=a=>a.reduce((n,i)=>n+i[2],0);
-const estHtml=(L,tit)=>`<div class="gpais gest"><small>Onde ficamos e quanto saiu por dia <em>· ${tit}</em></small>${L.map(e=>`<div><span>${fl(e[0])}${e[1]}<em>${e[2]} ${e[2]>1?'noites':'noite'}</em></span><b>${e[3]==null?'<i>—</i>':`${e[4]} ${e[3]}<i>/dia</i>`}</b></div>`).join('')}<p class="gnote" style="margin:10px 0 0">Por dia: comida, transporte e passeios no cartão de viagem, sem hotel e sem compras. Valor do casal.${L.some(e=>e[3]==null)?' Onde aparece “—”, os gastos foram em outro cartão.':''}</p></div>`;
 const gDraw=()=>{
-  gch.innerHTML=GV.map(v=>`<button class="chip" aria-pressed="${gmode==='v'&&v.k===gk}" data-v="${v.k}">${v.k}</button>`).join('');
-  gpc.innerHTML=gPaises.map(k=>`<button class="chip gpc" aria-pressed="${gmode==='p'&&k===gk}" data-p="${k}">${fl(k)}${cn(k)}</button>`).join('');
-  let itens,title,sub,img,pos,cap,acts='',foot='';
-  if(gmode==='v'){
-    const v=GV.find(x=>x.k===gk);itens=v.itens;title=v.t;img=v.img;pos=v.pos;cap=v.t;
-    sub=(v.paises.length?v.paises.map(k=>fl(k)+cn(k)).join(' '):'Países em breve')+(v.quando?` <span>· ${v.quando}</span>`:'');
-    const LB={'Voos':'Passagens aéreas','Hospedagem':'Hospedagens (várias cidades)','No destino':'Cartão de viagem (vários países)','Transporte':'Transporte entre países','Passeios':'Passeios em mais de um país'};
-    const por={};itens.forEach(i=>{const k=i[3]||'#'+i[0];por[k]=(por[k]||0)+i[2]});
-    const ks=Object.keys(por).sort((a,b)=>(a[0]==='#')-(b[0]==='#')||(a[0]==='#'?0:por[b]-por[a]));
-    foot=`<div class="gpais"><small>Onde foi o dinheiro</small>${ks.map(k=>`<div>${k[0]==='#'?`<span>${LB[k.slice(1)]}</span>`:`<span>${fl(k)}Gastos ${['pt','ad'].includes(k)?'em':'na'} ${cn(k)}</span>`}<b>${brl(por[k])}</b></div>`).join('')}<div class="gtot"><span>Total da viagem</span><b>${brl(sum(itens))}</b></div></div>`;
-    if(v.extra)foot+=`<p class="gnote">${v.extra}</p>`;
-    if(v.est)foot=estHtml(v.est,`${v.noites} noites no total`)+foot;
-    acts=v.guias.map((g,n)=>`<a class="btn${n?'':' solid'}" href="${guides[g].u}">Quero o ${guides[g].n}</a>`).join('');
-  }else{
-    itens=GV.flatMap(v=>v.itens.filter(i=>i[3]===gk).map(i=>[i[0],i[1],i[2],gk,i[4]]));
-    const nv=GV.filter(v=>v.itens.some(i=>i[3]===gk)).length;
-    title=cn(gk);sub=fl(gk)+(nv>1?`Somando ${nv} viagens`:'Uma viagem');
-    const ph={es:['madrid','50% 40%'],it:['sardenha','72% 42%'],pt:['hero-selfie','50% 30%'],en:['londres','50% 50%'],nl:['amsterdam','50% 50%'],ad:['andorra','50% 40%'],sc:['londres','50% 50%'],fr:['hero-selfie','50% 30%']}[gk]||['hero-selfie','50% 30%'];
-    [img,pos]=ph;cap=cn(gk);
-    const ee=GV.flatMap(v=>(v.est||[]).filter(e=>e[0]===gk));
-    foot=(ee.length?estHtml(ee,`${ee.reduce((n,e)=>n+e[2],0)} noites no país`):'')+`<div class="gpais"><small>Item por item</small>${itens.map(i=>`<div><span>${i[1]}</span><b>${brl(i[2])}</b></div>`).join('')}</div><p class="gnote">Só o que foi gasto dentro de ${cn(gk)}. Voo internacional e cartão de viagem ficam na aba da viagem.</p>`;
-  }
-  const cats=CATS.map(c=>[c,itens.filter(i=>i[0]===c)]).filter(c=>c[1].length);
-  const max=Math.max(1,...cats.map(c=>sum(c[1])));
-  document.getElementById('gt').textContent=title;
-  document.getElementById('gd').innerHTML=sub;
-  document.getElementById('gb').innerHTML=cats.map(([c,a])=>`<div class="b"><span>${c}</span><div class="track"><div class="fill" data-w="${Math.round(sum(a)/max*100)}"></div></div><b>${brl(sum(a))}</b></div>`).join('');
-  const tot=sum(itens),est=itens.some(i=>i[4]);
-  document.getElementById('gs').innerHTML=`<div><small>${gmode==='v'?'Total do casal':'Total no país, casal'}</small><b>${brl(tot)}</b></div><div class="save"><small>Por pessoa</small><b>${brl(Math.round(tot/2))}</b></div>`+(est?'<p class="gnote" style="grid-column:1/-1;margin:0">Os itens pagos em euro foram convertidos a R$ 5,90, o câmbio que os hotéis cobraram nessa viagem.</p>':'');
-  document.getElementById('gx').innerHTML=foot;
-  document.getElementById('ga').innerHTML=acts+`<a class="btn${acts?'':' solid'}" href="#cupons">Ver cupons</a>`;
-  const im=document.getElementById('gimg');im.src=`img/${img}.jpg`;im.style.objectPosition=pos;im.alt=`Foto da Giulia: ${cap}`;
-  document.getElementById('gcap').textContent=cap;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#gb .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+  gch.innerHTML=RES.map(v=>`<button class="chip" aria-pressed="${v.k===gk}" data-v="${v.k}">${v.k}</button>`).join('');
+  const v=RES.find(x=>x.k===gk);
+  const cats=[['Passagens aéreas',v.p],['Hospedagem',v.h],['Alimentação e gastos no destino',v.d]];
+  const tot=v.p+v.h+v.d,max=Math.max(...cats.map(c=>c[1]));
+  document.getElementById('gt').textContent=v.t;
+  document.getElementById('gd').innerHTML=`<span><b style="color:var(--ink)">${v.noites} noites</b></span> `+v.paises.map(k=>`<span>${fl(k)}${cn(k)}</span>`).join(' ');
+  document.getElementById('gx').innerHTML=`<div class="bars gb3">${cats.map(([c,x])=>`<div class="b"><span>${c}</span><div class="track"><div class="fill" data-w="${Math.round(x/max*100)}"></div></div><b>${brl(x)}</b></div>`).join('')}</div>
+  <div class="gsum"><div><small>Total do casal</small><b>${brl(tot)}</b></div><div class="save"><small>Por pessoa</small><b>${brl(Math.round(tot/2))}</b></div><div style="grid-column:1/-1"><small>Média por dia de viagem, casal</small><b>${brl(Math.round(tot/v.noites))}</b></div></div>
+  <p class="gnote" style="margin:0 0 18px">Alimentação e gastos no destino é tudo que passou no cartão de viagem durante a viagem: comida, transporte local e as comprinhas. Aluguel de carro, trem e ingressos comprados antes ficam de fora.</p>`;
+  document.getElementById('ga').innerHTML=v.guias.map((g,n)=>`<a class="btn${n?'':' solid'}" href="${guides[g].u}">Quero o ${guides[g].n}</a>`).join('')+`<a class="btn" href="#cupons">Ver cupons</a>`;
+  const im=document.getElementById('gimg');im.src=`img/${v.img}.jpg`;im.style.objectPosition=v.pos;im.alt=`Foto da Giulia: ${v.t}`;
+  document.getElementById('gcap').textContent=v.k;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#gx .fill').forEach(f=>f.style.width=f.dataset.w+'%')));
 };
-document.getElementById('gastos').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.v){gmode='v';gk=b.dataset.v}else{gmode='p';gk=b.dataset.p}gDraw()});
+document.getElementById('gastos').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gk=b.dataset.v;gDraw()});
+
+/* CONSULTORIA
+   CONSULTORIA_URL: link do app da planilha (Google Apps Script). Vazio = a pessoa envia por e-mail. */
+const CONSULTORIA_URL='';
+const cdlg=document.getElementById('cdlg'),cf=document.getElementById('cf'),cok=document.getElementById('cok');
+const cmes=document.getElementById('cmes');{const d=new Date();let o='<option value="">Escolha o mês</option>';for(let i=0;i<14;i++){const m=new Date(d.getFullYear(),d.getMonth()+i,1);const t=m.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});o+=`<option>${t}</option>`}cmes.innerHTML=o+'<option>Ainda não sei</option>'}
+const cOpen=()=>{cf.hidden=false;cok.hidden=true;cdlg.showModal?cdlg.showModal():cdlg.setAttribute('open','')};
+const cClose=()=>{cdlg.close?cdlg.close():cdlg.removeAttribute('open')};
+document.querySelectorAll('[data-cons]').forEach(b=>b.addEventListener('click',cOpen));
+cdlg.addEventListener('click',e=>{if(e.target===cdlg||e.target.closest('.cx,[data-close]'))cClose()});
+cf.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(cf));const bt=cf.querySelector('[type=submit]');
+  bt.disabled=true;bt.textContent='Enviando...';
+  let ok=false;
+  if(CONSULTORIA_URL){try{await fetch(CONSULTORIA_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});ok=true}catch(_){}}
+  if(ok){document.getElementById('cokt').textContent='Você entrou na lista de interesse. Vou entrar em contato quando abrir as primeiras vagas ✈️'}
+  else{
+    const corpo=`Nome: ${d.nome}\nContato: ${d.contato}\nDestino: ${d.destino}\nMês previsto: ${d.mes}\nO que mais preciso de ajuda pra decidir: ${d.ajuda}`;
+    location.href='mailto:contatogiuliamatos@hotmail.com?subject='+encodeURIComponent('Lista de interesse: consultoria de viagens')+'&body='+encodeURIComponent(corpo);
+    document.getElementById('cokt').textContent='Falta só tocar em enviar no e-mail que abriu. Aí você entra na lista de interesse e eu entro em contato quando abrir as primeiras vagas ✈️';
+  }
+  cf.hidden=true;cok.hidden=false;cf.reset();bt.disabled=false;bt.textContent='Entrar na lista';
+});
+
 
 /* DEPOIMENTOS */
 const dps=document.getElementById('dps');
@@ -770,7 +806,7 @@ dps.innerHTML=DEPOIMENTOS.length?DEPOIMENTOS.map((d,i)=>`<figure class="dep" sty
 /* VIDEO */
 document.getElementById('vid').innerHTML=VIDEO
  ?`<video src="${VIDEO}" poster="img/setenil.jpg" playsinline controls preload="metadata"></video>`
- :`<img src="img/setenil.jpg" alt="Giulia sentada sob a rocha em Setenil de las Bodegas, na Espanha" style="object-position:50% 70%"><span class="vbadge"><i><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5Z" fill="#072a2e"/></svg></i>Vídeo da Giu em breve</span>`;
+ :`<img loading="lazy" src="img/setenil.jpg" alt="Giulia sentada sob a rocha em Setenil de las Bodegas, na Espanha" style="object-position:50% 70%"><span class="vbadge"><i><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5Z" fill="#072a2e"/></svg></i>Vídeo da Giu em breve</span>`;
 
 const places=['Londres','Barcelona','Florença','Edimburgo','Mallorca','Veneza','Roma','Lauterbrunnen','Sevilha','Madrid','Amsterdam','Bruges','Ronda','Lago de Como','Milão','Sardenha','Buenos Aires','Setenil','Fernando de Noronha','Jericoacoara','Gramado','Trancoso','Barra Grande','Monte Verde','Salvador'];
 const row=places.map(p=>`<span>${p}</span>`).join('');
@@ -833,7 +869,7 @@ const showDet=()=>{
   }
   const body=x.next?'<p>É o próximo carimbo. A mala já está sendo feita e o roteiro vai sair do forno assim que eu voltar.</p><div class="row"><a class="btn solid" href="https://www.instagram.com/giupelomundoo">Acompanhar a viagem</a></div>'
    :x.rich;
-  det.innerHTML=`<button class="x" aria-label="Fechar">×</button><div class="im">${x.im?`<img src="img/${x.im}.jpg" alt="Giulia em viagem: ${x.n}">`:`<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${F[x.k]}</svg>`}</div><div class="bd"><small style="color:var(--tqd);font-weight:600">${x.next?'Próximo destino':x.c}</small><h3>${x.n}</h3>${body}</div>`;
+  det.innerHTML=`<button class="x" aria-label="Fechar">×</button><div class="im">${x.im?`<img src="img/${x.im}.jpg" alt="Giulia em viagem: ${x.n}" loading="lazy" decoding="async">`:`<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${F[x.k]}</svg>`}</div><div class="bd"><small style="color:var(--tqd);font-weight:600">${x.next?'Próximo destino':x.c}</small><h3>${x.n}</h3>${body}</div>`;
 };
 const PM='<svg class="pm" viewBox="0 0 90 50" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="64" cy="25" r="19" stroke-width="2.2"/><circle cx="64" cy="25" r="14.5" stroke-width="1"/><path stroke-width="2" d="M2 15q4-4 8 0t8 0t8 0t8 0M2 23q4-4 8 0t8 0t8 0t8 0M2 31q4-4 8 0t8 0t8 0t8 0M2 39q4-4 8 0t8 0t8 0t8 0"/></g><g fill="currentColor" font-family="Outfit,sans-serif" text-anchor="middle"><text x="64" y="25" font-size="9" font-weight="800">GIU</text><text x="64" y="33" font-size="5.5" font-weight="700">MUNDO</text></g></svg>';
 const drawSt=()=>{sts.innerHTML=C.map((c,i)=>`<button class="st${c.next?' next':''}" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg" aria-pressed="${c.k===sel}" data-k="${c.k}"><span class="sp"><span class="in"><svg class="fl" viewBox="0 0 60 40" aria-hidden="true">${F[c.k]}</svg><span class="no">Nº ${String(i+1).padStart(2,'0')}</span><span class="nm">${c.n}</span><small>${c.next?'próximo destino':c.c}</small></span></span>${c.next?'<span class="soon">em breve</span>':PM}</button>`).join('');showDet()};
@@ -883,7 +919,8 @@ const vis=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));sbar.classList.toggle('on',!vis.size)},{threshold:0});
 io.observe(hero);io.observe(foot);
 
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){}
+/* ANIMAÇÕES SÓ RODAM QUANDO APARECEM NA TELA (economiza bateria e deixa a rolagem leve) */
+if('IntersectionObserver' in window){const pa=new IntersectionObserver(es=>es.forEach(x=>{x.target.style.animationPlayState=x.isIntersecting?'running':'paused';x.target.querySelectorAll('*').forEach(c=>c.style.animationPlayState=x.isIntersecting?'running':'paused');const sv=x.target.querySelector('svg');if(sv&&sv.pauseAnimations)x.isIntersecting?sv.unpauseAnimations():sv.pauseAnimations()}));['.fig','.ticker'].forEach(q=>{const el=document.querySelector(q);if(el)pa.observe(el)})}
 }
 </script>
 </body>
