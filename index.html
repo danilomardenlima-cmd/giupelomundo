@@ -279,6 +279,17 @@ button.at{width:100%}
 .adlg .agh:first-child{margin-top:4px}
 .adlg .at{box-shadow:none;border:1px solid var(--line);min-height:62px}
 
+.nv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.nv div{border-radius:12px;padding:8px 8px 9px;background:color-mix(in srgb,var(--tq) 22%,var(--card))}
+.nv .n1{background:var(--sand)}
+.nv .n2{background:color-mix(in srgb,var(--coral) 25%,var(--card))}
+.nv small{display:block;font:700 11px Outfit,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.nv b{display:block;font-size:17px;font-weight:800;white-space:nowrap;margin:2px 0}
+.nv em{display:block;font-style:normal;font-size:11.5px;line-height:1.35;color:var(--soft)}
+.nv em span{display:block;white-space:nowrap}
+#gastos .gastos{grid-template-columns:minmax(0,1fr)}#gastos .gphoto{display:none}#gastos .pdia{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.nv{grid-template-columns:minmax(0,1fr)!important}.nv div{display:grid;grid-template-columns:72px auto minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px}.nv b{margin:0}.nv em{text-align:right}
+
 /* CONSULTORIA */
 .cons{background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
 .cons p{color:#0e3d42;font-size:18px;margin-top:16px}
@@ -474,7 +485,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     <span class="wm">Giu <span>pelo mundo</span><svg class="trail" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="tmask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="330" height="60"><path class="tm" pathLength="1" d="M6 20 C40 32 70 12 110 22 S180 32 222 21 S268 19 283 20"/></mask></defs><g class="all"><circle class="st0" cx="6" cy="20" r="3.5"/><path class="tp" mask="url(#tmask)" d="M6 20 C40 32 70 12 110 22 S180 32 222 21 S268 19 283 20"/><path class="ar" d="M281 13 L296 20 L281 27 L285 20Z"/></g></svg></span>
   </a>
   <nav aria-label="Seções">
-    <a class="hot" href="#cupons">Cupons</a><a href="#guias">Guias</a><a href="#quiz">Pra onde ir?</a><a href="#gastos">Quanto gastei</a><a href="#consultoria">Consultoria</a><a href="#destinos">Passeios</a><a class="opt2" href="#passaporte">Passaporte</a><a class="opt2" href="#sobre">Sobre</a><a href="#marcas">Para marcas</a>
+    <a class="hot" href="#cupons">Cupons</a><a href="#guias">Guias</a><a href="#quiz">Pra onde ir?</a><a href="#gastos">Quanto custa</a><a href="#consultoria">Consultoria</a><a href="#destinos">Passeios</a><a class="opt2" href="#passaporte">Passaporte</a><a class="opt2" href="#sobre">Sobre</a><a href="#marcas">Para marcas</a>
   </nav>
   <a class="btn solid" href="#guias">Ver os guias</a>
 </div></header>
@@ -569,7 +580,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </div></section>
 
 <section class="band" id="gastos"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Sem filtro</span><h2>Quanto eu gastei</h2></div><p>Separei os países em viagem econômica, média e cara, com quanto cada um de nós gastou por dia em hospedagem e alimentação.</p></div>
+  <div class="head"><div><span class="eyebrow">Pra planejar</span><h2>Quanto custa por dia</h2></div><p>Quanto você gastaria por dia em cada país, numa viagem econômica, média ou cara. Hospedagem e alimentação, por pessoa.</p></div>
   <div class="gastos">
     <div class="gbox">
       <div class="chips" id="gch" role="group" aria-label="Mostrar valor do casal ou por pessoa" style="margin-bottom:20px"></div>
@@ -794,28 +805,30 @@ qz.addEventListener('click',e=>{
 });
 qDraw();
 
-/* QUANTO GASTEI POR PAÍS: média por dia, valores do casal, em reais
-   h = hospedagem por dia (noite); a = alimentação por dia (cartão de viagem, sem compras) */
+/* QUANTO CUSTA POR DIA: estimativa por pessoa, em reais, quarto duplo
+   h = hospedagem por noite [econômica, média, cara]; a = alimentação por dia [econômica, média, cara]
+   Fonte: BudgetYourTrip (gastos reportados por viajantes), dólar a R$ 5,10 (dez/2026) */
 const PAIS=[
- {k:'en',onde:'Londres e Liverpool',noites:9,h:750,a:250},
- {k:'sc',onde:'Edimburgo',noites:2,h:420,a:500},
- {k:'pt',onde:'Lisboa',noites:5,h:490,a:510},
- {k:'nl',onde:'Amsterdam',noites:3,h:730,a:580},
- {k:'it',onde:'Roma, Florença, Veneza, Toscana e Sardenha',noites:18,h:640,a:650},
- {k:'es',onde:'Madrid, Sevilha, Ronda, Mallorca e Barcelona',noites:18,h:1060,a:400}
-].sort((x,y)=>(x.h+x.a)-(y.h+y.a));
+ {k:'uy',h:[70, 170, 380],a:[80, 190, 400]},
+ {k:'pt',h:[150, 360, 800],a:[160, 390, 870]},
+ {k:'es',h:[160, 400, 970],a:[160, 400, 990]},
+ {k:'be',h:[170, 410, 920],a:[160, 410, 1010]},
+ {k:'sc',h:[200, 490, 1150],a:[180, 430, 1010]},
+ {k:'it',h:[200, 510, 1250],a:[180, 440, 1070]},
+ {k:'nl',h:[220, 580, 1560],a:[180, 460, 1110]},
+ {k:'en',h:[230, 630, 1770],a:[170, 420, 1060]},
+ {k:'fr',h:[290, 890, 3200],a:[170, 410, 1000]},
+ {k:'ch',h:[400, 980, 2240],a:[250, 620, 1380]}
+];
 const brl=v=>'R$ '+v.toLocaleString('pt-BR');
-const cn=k=>(C.find(c=>c.k===k)||{}).n||k;
+const cn=k=>(C.find(c=>c.k===k)||{}).n||({be:'Bélgica',uy:'Uruguai',fr:'França'})[k]||k;
 const fl=k=>`<svg class="gfl" viewBox="0 0 60 40" aria-hidden="true">${F[k]}</svg>`;
-const TIER=[['Econômica','gastamos até R$ 500 por pessoa ao dia',0,500],['Média','de R$ 500 a R$ 700 por pessoa ao dia',501,700],['Cara','mais de R$ 700 por pessoa ao dia',701,1e9]];
+const NV=['Econômica','Média','Cara'];
 const gDraw=()=>{
-  document.getElementById('gch').remove();
-  document.getElementById('gt').textContent='Quanto gastamos por dia em cada país';
-  document.getElementById('gd').textContent='valor médio por pessoa, hospedagem e alimentação';
-  const pp=x=>Math.round((x.h+x.a)/2/5)*5;
-  document.getElementById('gx').innerHTML=TIER.map(([t,sub,lo,hi],i)=>{const L=PAIS.filter(x=>pp(x)>=lo&&pp(x)<=hi);if(!L.length)return'';
-   return `<div class="tier t${i}"><div class="th"><b>${t}</b><small>${sub}</small></div><div class="pdia">${L.map(x=>`<div class="pd"><div class="pn">${fl(x.k)}<b>${cn(x.k)}</b><em>${x.noites} noites</em></div><small class="po">${x.onde}</small><div class="pt"><span>Por pessoa, por dia</span><b>${brl(pp(x))}</b></div><small class="ps">hospedagem ${brl(Math.round(x.h/2/5)*5)} + alimentação ${brl(Math.round(x.a/2/5)*5)}</small></div>`).join('')}</div></div>`}).join('')+
-   `<p class="gnote" style="margin:16px 0 18px">É o que a gente gastou de verdade, tirado do extrato do cartão de viagem. Sem passagem e sem compras.</p>`;
+  const g=document.getElementById('gch');if(g)g.remove();
+  document.getElementById('gt').textContent='Quanto custa um dia em cada país';
+  document.getElementById('gd').textContent='por pessoa, hospedagem e alimentação';
+  document.getElementById('gx').innerHTML=`<div class="pdia">${PAIS.map(x=>`<div class="pd"><div class="pn">${fl(x.k)}<b>${cn(x.k)}</b></div><div class="nv">${NV.map((n,i)=>`<div class="n${i}"><small>${n}</small><b>${brl(x.h[i]+x.a[i])}</b><em><span>hotel ${brl(x.h[i])}</span> <span>comida ${brl(x.a[i])}</span></em></div>`).join('')}</div></div>`).join('')}</div><p class="gnote" style="margin:16px 0 18px">Valores médios por pessoa, por dia, dividindo o quarto em dois. Fonte: BudgetYourTrip, com gastos de viajantes reais, convertidos com o dólar a R$ 5,10. Passagem e passeios ficam de fora.</p>`;
   document.getElementById('ga').innerHTML=`<a class="btn solid" href="#guias">Ver os guias</a><a class="btn" href="#cupons">Ver cupons</a>`;
 };
 
