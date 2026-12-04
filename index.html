@@ -268,6 +268,8 @@ button.at{width:100%}
 @media(max-width:760px){.ag{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:minmax(200px,62%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 4px 6px;margin:0 -4px}.at{scroll-snap-align:start}}
 .adlg .al{display:grid;gap:8px;padding:clamp(22px,4vw,30px);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .adlg h3{font-size:22px;padding-right:44px;margin-bottom:4px}
+.agh{margin:12px 0 2px;font:700 12.5px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tqd)}
+.adlg .agh:first-child{margin-top:4px}
 .adlg .at{box-shadow:none;border:1px solid var(--line);min-height:62px}
 
 /* CONSULTORIA */
@@ -442,17 +444,17 @@ footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-si
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 
 /* BARRA FIXA DE COMPRA (celular) */
-.sbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:25;display:none;gap:8px;background:var(--navy);border-radius:999px;padding:6px;box-shadow:0 14px 34px -10px rgba(0,0,0,.6),0 0 0 1px var(--line);transform:translateY(120%);transition:transform .3s}
-.sbar.on{transform:none}
+.sbar{position:fixed;left:50%;bottom:12px;width:min(calc(100% - 20px),480px);z-index:25;display:flex;gap:8px;background:var(--navy);border-radius:999px;padding:6px;box-shadow:0 14px 34px -10px rgba(0,0,0,.6),0 0 0 1px var(--line);transform:translate(-50%,0);transition:transform .3s}
 .sbar a,.sbar button{flex:1;min-height:48px;font-size:14.5px;padding:0 10px;white-space:nowrap}
-.sbar a.solid{flex:1.5}
+.sbar .solid{flex:1.35}
+.sbar button{font-size:14.5px}
 .sbar .out{border-color:var(--sand);color:var(--sand)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);visibility:hidden;background:var(--dark);color:var(--card);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:60;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,160px);visibility:hidden;background:var(--dark);color:var(--card);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:60;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 
 @media(prefers-reduced-motion:reduce){.st.next::after{animation:none}.fill{transition:none}}
 @media(max-width:1020px){.guides{grid-template-columns:repeat(2,minmax(0,1fr))}.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.br div{padding:14px 16px;font-size:14px}.br b{flex-direction:column;gap:0;font-size:16px}.sbar{display:flex}.toast{bottom:82px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
+@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.br div{padding:14px 16px;font-size:14px}.br b{flex-direction:column;gap:0;font-size:16px}.toast{bottom:82px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
 @media(max-width:700px){.hero,.split,.bahia{grid-template-columns:minmax(0,1fr)}.hero .fig{order:2}.hero .txt{display:contents}.hero .acts{order:3}.hero .stats{order:4}.split .ph{max-width:320px}.bahia svg{max-width:200px}}
 @media(max-width:560px){.guides,.tours,.shop,.deps{grid-template-columns:minmax(0,1fr)}.city{font-size:28px}.bar{gap:10px}.logo{gap:8px}.logo svg{width:56px;height:56px;margin:-4px 0}.wm{font-size:40px}.bar .btn{padding:0 14px;font-size:14px;min-height:40px}.cover{aspect-ratio:5/2}.bars .b{grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;font-size:14.5px}.dep{transform:none}}
 @media(prefers-reduced-motion:reduce){.orbit,.ticker div{animation:none}html{scroll-behavior:auto}}
@@ -532,11 +534,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
     </div>
     <div class="stamp">roteiro<br>testado</div>
   </div>
-</div></section>
-
-<section class="atal" id="atalhos" aria-labelledby="att"><div class="wrap">
-  <div class="top"><h2 id="att">Atalhos pra economizar</h2><p class="hand">toca e já sai com desconto</p></div>
-  <div class="ag" id="ag"></div>
 </div></section>
 
 <div class="ticker" aria-hidden="true"><div id="tk"></div></div>
@@ -687,8 +684,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </main>
 
 <footer><div class="wrap"><span>Giu pelo mundo · Giulia Matos · Salvador, Bahia</span><a href="https://www.instagram.com/giupelomundoo">@giupelomundoo</a></div></footer>
-<div class="sbar" id="sbar"><a class="btn solid" href="#guias">Guias desde R$ 9,90</a><button class="btn out" type="button" data-atal>Atalhos</button></div>
-<dialog class="cdlg adlg" id="adlg" aria-labelledby="adt"><button class="cx" type="button" aria-label="Fechar">×</button><div class="al"><h3 id="adt">Atalhos pra economizar</h3><div id="al"></div></div></dialog>
+<div class="sbar on" id="sbar"><button class="btn out" type="button" data-atal="e">No precinho</button><button class="btn solid" type="button" data-atal="p">Guias e consultoria</button></div>
+<dialog class="cdlg adlg" id="adlg" aria-labelledby="adt"><button class="cx" type="button" aria-label="Fechar">×</button><div class="al"><h3 id="adt">Tudo da Giu num lugar</h3><div id="al"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -957,25 +954,26 @@ const I={
  chat:'<path d="M4 5h16v11H9l-5 4Z"/>',
  bag:'<path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'};
 const ATAL=[
- {t:'Guias de viagem',s:'desde R$ 9,90',u:'#guias',i:'book',hot:1,tg:'roteiro pronto'},
- {t:'Todos os cupons',s:'copia e cola',u:'#cupons',i:'tag',hot:1},
- {t:'Passeios',s:'5% off',c:'GIUPELOMUNDOO5',u:'https://gyg.me/giupelomundoo-app',i:'pin'},
- {t:'Hotel',s:'com meu link',u:'https://www.hotels.com/affiliate/OwjlYTl',i:'bed'},
- {t:'Seguro viagem',s:'com desconto',c:'GIULIAMATOS',u:'https://www.seguroviagem.srv.br/?ag=giuliamatos',i:'shield'},
- {t:'Aluguel de carro',s:'5% off',c:'GIUPELOMUNDO',u:'https://www.rentcars.com/pt-br/?requestorid=10925&utm_source=www.instagram.com%2Fgiupelomundoo%3Futm_source%3Dqr&utm_medium=afiliado-link',i:'car'},
- {t:'Trem na Europa',s:'Trainpal com desconto',u:'https://t.trainpal.com/5vapGOY',i:'train'},
- {t:'Restaurantes',s:'TheFork',c:'852498BD',u:'https://tfk.io/f67bcye7',i:'fork'},
- {t:'Conta em euro',s:'Wise, 1ª transferência sem tarifa',u:'https://wise.com/invite/ihpc/giuliag548',i:'card'},
- {t:'Consultoria',s:'lista de interesse',cons:1,i:'chat',tg:'em breve'},
- {t:'Minha mala',s:'Shopee e SHEIN',u:'#loja',i:'bag'}];
-const atHtml=()=>ATAL.map(a=>{const inner=`<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[a.i]}</svg></i><span><b>${a.t}</b><small>${a.s}${a.c?'<code>cupom já vai copiado</code>':''}</small></span>${a.tg?`<span class="tg">${a.tg}</span>`:''}`;
+ {g:'p',t:'Guias de viagem',s:'desde R$ 9,90',u:'#guias',i:'book',hot:1,tg:'roteiro pronto'},
+ {g:'e',t:'Todos os cupons',s:'copia e cola',u:'#cupons',i:'tag',hot:1},
+ {g:'e',t:'Passeios',s:'5% off',c:'GIUPELOMUNDOO5',u:'https://gyg.me/giupelomundoo-app',i:'pin'},
+ {g:'e',t:'Hotel',s:'com meu link',u:'https://www.hotels.com/affiliate/OwjlYTl',i:'bed'},
+ {g:'e',t:'Seguro viagem',s:'com desconto',c:'GIULIAMATOS',u:'https://www.seguroviagem.srv.br/?ag=giuliamatos',i:'shield'},
+ {g:'e',t:'Aluguel de carro',s:'5% off',c:'GIUPELOMUNDO',u:'https://www.rentcars.com/pt-br/?requestorid=10925&utm_source=www.instagram.com%2Fgiupelomundoo%3Futm_source%3Dqr&utm_medium=afiliado-link',i:'car'},
+ {g:'e',t:'Trem na Europa',s:'Trainpal com desconto',u:'https://t.trainpal.com/5vapGOY',i:'train'},
+ {g:'e',t:'Restaurantes',s:'TheFork',c:'852498BD',u:'https://tfk.io/f67bcye7',i:'fork'},
+ {g:'e',t:'Conta em euro',s:'Wise, 1ª transferência sem tarifa',u:'https://wise.com/invite/ihpc/giuliag548',i:'card'},
+ {g:'p',t:'Consultoria',s:'lista de interesse',cons:1,i:'chat',tg:'em breve'},
+ {g:'p',t:'Minha mala',s:'Shopee e SHEIN',u:'#loja',i:'bag'}];
+const atHtml=L=>L.map(a=>{const inner=`<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[a.i]}</svg></i><span><b>${a.t}</b><small>${a.s}${a.c?'<code>cupom já vai copiado</code>':''}</small></span>${a.tg?`<span class="tg">${a.tg}</span>`:''}`;
   return a.cons?`<button class="at" type="button" data-cons>${inner}</button>`:`<a class="at${a.hot?' hot':''}" href="${a.u}"${a.c?` data-ac="${a.c}"`:''}>${inner}</a>`}).join('');
-document.getElementById('ag').innerHTML=atHtml();
-document.getElementById('al').innerHTML=atHtml();
+const GRP={p:'Guias e consultoria',e:'No precinho: cupons e parceiros'};
+const atRender=first=>{const o=first==='e'?['e','p']:['p','e'];document.getElementById('al').innerHTML=o.map(g=>`<h4 class="agh">${GRP[g]}</h4>`+atHtml(ATAL.filter(a=>a.g===g))).join('')};
+atRender('p');
 const adlg=document.getElementById('adlg');
-document.querySelectorAll('.at[data-cons]').forEach(b=>b.addEventListener('click',()=>{if(adlg.open)aClose();cOpen()}));
+const bindCons=()=>document.querySelectorAll('#al .at[data-cons]').forEach(b=>b.onclick=()=>{aClose();cOpen()});
 const aClose=()=>{adlg.close?adlg.close():adlg.removeAttribute('open')};
-document.querySelector('[data-atal]').addEventListener('click',()=>{adlg.showModal?adlg.showModal():adlg.setAttribute('open','')});
+document.querySelectorAll('[data-atal]').forEach(b=>b.addEventListener('click',()=>{atRender(b.dataset.atal);bindCons();adlg.showModal?adlg.showModal():adlg.setAttribute('open','');adlg.querySelector('.al').scrollTop=0;adlg.scrollTop=0}));
 adlg.addEventListener('click',e=>{if(e.target===adlg||e.target.closest('.cx'))aClose();else if(e.target.closest('a[href^="#"]'))aClose()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-ac]');if(!a)return;
@@ -995,10 +993,6 @@ document.addEventListener('click',async e=>{
 });
 
 /* BARRA FIXA */
-const sbar=document.getElementById('sbar'),hero=document.getElementById('inicio'),foot=document.querySelector('footer');
-const vis=new Set();
-const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));sbar.classList.toggle('on',!vis.size)},{threshold:0});
-io.observe(hero);io.observe(foot);
 
 /* ANIMAÇÕES SÓ RODAM QUANDO APARECEM NA TELA (economiza bateria e deixa a rolagem leve) */
 if('IntersectionObserver' in window){const pa=new IntersectionObserver(es=>es.forEach(x=>{x.target.style.animationPlayState=x.isIntersecting?'running':'paused';x.target.querySelectorAll('*').forEach(c=>c.style.animationPlayState=x.isIntersecting?'running':'paused');const sv=x.target.querySelector('svg');if(sv&&sv.pauseAnimations)x.isIntersecting?sv.unpauseAnimations():sv.pauseAnimations()}));['.fig','.ticker'].forEach(q=>{const el=document.querySelector(q);if(el)pa.observe(el)})}
