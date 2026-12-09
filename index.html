@@ -296,11 +296,6 @@ button.at{width:100%}
 .gteaser span{color:var(--soft);font-size:15px}
 #gastos[hidden]{display:none}
 
-.sbar button{flex-direction:column;gap:1px;line-height:1.1;min-height:54px}
-.sbar button small{font:500 12px Outfit,sans-serif;opacity:.8;display:flex;align-items:center;gap:5px}
-.sbar button small i{font-style:normal;display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;font-weight:800;font-size:11px}
-.sbar .out small i{background:var(--sand);color:var(--ink)}
-.sbar .solid small i{background:var(--ink);color:var(--coral)}
 
 /* CONSULTORIA */
 .cons{background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
@@ -470,21 +465,23 @@ button.at{width:100%}
 .brands .btn.solid{color:var(--navy);border-color:var(--coral)}
 .mail{font-size:17px;margin-top:14px;color:#cfe3e1}
 .shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-footer{padding:36px max(5vw,16px) 110px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
+footer{padding:36px max(5vw,16px) 140px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 
 /* BARRA FIXA DE COMPRA (celular) */
-.sbar{position:fixed;left:50%;bottom:12px;width:min(calc(100% - 20px),480px);z-index:25;display:flex;gap:8px;background:var(--navy);border-radius:999px;padding:6px;box-shadow:0 14px 34px -10px rgba(0,0,0,.6),0 0 0 1px var(--line);transform:translate(-50%,0);transition:transform .3s}
-.sbar a,.sbar button{flex:1;min-height:48px;font-size:14.5px;padding:0 10px;white-space:nowrap}
-.sbar .solid{flex:1.35}
-.sbar button{font-size:14.5px}
-.sbar .out{border-color:var(--sand);color:var(--sand)}
-.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,160px);visibility:hidden;background:var(--dark);color:var(--card);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:60;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.sbar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);width:min(calc(100% - 20px),440px);z-index:25;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:color-mix(in srgb,#0b1416 93%,transparent);backdrop-filter:blur(10px);border-radius:26px;padding:9px 4px 8px;box-shadow:0 14px 34px -10px rgba(0,0,0,.6)}
+.sbar button{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;margin:0;cursor:pointer;color:#fff;font:500 12.5px/1.15 Outfit,sans-serif;white-space:nowrap;transition:transform .15s}
+.sbar button:active{transform:scale(.93)}
+.sbar button:hover svg{filter:drop-shadow(0 0 6px rgba(253,145,204,.45))}
+.sbar svg{width:58px;height:58px;display:block}
+.sbar button:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:14px}
+@media(max-width:360px){.sbar svg{width:50px;height:50px}.sbar button{font-size:11.5px}}
+.toast{position:fixed;left:50%;bottom:122px;transform:translate(-50%,160px);visibility:hidden;background:var(--dark);color:var(--card);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:60;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 
 @media(prefers-reduced-motion:reduce){.st.next::after{animation:none}.fill{transition:none}}
 @media(max-width:1020px){.guides{grid-template-columns:repeat(2,minmax(0,1fr))}.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.deps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.br div{padding:14px 16px;font-size:14px}.br b{flex-direction:column;gap:0;font-size:16px}.toast{bottom:82px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
+@media(max-width:760px){nav{display:none}.bar .btn{margin-left:auto}.pass,.quiz,.gastos{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.br div{padding:14px 16px;font-size:14px}.br b{flex-direction:column;gap:0;font-size:16px}.toast{bottom:120px}.gphoto{max-width:210px;order:-1}.qcard{min-height:0}}
 @media(max-width:700px){.hero,.split,.bahia{grid-template-columns:minmax(0,1fr)}.hero .fig{order:2}.hero .txt{display:contents}.hero .acts{order:3}.hero .stats{order:4}.split .ph{max-width:320px}.bahia svg{max-width:200px}}
 @media(max-width:560px){.guides,.tours,.shop,.deps{grid-template-columns:minmax(0,1fr)}.city{font-size:28px}.bar{gap:10px}.logo{gap:8px}.logo svg{width:56px;height:56px;margin:-4px 0}.wm{font-size:40px}.bar .btn{padding:0 14px;font-size:14px;min-height:40px}.cover{aspect-ratio:5/2}.bars .b{grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;font-size:14.5px}.dep{transform:none}}
 @media(prefers-reduced-motion:reduce){.orbit,.ticker div{animation:none}html{scroll-behavior:auto}}
@@ -715,7 +712,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
 </main>
 
 <footer><div class="wrap"><span>Giu pelo mundo · Giulia Matos · Salvador, Bahia</span><a href="https://www.instagram.com/giupelomundoo">@giupelomundoo</a></div></footer>
-<div class="sbar on" id="sbar"><button class="btn out" type="button" data-atal="e">No precinho<small><i id="ne"></i>cupons e parceiros</small></button><button class="btn solid" type="button" data-atal="p">Guias e consultoria<small><i id="np"></i>guias, consultoria e loja</small></button></div>
+<div class="sbar" id="sbar" role="group" aria-label="Atalhos"></div>
 <dialog class="cdlg adlg" id="adlg" aria-labelledby="adt"><button class="cx" type="button" aria-label="Fechar">×</button><div class="al"><h3 id="adt">Tudo da Giu num lugar</h3><div id="al"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -990,24 +987,34 @@ const I={
  chat:'<path d="M4 5h16v11H9l-5 4Z"/>',
  bag:'<path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'};
 const ATAL=[
- {g:'p',t:'Guias de viagem',s:'desde R$ 9,90',u:'#guias',i:'book',hot:1,tg:'roteiro pronto'},
+ {g:'g',t:'Ver todos os guias',s:'o que tem em cada um',u:'#guias',i:'book',hot:1,tg:'roteiro pronto'},
+ ...guides.map(x=>({g:'g',t:x.n,s:'R$ '+x.p+' · '+x.x,u:x.u,i:'book'})),
  {g:'e',t:'Todos os cupons',s:'copia e cola',u:'#cupons',i:'tag',hot:1},
  {g:'e',t:'Passeios',s:'5% off',c:'GIUPELOMUNDOO5',u:'https://gyg.me/giupelomundoo-app',i:'pin'},
- {g:'e',t:'Hotel',s:'com meu link',u:'https://www.hotels.com/affiliate/OwjlYTl',i:'bed'},
+ {g:'r',t:'Hotel',s:'com meu link',u:'https://www.hotels.com/affiliate/OwjlYTl',i:'bed'},
  {g:'e',t:'Seguro viagem',s:'com desconto',c:'GIULIAMATOS',u:'https://www.seguroviagem.srv.br/?ag=giuliamatos',i:'shield'},
  {g:'e',t:'Aluguel de carro',s:'5% off',c:'GIUPELOMUNDO',u:'https://www.rentcars.com/pt-br/?requestorid=10925&utm_source=www.instagram.com%2Fgiupelomundoo%3Futm_source%3Dqr&utm_medium=afiliado-link',i:'car'},
- {g:'e',t:'Trem na Europa',s:'Trainpal com desconto',u:'https://t.trainpal.com/5vapGOY',i:'train'},
+ {g:'r',t:'Trem na Europa',s:'Trainpal com desconto',u:'https://t.trainpal.com/5vapGOY',i:'train'},
+ {g:'r',t:'Trem, ônibus e avião',s:'Omio, tudo no mesmo lugar',u:'https://omio.sjv.io/zzkybG',i:'train'},
  {g:'e',t:'Restaurantes',s:'TheFork',c:'852498BD',u:'https://tfk.io/f67bcye7',i:'fork'},
  {g:'e',t:'Quanto custa por dia',s:'econômica, média ou cara, por país',u:'#gastos',i:'card'},
- {g:'e',t:'Conta em euro',s:'Wise, 1ª transferência sem tarifa',u:'https://wise.com/invite/ihpc/giuliag548',i:'card'},
- {g:'p',t:'Consultoria',s:'lista de interesse',cons:1,i:'chat',tg:'em breve'},
- {g:'p',t:'Minha mala',s:'Shopee e SHEIN',u:'#loja',i:'bag'}];
+ {g:'r',t:'Conta em euro',s:'Wise, 1ª transferência sem tarifa',u:'https://wise.com/invite/ihpc/giuliag548',i:'card'},
+ {g:'r',t:'Minha mala',s:'Shopee e SHEIN',u:'#loja',i:'bag'},
+ {g:'r',t:'Para marcas',s:'quer fazer parceria comigo?',u:'#marcas',i:'chat'}];
 const atHtml=L=>L.map(a=>{const inner=`<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[a.i]}</svg></i><span><b>${a.t}</b><small>${a.s}${a.c?'<code>cupom já vai copiado</code>':''}</small></span>${a.tg?`<span class="tg">${a.tg}</span>`:''}`;
   return a.cons?`<button class="at" type="button" data-cons>${inner}</button>`:`<a class="at${a.hot?' hot':''}" href="${a.u}"${a.c?` data-ac="${a.c}"`:''}>${inner}</a>`}).join('');
-const GRP={p:'Guias e consultoria',e:'No precinho: cupons e parceiros'};
-const atRender=first=>{const o=first==='e'?['e','p']:['p','e'];document.getElementById('al').innerHTML=o.map(g=>`<h4 class="agh">${GRP[g]}</h4>`+atHtml(ATAL.filter(a=>a.g===g))).join('')};
-atRender('p');
-document.getElementById('ne').textContent=ATAL.filter(a=>a.g==='e').length;document.getElementById('np').textContent=ATAL.filter(a=>a.g==='p').length;
+const GRP={e:'No precinho: cupons e descontos',g:'Guias de viagem',r:'Parcerias: os sites que eu uso'};
+const atRender=g=>{document.getElementById('adt').textContent=GRP[g];document.getElementById('al').innerHTML=atHtml(ATAL.filter(a=>a.g===g))};
+/* BARRA DE BAIXO: 4 bolinhas no estilo dos destaques do Instagram */
+const RING='<circle cx="32" cy="32" r="30" fill="#0d1a1e" stroke="#5f6b72" stroke-width="3"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#1FB5C1" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 4.4"/><circle cx="47.5" cy="12.5" r="1.3" fill="#FD91CC"/><circle cx="50.5" cy="15.5" r="1" fill="#FD91CC"/>';
+const HB=[
+ {k:'e',l:'No precinho',ic:'<g fill="none" stroke="#FD91CC" stroke-width="2.2" stroke-linejoin="round"><path d="M19 25h26a2 2 0 0 1 2 2v2.6a2.6 2.6 0 0 0 0 5.2V37a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2v-2.2a2.6 2.6 0 0 0 0-5.2V27a2 2 0 0 1 2-2Z"/><path d="M23.5 26.5v11" stroke-width="1.4" stroke-dasharray="1.6 1.8"/></g><text x="35.5" y="33.2" text-anchor="middle" font-family="Outfit,sans-serif" font-size="3.1" font-weight="700" fill="#F1DEC1">GetYourGuide</text>'},
+ {k:'g',l:'Guias',ic:'<defs><clipPath id="hbg"><circle cx="30" cy="34" r="11"/></clipPath></defs><circle cx="30" cy="34" r="11" fill="#1FB5C1"/><g clip-path="url(#hbg)" fill="#5fb865"><path d="M21 30c3-3 7-3 8 0s-1 4 1 6-2 4-4 3-3-2-4-4-2-3-1-5Z"/><path d="M32 25c3-1 6 0 7 2s-1 3 1 5 2 2 1 5-3 3-5 1-3-3-4-6 0-5 0-7Z"/><path d="M29 41c2-1 4 0 4 2s-2 3-4 2-1-3 0-4Z"/></g><ellipse cx="26" cy="28.5" rx="3.5" ry="2" fill="#fff" opacity=".35"/><path transform="translate(42 21) rotate(-32) scale(.95)" d="M-9 0 L7 -1.5 L10 0 L7 1.5Z M-1 -1 L-4 -8 L0 -8 L4 -1Z M-1 1 L-4 8 L0 8 L4 1Z M-8 -1 L-10 -4.5 L-8 -4.5 L-6 -1Z M-8 1 L-10 4.5 L-8 4.5 L-6 1Z" fill="#FD91CC"/>'},
+ {k:'c',l:'Consultoria',cons:1,ic:'<path d="M21 21h22a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1-2.5 2.5H36l-4 5-4-5h-7a2.5 2.5 0 0 1-2.5-2.5v-12A2.5 2.5 0 0 1 21 21Z" fill="none" stroke="#FD91CC" stroke-width="2.2" stroke-linejoin="round"/><text x="32" y="34.6" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" font-weight="800" fill="#fbd3ea">?</text>'},
+ {k:'r',l:'Parcerias',ic:'<path d="M27 27v-3a5 5 0 0 1 10 0v3" fill="none" stroke="#8fd6dd" stroke-width="2.2" stroke-linecap="round"/><rect x="20" y="27" width="24" height="17" rx="3" fill="none" stroke="#FD91CC" stroke-width="2.2"/><path d="M32 40.5c-3.6-2.4-5.4-4.1-5.4-6a2.6 2.6 0 0 1 5.4-1 2.6 2.6 0 0 1 5.4 1c0 1.9-1.8 3.6-5.4 6Z" fill="#FD91CC"/>'}];
+const sbar=document.getElementById('sbar');
+sbar.innerHTML=HB.map(h=>`<button type="button" ${h.cons?'data-hcons':`data-atal="${h.k}"`}><svg viewBox="0 0 64 64" aria-hidden="true">${RING}${h.ic}</svg><span>${h.l}</span></button>`).join('');
+sbar.querySelector('[data-hcons]').addEventListener('click',cOpen);
 const adlg=document.getElementById('adlg');
 const bindCons=()=>document.querySelectorAll('#al .at[data-cons]').forEach(b=>b.onclick=()=>{aClose();cOpen()});
 const aClose=()=>{adlg.close?adlg.close():adlg.removeAttribute('open')};
