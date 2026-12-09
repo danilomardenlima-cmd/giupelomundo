@@ -991,19 +991,20 @@ const ATAL=[
  ...guides.map(x=>({g:'g',t:x.n,s:'R$ '+x.p+' · '+x.x,u:x.u,i:'book'})),
  {g:'e',t:'Todos os cupons',s:'copia e cola',u:'#cupons',i:'tag',hot:1},
  {g:'e',t:'Passeios',s:'5% off',c:'GIUPELOMUNDOO5',u:'https://gyg.me/giupelomundoo-app',i:'pin'},
- {g:'r',t:'Hotel',s:'com meu link',u:'https://www.hotels.com/affiliate/OwjlYTl',i:'bed'},
+ {g:'e',t:'Hotel',s:'com meu link',u:'https://www.hotels.com/affiliate/OwjlYTl',i:'bed'},
  {g:'e',t:'Seguro viagem',s:'com desconto',c:'GIULIAMATOS',u:'https://www.seguroviagem.srv.br/?ag=giuliamatos',i:'shield'},
  {g:'e',t:'Aluguel de carro',s:'5% off',c:'GIUPELOMUNDO',u:'https://www.rentcars.com/pt-br/?requestorid=10925&utm_source=www.instagram.com%2Fgiupelomundoo%3Futm_source%3Dqr&utm_medium=afiliado-link',i:'car'},
- {g:'r',t:'Trem na Europa',s:'Trainpal com desconto',u:'https://t.trainpal.com/5vapGOY',i:'train'},
- {g:'r',t:'Trem, ônibus e avião',s:'Omio, tudo no mesmo lugar',u:'https://omio.sjv.io/zzkybG',i:'train'},
+ {g:'e',t:'Trem na Europa',s:'Trainpal com desconto',u:'https://t.trainpal.com/5vapGOY',i:'train'},
+ {g:'e',t:'Trem, ônibus e avião',s:'Omio, tudo no mesmo lugar',u:'https://omio.sjv.io/zzkybG',i:'train'},
  {g:'e',t:'Restaurantes',s:'TheFork',c:'852498BD',u:'https://tfk.io/f67bcye7',i:'fork'},
  {g:'e',t:'Quanto custa por dia',s:'econômica, média ou cara, por país',u:'#gastos',i:'card'},
- {g:'r',t:'Conta em euro',s:'Wise, 1ª transferência sem tarifa',u:'https://wise.com/invite/ihpc/giuliag548',i:'card'},
- {g:'r',t:'Minha mala',s:'Shopee e SHEIN',u:'#loja',i:'bag'},
- {g:'r',t:'Para marcas',s:'quer fazer parceria comigo?',u:'#marcas',i:'chat'}];
+ {g:'e',t:'Conta em euro',s:'Wise, 1ª transferência sem tarifa',u:'https://wise.com/invite/ihpc/giuliag548',i:'card'},
+ {g:'e',t:'Minha mala',s:'Shopee e SHEIN',u:'#loja',i:'bag'},
+ {g:'r',t:'Para marcas',s:'números do perfil e como trabalhar comigo',u:'#marcas',i:'chat',hot:1},
+ {g:'r',t:'Mandar e-mail',s:'contatogiuliamatos@hotmail.com',u:'mailto:contatogiuliamatos@hotmail.com?subject=Parceria%20Giu%20pelo%20mundo',i:'chat'}];
 const atHtml=L=>L.map(a=>{const inner=`<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[a.i]}</svg></i><span><b>${a.t}</b><small>${a.s}${a.c?'<code>cupom já vai copiado</code>':''}</small></span>${a.tg?`<span class="tg">${a.tg}</span>`:''}`;
   return a.cons?`<button class="at" type="button" data-cons>${inner}</button>`:`<a class="at${a.hot?' hot':''}" href="${a.u}"${a.c?` data-ac="${a.c}"`:''}>${inner}</a>`}).join('');
-const GRP={e:'No precinho: cupons e descontos',g:'Guias de viagem',r:'Parcerias: os sites que eu uso'};
+const GRP={e:'No precinho: cupons, descontos e links',g:'Guias de viagem',r:'Parcerias com marcas'};
 const atRender=g=>{document.getElementById('adt').textContent=GRP[g];document.getElementById('al').innerHTML=atHtml(ATAL.filter(a=>a.g===g))};
 /* BARRA DE BAIXO: 4 bolinhas no estilo dos destaques do Instagram */
 const DEFS3D='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
