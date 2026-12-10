@@ -301,6 +301,24 @@ button.at{width:100%}
 .cons{background:var(--sand);border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:center}
 .cons p{color:#0e3d42;font-size:18px;margin-top:16px}
 .cons .gphoto{transform:rotate(-3deg);max-width:300px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.plan{background:var(--card);border-radius:24px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;box-shadow:0 18px 40px -26px rgba(7,42,46,.55)}
+.plan .pnum{align-self:flex-start;font:800 13px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--coral);color:var(--ink);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.plan:nth-child(2) .pnum{background:var(--tq)}
+.plan h3{font-size:clamp(24px,2.6vw,30px);font-weight:800}
+.plan .pfor{font-weight:600;color:var(--tqd);margin:8px 0 10px}
+.plan>p{color:var(--soft);font-size:16px}
+.plan h4{margin:6px 0 10px;font:700 12.5px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tqd)}
+.plan ul{list-style:none;margin:0 0 22px;padding:0;flex:1}
+.plan li{position:relative;padding-left:26px;margin-bottom:9px;font-size:15.5px;line-height:1.45}
+.plan li::before{content:"✓";position:absolute;left:0;top:0;font-weight:800;color:var(--tqd)}
+.plan .btn{width:100%}
+.cinfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.cinfo>div{background:var(--sand);border-radius:24px;padding:clamp(22px,3vw,30px)}
+.cinfo h3{font-size:22px;margin-bottom:10px}
+.cinfo p{color:#0e3d42;margin:0 0 12px}
+.cinfo .btn{margin-top:6px}
+@media(max-width:760px){.plans,.cinfo{grid-template-columns:minmax(0,1fr)}}
 .ctags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 24px}
 .ctags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .cdlg{border:0;padding:0;border-radius:26px;width:calc(100% - 24px);max-width:520px;max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 30px 70px -20px rgba(0,0,0,.55)}
@@ -603,27 +621,75 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 
   </div>
 </div></section>
 
-<section class="band" id="consultoria" style="padding-top:0"><div class="wrap cons">
+<section class="band" id="consultoria" style="padding-top:0"><div class="wrap">
+ <div class="cons">
   <div>
-    <span class="eyebrow">Em breve</span>
+    <span class="eyebrow">Vagas abrem em janeiro</span>
     <h2>Consultoria de viagens</h2>
-    <p>Já comprou a passagem e agora precisa decidir onde ficar, como se deslocar e o que fazer em cada dia? Estou preparando uma consultoria pra te ajudar a montar uma viagem que combine com seu ritmo e seu orçamento. Vou atender destinos no Brasil e na Europa, com foco em Salvador e no Litoral Norte da Bahia.</p>
-    <div class="ctags"><span>Brasil</span><span>Europa</span><span>Salvador e Litoral Norte da Bahia</span></div>
-    <button class="btn solid" type="button" data-cons>Tenho interesse na consultoria</button>
+    <p>Você quer viajar sem perrengue, aproveitando cada lugar e sem gastar horas pesquisando? Eu monto a sua viagem do seu jeito, com tudo o que eu aprendi em anos viajando, em cursos de milhas aéreas, hospedagem e formas de baratear uma viagem, e com tudo o que eu já quebrei a cara para aprender.</p>
+    <p>São dois tipos de consultoria. Escolhe a que combina com você:</p>
+    <div class="ctags"><span>Brasil</span><span>Europa</span><span>Inglaterra</span></div>
   </div>
   <figure class="gphoto" style="margin:0"><img src="img/bahia-por-do-sol.jpg" alt="Giulia de costas na beira do mar, vendo o pôr do sol na Bahia" style="object-position:68% 55%" loading="lazy"><i>Bahia, minha casa</i></figure>
+ </div>
+ <div class="plans">
+  <article class="plan">
+    <span class="pnum">Consultoria 1</span>
+    <h3>Viagem marcada</h3>
+    <p class="pfor">Para quem já tem a viagem comprada e só quer um direcionamento.</p>
+    <p>Você já tem passagem e hospedagem, mas não sabe por onde começar quando chegar lá? Eu monto o seu roteiro dia a dia, com tudo organizado para você aproveitar ao máximo.</p>
+    <h4>O que você recebe</h4>
+    <ul>
+      <li>Roteiro dia a dia da sua viagem, feito para o seu ritmo e o seu estilo, em PDF</li>
+      <li>Indicação dos melhores lugares para conhecer em cada cidade</li>
+      <li>Dicas de restaurantes e lugares para comer</li>
+      <li>Como se deslocar em cada lugar, sem perder tempo nem dinheiro</li>
+    </ul>
+    <button class="btn solid" type="button" data-cons="Viagem marcada">Quero a Viagem marcada</button>
+  </article>
+  <article class="plan">
+    <span class="pnum">Consultoria 2</span>
+    <h3>Viagem do zero</h3>
+    <p class="pfor">Para quem só tem um destino na cabeça e quer que eu cuide de tudo.</p>
+    <p>Você só sabe para onde quer ir, ou nem isso direito? Só tem uma data? Eu monto a sua viagem do zero: procuro passagens, hospedagens, restaurantes e passeios, e te entrego tudo pronto para embarcar.</p>
+    <h4>O que você recebe</h4>
+    <ul>
+      <li>Pesquisa de passagens com as melhores opções de preço e horário</li>
+      <li>Pesquisa e indicação de hospedagens para o seu perfil e orçamento</li>
+      <li>Roteiro completo dia a dia em PDF, com todos os lugares, horários e deslocamentos</li>
+      <li>Indicação de restaurantes e experiências em cada destino</li>
+      <li>Auxílio em todas as reservas, com os vouchers enviados para você</li>
+      <li>Todas as reservas no seu nome, nada no meu</li>
+      <li>Suporte para tirar dúvidas até a viagem</li>
+    </ul>
+    <button class="btn solid" type="button" data-cons="Viagem do zero">Quero a Viagem do zero</button>
+  </article>
+ </div>
+ <div class="cinfo">
+  <div>
+    <h3>Para onde eu monto a sua viagem?</h3>
+    <p>Brasil e Europa, incluindo a Inglaterra. Não atendo Ásia nem Estados Unidos por enquanto.</p>
+  </div>
+  <div>
+    <h3>Quanto custa?</h3>
+    <p>O valor é individual, depende do destino, da duração e do que você precisa. Preenche o questionário me contando a sua ideia de viagem que eu entro em contato com você.</p>
+    <p><b>As vagas abrem em janeiro.</b></p>
+    <button class="btn solid" type="button" data-cons>Preencher o questionário</button>
+  </div>
+ </div>
 </div></section>
 
 <dialog class="cdlg" id="cdlg" aria-labelledby="cdt">
   <button class="cx" type="button" aria-label="Fechar">×</button>
   <form id="cf">
-    <h3 id="cdt">Lista de interesse da consultoria</h3>
+    <h3 id="cdt">Questionário da consultoria</h3>
     <label>Nome<input name="nome" autocomplete="name" required></label>
     <label>E-mail ou WhatsApp<input name="contato" autocomplete="email" inputmode="email" required placeholder="seu@email.com ou (71) 9..."></label>
+    <label>Tipo de consultoria<select name="tipo" id="ctipo" required><option value="">Escolha</option><option>Viagem marcada</option><option>Viagem do zero</option><option>Ainda não sei</option></select></label>
     <label>Destino<input name="destino" required placeholder="Ex.: Lisboa, Itacimirim, Toscana..."></label>
     <label>Mês previsto da viagem<select name="mes" id="cmes" required></select></label>
-    <label>O que você mais precisa de ajuda pra decidir?<textarea name="ajuda" placeholder="Ex.: em que bairro ficar, se vale alugar carro, quantos dias em cada cidade"></textarea></label>
-    <button class="btn solid" type="submit">Entrar na lista</button>
+    <label>Me conta a sua ideia de viagem<textarea name="ajuda" placeholder="Ex.: quantas pessoas, quantos dias, se já tem passagem ou hospedagem, o que vocês gostam de fazer"></textarea></label>
+    <button class="btn solid" type="submit">Enviar</button>
   </form>
   <div class="ok" id="cok" hidden><b>Pronto!</b><p id="cokt"></p><button class="btn" type="button" data-close>Fechar</button></div>
 </dialog>
@@ -850,7 +916,7 @@ const cdlg=document.getElementById('cdlg'),cf=document.getElementById('cf'),cok=
 const cmes=document.getElementById('cmes');{const d=new Date();let o='<option value="">Escolha o mês</option>';for(let i=0;i<14;i++){const m=new Date(d.getFullYear(),d.getMonth()+i,1);const t=m.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});o+=`<option>${t}</option>`}cmes.innerHTML=o+'<option>Ainda não sei</option>'}
 const cOpen=()=>{cf.hidden=false;cok.hidden=true;cdlg.showModal?cdlg.showModal():cdlg.setAttribute('open','')};
 const cClose=()=>{cdlg.close?cdlg.close():cdlg.removeAttribute('open')};
-document.querySelectorAll('[data-cons]').forEach(b=>b.addEventListener('click',cOpen));
+document.querySelectorAll('[data-cons]').forEach(b=>b.addEventListener('click',()=>{cOpen();const t=b.dataset.cons;if(t)document.getElementById('ctipo').value=t}));
 cdlg.addEventListener('click',e=>{if(e.target===cdlg||e.target.closest('.cx,[data-close]'))cClose()});
 cf.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -858,11 +924,11 @@ cf.addEventListener('submit',async e=>{
   bt.disabled=true;bt.textContent='Enviando...';
   let ok=false;
   if(CONSULTORIA_URL){try{await fetch(CONSULTORIA_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});ok=true}catch(_){}}
-  if(ok){document.getElementById('cokt').textContent='Você entrou na lista de interesse. Vou entrar em contato quando abrir as primeiras vagas ✈️'}
+  if(ok){document.getElementById('cokt').textContent='Recebi a sua ideia de viagem. Eu entro em contato com você quando as vagas abrirem, em janeiro ✈️'}
   else{
-    const corpo=`Nome: ${d.nome}\nContato: ${d.contato}\nDestino: ${d.destino}\nMês previsto: ${d.mes}\nO que mais preciso de ajuda pra decidir: ${d.ajuda}`;
-    location.href='mailto:contatogiuliamatos@hotmail.com?subject='+encodeURIComponent('Lista de interesse: consultoria de viagens')+'&body='+encodeURIComponent(corpo);
-    document.getElementById('cokt').textContent='Falta só tocar em enviar no e-mail que abriu. Aí você entra na lista de interesse e eu entro em contato quando abrir as primeiras vagas ✈️';
+    const corpo=`Nome: ${d.nome}\nContato: ${d.contato}\nTipo de consultoria: ${d.tipo}\nDestino: ${d.destino}\nMês previsto: ${d.mes}\nIdeia de viagem: ${d.ajuda}`;
+    location.href='mailto:contatogiuliamatos@hotmail.com?subject='+encodeURIComponent('Consultoria de viagens: '+d.tipo)+'&body='+encodeURIComponent(corpo);
+    document.getElementById('cokt').textContent='Falta só tocar em enviar no e-mail que abriu. Aí eu recebo a sua ideia de viagem e entro em contato quando as vagas abrirem, em janeiro ✈️';
   }
   cf.hidden=true;cok.hidden=false;cf.reset();bt.disabled=false;bt.textContent='Entrar na lista';
 });
